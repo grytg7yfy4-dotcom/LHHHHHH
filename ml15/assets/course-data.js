@@ -40,7 +40,16 @@ window.ML15_COURSE = {
      "博客",
      "../blog/"
     ]
-   ]
+   ],
+   "logo": "ML",
+   "logoColors": [
+    "#2563eb",
+    "#7c3aed"
+   ],
+   "searchPlaceholder": "搜分集：决策树 / 正则化 / K-Means …",
+   "cheatPlaceholder": "搜：正则化 / 召回率 / 肘部法 …",
+   "finishedAt": "2026-11-22",
+   "mapFigure": "fig-course-map"
   }
  },
  "modules": [

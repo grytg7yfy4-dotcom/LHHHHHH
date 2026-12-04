@@ -79,8 +79,11 @@
     if (window.ML15_COMPARE) nav.splice(2, 0, ['compare', '对比表', './compare.html']);
     if (window.ML15_SUPPLEMENT) nav.splice(nav.length - 1, 0, ['suppl', '知识点补充', './supplement.html']);
     (U.navExtra || []).forEach(item => nav.push(item));
+    const LOGO_STYLE = (Array.isArray(U.logoColors) && U.logoColors.length >= 2)
+      ? ` style="background:linear-gradient(135deg,${U.logoColors[0]},${U.logoColors[1]});box-shadow:0 6px 16px ${U.logoColors[0]}55"`
+      : '';
     return `<header class="topbar"><div class="inner">
-      <a class="brand" href="./index.html"><span class="logo">ML</span>
+      <a class="brand" href="./index.html"><span class="logo"${LOGO_STYLE}>${esc(U.logo || (C.meta.short || '')[0] || 'KG')}</span>
         <span>${esc(C.meta.short)}<small> · 图解笔记</small></span></a>
       <nav class="topnav">
         ${nav.map(([k, t, u]) => `<a href="${u}" class="${active === k ? 'on' : ''}${k === 'ml' || k === 'map' || k === 'blog' ? ' hide-m' : ''}">${t}</a>`).join('')}
@@ -194,7 +197,7 @@
       <div class="sec-head"><h2><span class="no">MAP</span>课程地图</h2>
         <p>${(C.modules || []).length} 个模块、${C.episodes.length} 集，按依赖顺序排好了，别跳着看</p></div>
       <div class="modrail">${modsHtml}</div>
-      <div class="mapcard"><div data-fig="fig-course-map"></div></div>
+      <div class="mapcard"><div data-fig="${U.mapFigure || 'fig-course-map'}"></div></div>
     </div></section>
 
     ${compareBlock}
@@ -217,8 +220,8 @@
     </div></section>
 
     <section class="block"><div class="wrap">
-      <div class="sec-head"><h2><span class="no">15 集</span>按顺序学</h2>
-        <div class="searchbox"><span class="ic">⌕</span><input id="epq" type="search" placeholder="搜分集：决策树 / 正则化 / K-Means …"><kbd>/</kbd><span class="searchhit" id="ephit"></span></div></div>
+      <div class="sec-head"><h2><span class="no">${C.episodes.length} 集</span>按顺序学</h2>
+        <div class="searchbox"><span class="ic">⌕</span><input id="epq" type="search" placeholder="${esc(U.searchPlaceholder || '搜分集：章节 / 关键概念 / 术语 …')}"><kbd>/</kbd><span class="searchhit" id="ephit"></span></div></div>
       ${groups}
       <div class="empty" id="nores" style="display:none">没有匹配的分集，换个关键词试试。</div>
     </div></section>
@@ -296,7 +299,7 @@
           <span class="mchip2 mc">${esc(mod.name || '')}</span>
           <span class="mchip2">⏱ 时长 <b>${fmtSec(e.duration)}</b></span>
           <span class="mchip2">📚 知识点 <b>${(e.concepts || []).length}</b> 个</span>
-          <span class="mchip2">🎬 <a href="${C.meta.seasonUrl}" target="_blank" rel="noopener">B 站原片</a> <b>${e.bvid}</b></span>
+          <span class="mchip2">🎬 <a href="https://www.bilibili.com/video/${e.bvid}?p=${e.p || 1}" target="_blank" rel="noopener">看这一讲 P${e.p || 1}</a></span>
         </div>
         ${chapters ? `<div class="chaps">${chapters}</div>` : ''}
       </div></div>
@@ -406,7 +409,7 @@
       <div class="crumbs"><a href="./index.html">${esc(C.meta.short)}</a><span>/</span><span>速查表</span></div>
       <h1>一页速查 · 公式、参数、选型</h1>
       <p class="sub">考前 / 面试前翻这一页。每个公式都给了「什么时候用」和「最容易错的地方」。</p>
-      <div class="searchbox"><span class="ic">⌕</span><input id="cq" type="search" placeholder="搜：正则化 / 召回率 / 肘部法 …"><kbd>/</kbd></div>
+      <div class="searchbox"><span class="ic">⌕</span><input id="cq" type="search" placeholder="${esc(U.cheatPlaceholder || '搜公式、指标、算法、选型 …')}"><kbd>/</kbd></div>
     </div></div>
     <div class="wrap"><div class="cheat-grid" id="cheatGrid">
       ${items.map(g => `<div class="cheat-card ${g.wide ? 'cheat-wide' : ''}" data-search="${esc((g.h + ' ' + (g.bullets || []).join(' ') + (g.formulas || []).join(' ')).toLowerCase())}">
@@ -461,7 +464,7 @@
       <div class="crumbs"><a href="./index.html">${esc(C.meta.short)}</a><span>/</span><span>学习记录</span></div>
       <h1>学习记录 · 时间与投入</h1>
       <p class="sub">把 B 站合集里的观看时间同步到这里：每集看了多少、什么时候看的、累计投入多少小时。数据保存在仓库的 <code>data/learnlog.js</code> 里，换设备也在。</p>
-      ${done === C.episodes.length ? '<div class="finish-badge">🎉 课程已完结 · 2026-11-22 学完 15 集，共 5 小时 20 分</div>' : ''}
+      ${done === C.episodes.length ? '<div class="finish-badge">🎉 课程已完结' + (U.finishedAt ? ' · ' + U.finishedAt : '') + ' · 学完 ' + C.episodes.length + ' 集，共 ' + Math.round((C.meta.totalSec || 0) / 60) + ' 分钟</div>' : ''}
     </div></div>
 
     <div class="wrap"><div class="loghero">
