@@ -863,6 +863,56 @@
     return S(s, 330);
   };
 
+
+  /* 分行版课程地图（集数多时使用）：每行 20 个，按模块上色 */
+  F['fig-course-map-grid'] = () => {
+    const C0 = window.ML15_COURSE || { modules: [], episodes: [] };
+    const eps = C0.episodes || [];
+    const mods = C0.modules || [];
+    const DEF = ['#2563eb', '#0ea66b', '#f59e0b', '#ef4444', '#8b5cf6', '#0d9488'];
+    const colOf = (id) => {
+      const i = mods.findIndex(m => m.id === id);
+      return i >= 0 ? DEF[i % DEF.length] : DEF[0];
+    };
+    const cols = 20, x0 = 46, stepX = 29, rowH = 92;
+    const rows = Math.max(1, Math.ceil(eps.length / cols));
+    const y0 = 118;
+    let s = '';
+
+    // 模块色带（按行内连续段）
+    for (let r = 0; r < rows; r++) {
+      const y = y0 + r * rowH;
+      let start = r * cols;
+      while (start < Math.min(eps.length, (r + 1) * cols)) {
+        const mod = eps[start].module;
+        let end = start;
+        while (end + 1 < Math.min(eps.length, (r + 1) * cols) && eps[end + 1].module === mod) end++;
+        const xa = x0 + (start % cols) * stepX - 13;
+        const xb = x0 + (end % cols) * stepX + 13;
+        s += R(xa, y - 26, Math.max(26, xb - xa), 52, { rx: 10, fill: colOf(mod), opacity: .09 });
+        start = end + 1;
+      }
+    }
+
+    eps.forEach((e, i) => {
+      const r = Math.floor(i / cols), c = i % cols;
+      const x = x0 + c * stepX, y = y0 + r * rowH;
+      const col = colOf(e.module);
+      s += C(x, y, 9.5, { fill: PANEL, stroke: col, sw: 2 });
+      s += T(x, y + 3, String(e.no).padStart(2, '0'), {
+        size: 6.8, weight: 700, fill: col, anchor: 'middle', mono: true });
+    });
+
+    const totalMin = Math.floor(eps.reduce((a, e) => a + (e.duration || 0), 0) / 60);
+    const h = Math.floor(totalMin / 60), m = totalMin % 60;
+    s += T(320, 46, `${eps.length} 集 · ${mods.length} 个模块 · ${h ? h + ' 小时 ' + m + ' 分钟' : m + ' 分钟'}`,
+      { size: 13, fill: INK, weight: 700, anchor: 'middle' });
+    s += T(320, 68, '模块按依赖顺序排列，颜色对应模块；每行 20 讲', { size: 10.5, fill: MUT, anchor: 'middle' });
+    s += T(320, y0 + (rows - 1) * rowH + 52, '圆圈里的数字是讲次（对应 B 站分 P），颜色对应所属模块',
+      { size: 9.5, fill: MUT, anchor: 'middle' });
+    return S(s, y0 + (rows - 1) * rowH + 74);
+  };
+
   /* ---------- 导出 ---------- */
   function render(key, el) {
     const fn = F[key];

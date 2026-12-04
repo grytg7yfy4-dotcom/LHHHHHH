@@ -8,14 +8,14 @@
   "seasonUrl": "https://www.bilibili.com/video/BV1sMEyzhEM3",
   "repo": "https://github.com/grytg7yfy4-dotcom/LHHHHHH",
   "site": "",
-  "totalSec": 12300,
+  "totalSec": 21828,
   "builtAt": "2026-12-04",
   "ui": {
-   "kicker": "B 站 · 吴恩达深度学习 · 5 集",
+   "kicker": "B 站 · 吴恩达深度学习 · 59 讲",
    "heroTitle": "",
-   "heroLead": "把 3.5 小时的课程拆成 {concepts} 个知识点，配公式、对比表、易错点和自测题。",
+   "heroLead": "把整门课拆成 {concepts} 个知识点：每讲一句话讲透、3 条要点、2~3 张知识卡、1 道自测。",
    "heroCaption": "左边：模型每一步只在做「给候选词打分」；右边：三段训练各自改了什么。",
-   "cta": "从第 1 集开始 →",
+   "cta": "从第 1 讲开始 →",
    "footerSeries": "大模型入门",
    "compareLabel": "对比参考课程",
    "compareTitle": "本课程 vs 参考课程",
@@ -24,13 +24,14 @@
    "qxName": "本课程",
    "refName": "参考课程",
    "navExtra": [],
-   "heroFigure": "fig-hero-llm"
+   "heroFigure": "fig-hero-llm",
+   "mapFigure": "fig-course-map-grid"
   }
  },
  "modules": [
   {
    "id": "m1",
-   "name": "基础认知",
+   "name": "基础",
    "desc": "它是什么、怎么生成、内部长什么样"
   },
   {
@@ -45,99 +46,1081 @@
   },
   {
    "id": "m4",
-   "name": "评估",
-   "desc": "能信到什么程度"
+   "name": "通识·原理",
+   "desc": "换个视角理解它的能力来源"
+  },
+  {
+   "id": "m5",
+   "name": "通识·方法",
+   "desc": "写作、阅读、RAG、成本与选型"
+  },
+  {
+   "id": "m6",
+   "name": "通识·影响",
+   "desc": "组织、行业与社会影响"
   }
  ],
  "episodes": [
   {
    "no": 1,
+   "p": 1,
    "bvid": "BV1sMEyzhEM3",
-   "aid": 0,
-   "cid": 0,
-   "title": "大模型到底在做什么",
-   "short": "在做什么",
+   "aid": 114511025603856,
+   "cid": 29971580454,
+   "title": "课程介绍",
+   "short": "课程介绍",
    "module": "m1",
-   "duration": 2100,
+   "duration": 410,
    "publish": "2025-05-15",
    "tags": [
-    "token",
-    "采样",
-    "幻觉"
+    "基础",
+    "生成"
    ],
-   "oneLiner": "这一集只回答一个问题：一个几十亿参数的模型，为什么能像人一样接话——它其实只在做一件事，给下一个词打分。",
+   "oneLiner": "这门课分两块：前 28 讲讲清 LLM 的原理与工程，后 31 讲讲它怎么用在业务里。",
    "chapters": []
   },
   {
    "no": 2,
+   "p": 2,
    "bvid": "BV1sMEyzhEM3",
-   "aid": 0,
-   "cid": 0,
-   "title": "Transformer 怎么读懂一句话",
-   "short": "读句子",
+   "aid": 114511025603856,
+   "cid": 29971580373,
+   "title": "导言介绍",
+   "short": "导言介绍",
    "module": "m1",
-   "duration": 1800,
+   "duration": 316,
    "publish": "2025-05-15",
    "tags": [
-    "注意力",
-    "Transformer",
-    "位置编码"
+    "基础",
+    "生成"
    ],
-   "oneLiner": "这一集拆开模型内部：一句话进来，怎么变成向量、怎么互相「看」、最后怎么变回下一个词的概率。",
+   "oneLiner": "导言把 LLM 放回历史脉络：从规则系统到统计学习，再到「预训练 + 微调」这套范式。",
    "chapters": []
   },
   {
    "no": 3,
+   "p": 3,
    "bvid": "BV1sMEyzhEM3",
-   "aid": 0,
-   "cid": 0,
-   "title": "从「会接龙」到「听指令」",
-   "short": "听指令",
-   "module": "m2",
-   "duration": 3000,
+   "aid": 114511025603856,
+   "cid": 29971580430,
+   "title": "生成式人工智能与 LLM",
+   "short": "生成式人工智",
+   "module": "m1",
+   "duration": 264,
    "publish": "2025-05-15",
    "tags": [
-    "SFT",
-    "LoRA",
-    "QLoRA"
+    "基础",
+    "生成"
    ],
-   "oneLiner": "预训练只教会模型接话，微调才教会它「按指令办事」。这一集讲清指令微调、显存账、LoRA 与 QLoRA 的取舍。",
+   "oneLiner": "生成式 AI 是大概念，LLM 只是其中一支；这一讲把「文本、图像、语音」三条线分开。",
    "chapters": []
   },
   {
    "no": 4,
+   "p": 4,
    "bvid": "BV1sMEyzhEM3",
-   "aid": 0,
-   "cid": 0,
-   "title": "让它讨喜：RLHF 三件套",
-   "short": "讨喜",
-   "module": "m3",
-   "duration": 3000,
+   "aid": 114511025603856,
+   "cid": 29971580530,
+   "title": "LLM 用例和任务",
+   "short": "LLM 用例",
+   "module": "m1",
+   "duration": 177,
    "publish": "2025-05-15",
    "tags": [
-    "RLHF",
-    "PPO",
-    "DPO"
+    "基础",
+    "生成"
    ],
-   "oneLiner": "会接龙、会听指令之后，模型还不会「好好说话」。这一集讲奖励模型、PPO 与 DPO：怎么把人类偏好变成训练信号。",
+   "oneLiner": "把 LLM 的用法归成几类：生成、总结、抽取、改写、问答、代码——每类的靠谱程度不同。",
    "chapters": []
   },
   {
    "no": 5,
+   "p": 5,
    "bvid": "BV1sMEyzhEM3",
-   "aid": 0,
-   "cid": 0,
-   "title": "能信到什么程度",
-   "short": "能信吗",
-   "module": "m4",
-   "duration": 2400,
+   "aid": 114511025603856,
+   "cid": 29971580774,
+   "title": "Transformer 之前的文本生成",
+   "short": "Transf",
+   "module": "m1",
+   "duration": 158,
    "publish": "2025-05-15",
    "tags": [
-    "评测",
-    "污染",
-    "安全"
+    "基础",
+    "生成"
    ],
-   "oneLiner": "模型好不好，不能看它自己说得多顺。这一集讲评估怎么做、分数为什么会失真，以及什么时候必须人工复核。",
+   "oneLiner": "Transformer 之前的主流是 RNN：一个词一个词往后传，串行、健忘、慢。",
+   "chapters": []
+  },
+  {
+   "no": 6,
+   "p": 6,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971580784,
+   "title": "Transformer 结构",
+   "short": "Transf",
+   "module": "m1",
+   "duration": 466,
+   "publish": "2025-05-15",
+   "tags": [
+    "基础",
+    "生成"
+   ],
+   "oneLiner": "拆开一个 Transformer 块：注意力负责取信息，前馈层负责存知识，残差与归一化保证能训。",
+   "chapters": []
+  },
+  {
+   "no": 7,
+   "p": 7,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971581008,
+   "title": "用 Transformer 生成文本",
+   "short": "用 Tran",
+   "module": "m1",
+   "duration": 330,
+   "publish": "2025-05-15",
+   "tags": [
+    "基础",
+    "生成"
+   ],
+   "oneLiner": "模型输出 logits，softmax 变概率，再按策略选词——温度、top-k、top-p 都作用在这一步。",
+   "chapters": []
+  },
+  {
+   "no": 8,
+   "p": 8,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971580793,
+   "title": "提示和提示工程",
+   "short": "提示和提示工",
+   "module": "m1",
+   "duration": 356,
+   "publish": "2025-05-15",
+   "tags": [
+    "基础",
+    "生成"
+   ],
+   "oneLiner": "提示工程不是玄学：它是在**有限的上下文**里，把任务、示例、约束组织清楚。",
+   "chapters": []
+  },
+  {
+   "no": 9,
+   "p": 9,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971580932,
+   "title": "生成配置",
+   "short": "生成配置",
+   "module": "m1",
+   "duration": 478,
+   "publish": "2025-05-15",
+   "tags": [
+    "基础",
+    "生成"
+   ],
+   "oneLiner": "同一句话，参数不同结果差很多：温度、top-p、最大长度、重复惩罚。",
+   "chapters": []
+  },
+  {
+   "no": 10,
+   "p": 10,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971580938,
+   "title": "生成式人工智能项目生命周期",
+   "short": "生成式人工智",
+   "module": "m1",
+   "duration": 296,
+   "publish": "2025-05-15",
+   "tags": [
+    "基础",
+    "生成"
+   ],
+   "oneLiner": "一个 LLM 项目不是「调个 API」，而是范围界定、选型、适配、评估、部署五步循环。",
+   "chapters": []
+  },
+  {
+   "no": 11,
+   "p": 11,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971581029,
+   "title": "指令微调：介绍",
+   "short": "指令微调：介",
+   "module": "m2",
+   "duration": 284,
+   "publish": "2025-05-15",
+   "tags": [
+    "微调",
+    "PEFT"
+   ],
+   "oneLiner": "预训练让它会接话，指令微调让它学会「看到问题就回答」这个行为模式。",
+   "chapters": []
+  },
+  {
+   "no": 12,
+   "p": 12,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971581116,
+   "title": "指令微调",
+   "short": "指令微调",
+   "module": "m2",
+   "duration": 466,
+   "publish": "2025-05-15",
+   "tags": [
+    "微调",
+    "PEFT"
+   ],
+   "oneLiner": "SFT 的工程核心是数据格式：套对话模板、只对回答算损失、控制长度与多样性。",
+   "chapters": []
+  },
+  {
+   "no": 13,
+   "p": 13,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971581047,
+   "title": "对单一任务进行微调",
+   "short": "对单一任务进",
+   "module": "m2",
+   "duration": 195,
+   "publish": "2025-05-15",
+   "tags": [
+    "微调",
+    "PEFT"
+   ],
+   "oneLiner": "只针对一个任务微调，效果来得快，但模型会「偏科」，通用能力下降。",
+   "chapters": []
+  },
+  {
+   "no": 14,
+   "p": 14,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971581057,
+   "title": "多任务指令微调",
+   "short": "多任务指令微",
+   "module": "m2",
+   "duration": 537,
+   "publish": "2025-05-15",
+   "tags": [
+    "微调",
+    "PEFT"
+   ],
+   "oneLiner": "一个模型学多个任务，靠的是数据配比与指令区分，而不是多套模型。",
+   "chapters": []
+  },
+  {
+   "no": 15,
+   "p": 15,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971581065,
+   "title": "模型评估",
+   "short": "模型评估",
+   "module": "m2",
+   "duration": 660,
+   "publish": "2025-05-15",
+   "tags": [
+    "微调",
+    "PEFT"
+   ],
+   "oneLiner": "评估难在没有唯一答案，而且对 prompt 与抽取规则极其敏感。",
+   "chapters": []
+  },
+  {
+   "no": 16,
+   "p": 16,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971580994,
+   "title": "基准",
+   "short": "基准",
+   "module": "m2",
+   "duration": 310,
+   "publish": "2025-05-15",
+   "tags": [
+    "微调",
+    "PEFT"
+   ],
+   "oneLiner": "基准是标准化题库，能横向比较，但饱和与污染让它越来越不可信。",
+   "chapters": []
+  },
+  {
+   "no": 17,
+   "p": 17,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971581088,
+   "title": "参数高效微调 PEFT",
+   "short": "参数高效微调",
+   "module": "m2",
+   "duration": 269,
+   "publish": "2025-05-15",
+   "tags": [
+    "微调",
+    "PEFT"
+   ],
+   "oneLiner": "全参微调 7B 要 ~112GB 显存，PEFT 的思路是：只动一小部分参数。",
+   "chapters": []
+  },
+  {
+   "no": 18,
+   "p": 18,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971581098,
+   "title": "PEFT 技术 1：LoRA",
+   "short": "PEFT 技",
+   "module": "m2",
+   "duration": 488,
+   "publish": "2025-05-15",
+   "tags": [
+    "微调",
+    "PEFT"
+   ],
+   "oneLiner": "LoRA 冻结主干，只学低秩增量 B·A，把可训练参数压到 1% 以下。",
+   "chapters": []
+  },
+  {
+   "no": 19,
+   "p": 19,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971581211,
+   "title": "PEFT 技巧 2：软提示",
+   "short": "PEFT 技",
+   "module": "m2",
+   "duration": 423,
+   "publish": "2025-05-15",
+   "tags": [
+    "微调",
+    "PEFT"
+   ],
+   "oneLiner": "软提示不改权重，只学一段可训练的前缀向量，参数少到几万个。",
+   "chapters": []
+  },
+  {
+   "no": 20,
+   "p": 20,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971581306,
+   "title": "RLHF 引言",
+   "short": "RLHF 引",
+   "module": "m3",
+   "duration": 246,
+   "publish": "2025-05-15",
+   "tags": [
+    "RLHF",
+    "对齐"
+   ],
+   "oneLiner": "预训练目标只是「下一个词概率高」，和「回答有用、诚实、无害」并不一致。",
+   "chapters": []
+  },
+  {
+   "no": 21,
+   "p": 21,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971581328,
+   "title": "使模型符合人类价值观",
+   "short": "使模型符合人",
+   "module": "m3",
+   "duration": 191,
+   "publish": "2025-05-15",
+   "tags": [
+    "RLHF",
+    "对齐"
+   ],
+   "oneLiner": "对齐不只是「更礼貌」，还要让它在该拒绝时拒绝、在该承认不知道时承认。",
+   "chapters": []
+  },
+  {
+   "no": 22,
+   "p": 22,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971581406,
+   "title": "从人类反馈中强化学习（RLHF）",
+   "short": "从人类反馈中",
+   "module": "m3",
+   "duration": 496,
+   "publish": "2025-05-15",
+   "tags": [
+    "RLHF",
+    "对齐"
+   ],
+   "oneLiner": "RLHF 三段式：收偏好数据、训奖励模型、用强化学习调策略。",
+   "chapters": []
+  },
+  {
+   "no": 23,
+   "p": 23,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971581259,
+   "title": "RLHF：获取人类的反馈信息",
+   "short": "RLHF：获",
+   "module": "m3",
+   "duration": 396,
+   "publish": "2025-05-15",
+   "tags": [
+    "RLHF",
+    "对齐"
+   ],
+   "oneLiner": "偏好数据怎么来：给标注员看两个回答，让他们选更好的那个，并写明理由。",
+   "chapters": []
+  },
+  {
+   "no": 24,
+   "p": 24,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971581364,
+   "title": "RLHF：奖励模型",
+   "short": "RLHF：奖",
+   "module": "m3",
+   "duration": 146,
+   "publish": "2025-05-15",
+   "tags": [
+    "RLHF",
+    "对齐"
+   ],
+   "oneLiner": "奖励模型把「人类偏好」压缩成一个标量分数，供强化学习使用。",
+   "chapters": []
+  },
+  {
+   "no": 25,
+   "p": 25,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971581370,
+   "title": "RLHF：利用强化学习进行微调",
+   "short": "RLHF：利",
+   "module": "m3",
+   "duration": 215,
+   "publish": "2025-05-15",
+   "tags": [
+    "RLHF",
+    "对齐"
+   ],
+   "oneLiner": "用奖励模型的分数更新策略，同时用 KL 约束把它拉在参考模型附近。",
+   "chapters": []
+  },
+  {
+   "no": 26,
+   "p": 26,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971581279,
+   "title": "PPO（可选）",
+   "short": "PPO",
+   "module": "m3",
+   "duration": 823,
+   "publish": "2025-05-15",
+   "tags": [
+    "RLHF",
+    "对齐"
+   ],
+   "oneLiner": "PPO 的细节：用裁剪的替代目标限制每步更新幅度，避免策略崩掉。",
+   "chapters": []
+  },
+  {
+   "no": 27,
+   "p": 27,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971581291,
+   "title": "RLHF：奖励黑客行为",
+   "short": "RLHF：奖",
+   "module": "m3",
+   "duration": 381,
+   "publish": "2025-05-15",
+   "tags": [
+    "RLHF",
+    "对齐"
+   ],
+   "oneLiner": "模型会找到奖励模型的漏洞：变长、堆结构、一味迎合，分数上去了，质量没上去。",
+   "chapters": []
+  },
+  {
+   "no": 28,
+   "p": 28,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971581294,
+   "title": "扩大人类反馈的规模",
+   "short": "扩大人类反馈",
+   "module": "m3",
+   "duration": 332,
+   "publish": "2025-05-15",
+   "tags": [
+    "RLHF",
+    "对齐"
+   ],
+   "oneLiner": "人工标注贵且慢，于是有了 RLAIF（用 AI 打分）与 DPO（绕开奖励模型）。",
+   "chapters": []
+  },
+  {
+   "no": 29,
+   "p": 29,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971581791,
+   "title": "欢迎",
+   "short": "欢迎",
+   "module": "m4",
+   "duration": 424,
+   "publish": "2025-05-15",
+   "tags": [
+    "通识",
+    "原理"
+   ],
+   "oneLiner": "从这里开始换了个视角：不再问「怎么训」，而是问「怎么用、会带来什么变化」。",
+   "chapters": []
+  },
+  {
+   "no": 30,
+   "p": 30,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971581920,
+   "title": "生成AI的工作原理",
+   "short": "生成AI的工",
+   "module": "m4",
+   "duration": 491,
+   "publish": "2025-05-15",
+   "tags": [
+    "通识",
+    "原理"
+   ],
+   "oneLiner": "用最朴素的话讲清：它读你的话，猜下一个词，一个一个接下去。",
+   "chapters": []
+  },
+  {
+   "no": 31,
+   "p": 31,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971581869,
+   "title": "LLMs作为思想伙伴",
+   "short": "LLMs作为",
+   "module": "m4",
+   "duration": 287,
+   "publish": "2025-05-15",
+   "tags": [
+    "通识",
+    "原理"
+   ],
+   "oneLiner": "把它当「陪练」而不是「答案机」：帮你拓展思路、挑毛病、换个角度。",
+   "chapters": []
+  },
+  {
+   "no": 32,
+   "p": 32,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582030,
+   "title": "AI是一种通用技术",
+   "short": "AI是一种通",
+   "module": "m4",
+   "duration": 394,
+   "publish": "2025-05-15",
+   "tags": [
+    "通识",
+    "原理"
+   ],
+   "oneLiner": "通用技术（GPT）的特点是：能渗进几乎所有行业，但需要二次改造才落地。",
+   "chapters": []
+  },
+  {
+   "no": 33,
+   "p": 33,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582040,
+   "title": "写作",
+   "short": "写作",
+   "module": "m4",
+   "duration": 324,
+   "publish": "2025-05-15",
+   "tags": [
+    "通识",
+    "原理"
+   ],
+   "oneLiner": "写作是 LLM 最稳的场景：从零写一般，改稿很强。",
+   "chapters": []
+  },
+  {
+   "no": 34,
+   "p": 34,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582116,
+   "title": "阅读",
+   "short": "阅读",
+   "module": "m4",
+   "duration": 473,
+   "publish": "2025-05-15",
+   "tags": [
+    "通识",
+    "原理"
+   ],
+   "oneLiner": "长文阅读的关键不是「塞进去」，而是分层：先摘要、再定位、最后精读。",
+   "chapters": []
+  },
+  {
+   "no": 35,
+   "p": 35,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971581970,
+   "title": "聊天",
+   "short": "聊天",
+   "module": "m4",
+   "duration": 420,
+   "publish": "2025-05-15",
+   "tags": [
+    "通识",
+    "原理"
+   ],
+   "oneLiner": "对话式交互的优势是「可以追问」，劣势是「容易被带偏」。",
+   "chapters": []
+  },
+  {
+   "no": 36,
+   "p": 36,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582068,
+   "title": "LLMs能做什么和不能做什么",
+   "short": "LLMs能做",
+   "module": "m4",
+   "duration": 662,
+   "publish": "2025-05-15",
+   "tags": [
+    "通识",
+    "原理"
+   ],
+   "oneLiner": "能做：改写、总结、分类、起草；不能做：保证事实、精确计算、保证时效。",
+   "chapters": []
+  },
+  {
+   "no": 37,
+   "p": 37,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582135,
+   "title": "提示如何引导",
+   "short": "提示如何引导",
+   "module": "m4",
+   "duration": 388,
+   "publish": "2025-05-15",
+   "tags": [
+    "通识",
+    "原理"
+   ],
+   "oneLiner": "同样的模型，提示不同结果差很多：任务、角色、示例、格式、步骤，五个旋钮。",
+   "chapters": []
+  },
+  {
+   "no": 38,
+   "p": 38,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582088,
+   "title": "图像生成（可选）",
+   "short": "图像生成",
+   "module": "m4",
+   "duration": 398,
+   "publish": "2025-05-15",
+   "tags": [
+    "通识",
+    "原理"
+   ],
+   "oneLiner": "图像生成走的是另一条路：从噪声开始逐步去噪，而不是逐 token 接龙。",
+   "chapters": []
+  },
+  {
+   "no": 39,
+   "p": 39,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582173,
+   "title": "在软件应用中使用生成AI",
+   "short": "在软件应用中",
+   "module": "m4",
+   "duration": 348,
+   "publish": "2025-05-15",
+   "tags": [
+    "通识",
+    "原理"
+   ],
+   "oneLiner": "把模型接进产品，本质是「组装」：拼 prompt、管上下文、处理失败、控制成本。",
+   "chapters": []
+  },
+  {
+   "no": 40,
+   "p": 40,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582187,
+   "title": "尝试生成 AI 代码（可选）",
+   "short": "尝试生成 A",
+   "module": "m4",
+   "duration": 105,
+   "publish": "2025-05-15",
+   "tags": [
+    "通识",
+    "原理"
+   ],
+   "oneLiner": "让 AI 写代码：适合样板、脚本、改错，不适合「一句话生成整个系统」。",
+   "chapters": []
+  },
+  {
+   "no": 41,
+   "p": 41,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582224,
+   "title": "生成AI项目的生命周期",
+   "short": "生成AI项目",
+   "module": "m5",
+   "duration": 428,
+   "publish": "2025-05-15",
+   "tags": [
+    "应用",
+    "方法"
+   ],
+   "oneLiner": "通识视角的项目流程：先找一个具体、低风险、可衡量的场景，再谈规模。",
+   "chapters": []
+  },
+  {
+   "no": 42,
+   "p": 42,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582232,
+   "title": "成本直觉",
+   "short": "成本直觉",
+   "module": "m5",
+   "duration": 350,
+   "publish": "2025-05-15",
+   "tags": [
+    "应用",
+    "方法"
+   ],
+   "oneLiner": "LLM 的成本按 token 计：输入、输出分别计价，输出通常更贵。",
+   "chapters": []
+  },
+  {
+   "no": 43,
+   "p": 43,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582242,
+   "title": "检索增强生成RAG",
+   "short": "检索增强生成",
+   "module": "m5",
+   "duration": 463,
+   "publish": "2025-05-15",
+   "tags": [
+    "应用",
+    "方法"
+   ],
+   "oneLiner": "RAG 解决「模型不知道你的资料」：先检索相关片段，再连问题一起交给模型。",
+   "chapters": []
+  },
+  {
+   "no": 44,
+   "p": 44,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582339,
+   "title": "微调",
+   "short": "微调",
+   "module": "m5",
+   "duration": 653,
+   "publish": "2025-05-15",
+   "tags": [
+    "应用",
+    "方法"
+   ],
+   "oneLiner": "微调是用自己的数据继续训练，改变的是行为方式，不是知识储量。",
+   "chapters": []
+  },
+  {
+   "no": 45,
+   "p": 45,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582436,
+   "title": "LLM的预训练",
+   "short": "LLM的预训",
+   "module": "m5",
+   "duration": 161,
+   "publish": "2025-05-15",
+   "tags": [
+    "应用",
+    "方法"
+   ],
+   "oneLiner": "预训练是「读一遍互联网」：用海量文本做下一个词预测，把语言规律压进参数。",
+   "chapters": []
+  },
+  {
+   "no": 46,
+   "p": 46,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582352,
+   "title": "选择模型",
+   "short": "选择模型",
+   "module": "m5",
+   "duration": 380,
+   "publish": "2025-05-15",
+   "tags": [
+    "应用",
+    "方法"
+   ],
+   "oneLiner": "选型不是选最强，是选「够用且便宜」：按任务、成本、可控性三条筛。",
+   "chapters": []
+  },
+  {
+   "no": 47,
+   "p": 47,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582452,
+   "title": "指令调整与 RLHF（可选）",
+   "short": "指令调整与 ",
+   "module": "m5",
+   "duration": 394,
+   "publish": "2025-05-15",
+   "tags": [
+    "应用",
+    "方法"
+   ],
+   "oneLiner": "「听指令」不是天生的：SFT 教格式，RLHF 教偏好，两者叠加才有对话感。",
+   "chapters": []
+  },
+  {
+   "no": 48,
+   "p": 48,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582275,
+   "title": "工具使用与智能体（可选）",
+   "short": "工具使用与智",
+   "module": "m5",
+   "duration": 388,
+   "publish": "2025-05-15",
+   "tags": [
+    "应用",
+    "方法"
+   ],
+   "oneLiner": "Agent = 模型 + 工具循环：模型决定调什么、看结果、再决定下一步。",
+   "chapters": []
+  },
+  {
+   "no": 49,
+   "p": 49,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582372,
+   "title": "Web UI LLMs的日常使用",
+   "short": "Web UI",
+   "module": "m5",
+   "duration": 181,
+   "publish": "2025-05-15",
+   "tags": [
+    "应用",
+    "方法"
+   ],
+   "oneLiner": "不同产品的差异主要在「上下文管理」和「工具集成」，模型本身往往是同一批。",
+   "chapters": []
+  },
+  {
+   "no": 50,
+   "p": 50,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582377,
+   "title": "工作任务分析",
+   "short": "工作任务分析",
+   "module": "m6",
+   "duration": 533,
+   "publish": "2025-05-15",
+   "tags": [
+    "影响",
+    "组织"
+   ],
+   "oneLiner": "把工作拆成「任务 → 子步骤 → 判断点」，才能看清哪一步适合交给 AI。",
+   "chapters": []
+  },
+  {
+   "no": 51,
+   "p": 51,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582506,
+   "title": "额外的工作分析示例",
+   "short": "额外的工作分",
+   "module": "m6",
+   "duration": 295,
+   "publish": "2025-05-15",
+   "tags": [
+    "影响",
+    "组织"
+   ],
+   "oneLiner": "再用两个岗位走一遍拆解，你会看到「同一套方法，不同的切入点」。",
+   "chapters": []
+  },
+  {
+   "no": 52,
+   "p": 52,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582487,
+   "title": "新工作流和新机会",
+   "short": "新工作流和新",
+   "module": "m6",
+   "duration": 551,
+   "publish": "2025-05-15",
+   "tags": [
+    "影响",
+    "组织"
+   ],
+   "oneLiner": "真正提效的不是「用 AI 做原来的事」，而是重新设计流程，去掉不必要的环节。",
+   "chapters": []
+  },
+  {
+   "no": 53,
+   "p": 53,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582499,
+   "title": "团队构建生成AI软件",
+   "short": "团队构建生成",
+   "module": "m6",
+   "duration": 300,
+   "publish": "2025-05-15",
+   "tags": [
+    "影响",
+    "组织"
+   ],
+   "oneLiner": "做 AI 产品需要的角色：产品、数据/评测、工程、领域专家，缺一个都会翻车。",
+   "chapters": []
+  },
+  {
+   "no": 54,
+   "p": 54,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582613,
+   "title": "跨行业的自动化潜力",
+   "short": "跨行业的自动",
+   "module": "m6",
+   "duration": 367,
+   "publish": "2025-05-15",
+   "tags": [
+    "影响",
+    "组织"
+   ],
+   "oneLiner": "哪些行业先被改造？信息密集、容错较高、反馈快的行业走得最快。",
+   "chapters": []
+  },
+  {
+   "no": 55,
+   "p": 55,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582538,
+   "title": "对AI的担忧",
+   "short": "对AI的担忧",
+   "module": "m6",
+   "duration": 725,
+   "publish": "2025-05-15",
+   "tags": [
+    "影响",
+    "组织"
+   ],
+   "oneLiner": "真实的担忧有三类：偏见与误导、就业冲击、权力集中——它们都不是「AI 觉醒」。",
+   "chapters": []
+  },
+  {
+   "no": 56,
+   "p": 56,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582708,
+   "title": "人工通用智能",
+   "short": "人工通用智能",
+   "module": "m6",
+   "duration": 236,
+   "publish": "2025-05-15",
+   "tags": [
+    "影响",
+    "组织"
+   ],
+   "oneLiner": "AGI 没有公认定义，争论的核心是「通用」到底指跨任务，还是指像人一样学习。",
+   "chapters": []
+  },
+  {
+   "no": 57,
+   "p": 57,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582556,
+   "title": "负责任的AI",
+   "short": "负责任的AI",
+   "module": "m6",
+   "duration": 283,
+   "publish": "2025-05-15",
+   "tags": [
+    "影响",
+    "组织"
+   ],
+   "oneLiner": "负责任 AI 不是口号，是三层机制：数据与评估、产品约束、组织问责。",
+   "chapters": []
+  },
+  {
+   "no": 58,
+   "p": 58,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582641,
+   "title": "课程总结",
+   "short": "课程总结",
+   "module": "m6",
+   "duration": 120,
+   "publish": "2025-05-15",
+   "tags": [
+    "影响",
+    "组织"
+   ],
+   "oneLiner": "整门课可以压缩成一句话：它在预测下一个词，其余都是这句话的工程化。",
+   "chapters": []
+  },
+  {
+   "no": 59,
+   "p": 59,
+   "bvid": "BV1sMEyzhEM3",
+   "aid": 114511025603856,
+   "cid": 29971582732,
+   "title": "构建一个更智能的世界",
+   "short": "构建一个更智",
+   "module": "m6",
+   "duration": 197,
+   "publish": "2025-05-15",
+   "tags": [
+    "影响",
+    "组织"
+   ],
+   "oneLiner": "结尾讲的不是技术，是位置：你站在链条的哪一环，决定你能做成什么。",
    "chapters": []
   }
  ],

@@ -194,7 +194,7 @@
       <div class="sec-head"><h2><span class="no">MAP</span>课程地图</h2>
         <p>${(C.modules || []).length} 个模块、${C.episodes.length} 集，按依赖顺序排好了，别跳着看</p></div>
       <div class="modrail">${modsHtml}</div>
-      <div class="mapcard"><div data-fig="fig-course-map"></div></div>
+      <div class="mapcard"><div data-fig="${U.mapFigure || 'fig-course-map'}"></div></div>
     </div></section>
 
     ${compareBlock}
@@ -296,7 +296,7 @@
           <span class="mchip2 mc">${esc(mod.name || '')}</span>
           <span class="mchip2">⏱ 时长 <b>${fmtSec(e.duration)}</b></span>
           <span class="mchip2">📚 知识点 <b>${(e.concepts || []).length}</b> 个</span>
-          <span class="mchip2">🎬 <a href="${C.meta.seasonUrl}" target="_blank" rel="noopener">B 站原片</a> <b>${e.bvid}</b></span>
+          <span class="mchip2">🎬 <a href="https://www.bilibili.com/video/${e.bvid}?p=${e.p || 1}" target="_blank" rel="noopener">看这一讲 P${e.p || 1}</a></span>
         </div>
         ${chapters ? `<div class="chaps">${chapters}</div>` : ''}
       </div></div>
