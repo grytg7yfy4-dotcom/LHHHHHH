@@ -23,7 +23,13 @@
       "suppTitle": "知识点补充",
       "qxName": "本课程",
       "refName": "参考课程",
-      "navExtra": []
+      "navExtra": [],
+      "logo": "",
+      "logoColors": [],
+      "searchPlaceholder": "",
+      "cheatPlaceholder": "",
+      "finishedAt": "",
+      "mapFigure": "fig-course-map"
     }
   },
   "modules": [

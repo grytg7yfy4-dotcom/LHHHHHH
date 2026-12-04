@@ -84,7 +84,7 @@ def main():
             dur = int(e.get('page', {}).get('duration') or (e.get('arc') or {}).get('duration') or 0)
             pub = int((e.get('arc') or {}).get('pubdate') or 0)
             eps.append({
-                'no': i, 'bvid': e['bvid'], 'aid': e['aid'], 'cid': e['cid'],
+                'no': i, 'p': 1, 'bvid': e['bvid'], 'aid': e['aid'], 'cid': e['cid'],
                 'title': e['title'], 'duration': dur,
                 'publish': datetime.datetime.fromtimestamp(pub).strftime('%Y-%m-%d') if pub else '',
             })
@@ -92,12 +92,12 @@ def main():
         pub = int(d.get('pubdate') or 0)
         for i, p in enumerate(d['pages'], 1):
             eps.append({
-                'no': i, 'bvid': bvid, 'aid': d['aid'], 'cid': p['cid'],
+                'no': i, 'p': i, 'bvid': bvid, 'aid': d['aid'], 'cid': p['cid'],
                 'title': p.get('part') or ('P%d' % i), 'duration': int(p.get('duration') or 0),
                 'publish': datetime.datetime.fromtimestamp(pub).strftime('%Y-%m-%d') if pub else '',
             })
     else:
-        eps.append({'no': 1, 'bvid': bvid, 'aid': d['aid'], 'cid': d['cid'],
+        eps.append({'no': 1, 'p': 1, 'bvid': bvid, 'aid': d['aid'], 'cid': d['cid'],
                     'title': d.get('title', ''), 'duration': int(d.get('duration') or 0),
                     'publish': datetime.datetime.fromtimestamp(int(d.get('pubdate') or 0)).strftime('%Y-%m-%d')})
 
@@ -144,7 +144,13 @@ def main():
                 'compareTitle': '本课程 vs 参考课程',
                 'compareSub': '逐知识点对比：哪些讲透了、哪些只讲一半、哪些没讲。',
                 'suppTitle': '知识点补充',
+                'logo': (title or '系列')[:1],
+                'logoColors': ['#2563eb', '#7c3aed'],
+                'searchPlaceholder': '搜分集：章节 / 关键概念 / 术语 …',
+                'cheatPlaceholder': '搜公式、指标、算法、选型 …',
+                'finishedAt': '',
                 'heroFigure': False,
+                'mapFigure': 'fig-course-map',
                 'qxName': title,
                 'refName': '参考课程',
                 'navExtra': [],

@@ -43,6 +43,9 @@ python -m http.server 8787 --directory .
 | 想改的东西 | 改哪 |
 | --- | --- |
 | 系列标题、UP 主、B 站链接、首页文案 | `content/meta.json` 的 `meta` / `meta.ui` |
+| **Logo 文字 / 配色 / favicon** | `meta.ui.logo`（1~2 字）、`meta.ui.logoColors`；替换 `assets/favicon.svg` |
+| 首页右侧装饰图 | `meta.ui.heroFigure`（`false` 关闭，或换成自己的 `fig-xxx`） |
+| 课程地图 | `meta.ui.mapFigure`（默认 `fig-course-map`，按数据自动画） |
 | 模块分组（把 15 集分成 5 个模块） | `content/meta.json` 的 `modules`，并给每集 `module` 赋值 |
 | 每集知识点、公式、图、自测 | `content/epXX.json` |
 | 速查表 | `content/cheatsheet.json` |

@@ -5,7 +5,10 @@
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="14" fill="url(#g)"/>
-  <path d="M18 45V20h4.6v9.4h8.2V20h4.6v25h-4.6v-11h-8.2v11z" fill="#fff" opacity=".95"/>
-  <circle cx="47" cy="24" r="4.5" fill="#fff" opacity=".9"/>
-  <path d="M40 45c0-4.6 3.1-8 7-8s7 3.4 7 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>
+  <rect x="14" y="12" width="36" height="42" rx="6" fill="#fff" opacity=".18"/>
+  <rect x="20" y="18" width="24" height="3" rx="1.5" fill="#fff" opacity=".95"/>
+  <rect x="20" y="27" width="24" height="3" rx="1.5" fill="#fff" opacity=".75"/>
+  <rect x="20" y="36" width="16" height="3" rx="1.5" fill="#fff" opacity=".55"/>
+  <circle cx="46" cy="46" r="7" fill="#fff"/>
+  <path d="M43 46l2.2 2.2L49.5 44" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

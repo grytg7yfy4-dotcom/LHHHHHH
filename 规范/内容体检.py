@@ -54,6 +54,17 @@ def main():
         eps[over['no']] = {**eps.get(over['no'], {}), **over}
 
     issues, warns = [], []
+    ui = (meta.get('meta') or {}).get('ui') or {}
+    logo = ui.get('logo')
+    title = (meta.get('meta') or {}).get('short') or ''
+    if not logo:
+        warns.append('meta.ui.logo 未设置（会退化成标题首字，建议显式指定 1~2 字）')
+    elif len(logo) > 2:
+        issues.append('meta.ui.logo 过长（建议 1~2 字）：%s' % logo)
+    elif logo == 'ML' and '机器学习' not in title:
+        warns.append('logo 仍是模板默认的 ML，可能没改系列标识')
+    if not os.path.exists(os.path.join(series, 'assets', 'favicon.svg')):
+        warns.append('缺少 assets/favicon.svg')
     total_c = total_q = 0
     for no in sorted(eps):
         e = eps[no]
