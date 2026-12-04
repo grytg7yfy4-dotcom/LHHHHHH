@@ -24,6 +24,11 @@
    "qxName": "本课程",
    "refName": "参考课程",
    "navExtra": [],
+   "logo": "大",
+   "logoColors": ["#0ea5e9", "#0d9488"],
+   "searchPlaceholder": "搜分集：token / 注意力 / LoRA / 幻觉 …",
+   "cheatPlaceholder": "搜：LoRA / RLHF / 幻觉 / 评测 …",
+   "finishedAt": "",
    "heroFigure": "fig-hero-llm",
    "mapFigure": "fig-course-map-grid"
   }
