@@ -80,7 +80,7 @@
     if (window.ML15_SUPPLEMENT) nav.splice(nav.length - 1, 0, ['suppl', '知识点补充', './supplement.html']);
     (U.navExtra || []).forEach(item => nav.push(item));
     return `<header class="topbar"><div class="inner">
-      <a class="brand" href="./index.html"><span class="logo">ML</span>
+      <a class="brand" href="./index.html"><span class="logo">大</span>
         <span>${esc(C.meta.short)}<small> · 图解笔记</small></span></a>
       <nav class="topnav">
         ${nav.map(([k, t, u]) => `<a href="${u}" class="${active === k ? 'on' : ''}${k === 'ml' || k === 'map' || k === 'blog' ? ' hide-m' : ''}">${t}</a>`).join('')}

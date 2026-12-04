@@ -498,3 +498,10 @@ footer.site a{color:var(--sub)}
   .doc{display:block}
   .concept,.leadcard{break-inside:avoid;box-shadow:none}
 }
+
+/* 大模型入门系列专属：logo 用「大」+ 蓝青渐变，与 ml15 的「ML」蓝紫区分 */
+.brand .logo{
+  font-size:16px;
+  background:linear-gradient(135deg,#0ea5e9,#0d9488);
+  box-shadow:0 6px 16px rgba(14,165,233,.32);
+}
