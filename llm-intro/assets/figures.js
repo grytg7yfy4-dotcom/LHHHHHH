@@ -913,6 +913,75 @@
     return S(s, y0 + (rows - 1) * rowH + 74);
   };
 
+
+  /* ===== 互动图 1：温度 → 概率分布 ===== */
+  F['fig-temp'] = () => {
+    const words = ['水', '液态', '100', '热', '其余'];
+    const logits = [3.0, 1.5, 0.8, 0.2, -1.0];
+    window.__tempDraw = (tv) => {
+      const el = document.getElementById('fig-temp-body');
+      if (!el) return;
+      const ex = logits.map(z => Math.exp(z / tv));
+      const sum = ex.reduce((a, b) => a + b, 0);
+      const ps = ex.map(v => v / sum);
+      const mx = Math.max(...ps);
+      let h = '';
+      ps.forEach((p, i) => {
+        const w = Math.round(300 * p / mx);
+        h += R(96, 22 + i * 34, Math.max(2, w), 20, {
+          rx: 4, fill: i === 0 ? C1 : '#c7d2fe', opacity: i === 0 ? 0.95 : 0.85 });
+        h += T(88, 37 + i * 34, words[i], { size: 10.5, fill: SUB, anchor: 'end' });
+        h += T(96 + w + 8, 37 + i * 34, (p * 100).toFixed(1) + '%', { size: 9.5, fill: MUT });
+      });
+      const entropy = -ps.reduce((a, p) => a + (p > 0 ? p * Math.log(p) : 0), 0);
+      h += T(96, 200, '分布熵 ' + entropy.toFixed(2) + '（越大越随机）', { size: 9.5, fill: MUT });
+      el.innerHTML = S(h, 214);
+      const lab = document.getElementById('fig-temp-lab');
+      if (lab) lab.textContent = 'T = ' + Number(tv).toFixed(1);
+    };
+    setTimeout(() => window.__tempDraw(1), 0);
+    return `
+      <div class="figctl" style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+        <input id="fig-temp-r" type="range" min="0.2" max="2" step="0.1" value="1"
+               style="flex:1;accent-color:var(--accent)"
+               oninput="window.__tempDraw(this.value)">
+        <b id="fig-temp-lab" style="font-size:12.5px;color:var(--ink);min-width:64px">T = 1.0</b>
+      </div>
+      <div id="fig-temp-body" style="color:var(--accent)"></div>`;
+  };
+
+  /* ===== 互动图 2：LoRA rank → 参数量占比 ===== */
+  F['fig-lora'] = () => {
+    const D = 768;
+    window.__loraDraw = (r) => {
+      const el = document.getElementById('fig-lora-body');
+      if (!el) return;
+      const r2 = Number(r);
+      const lora = r2 * (D + D);
+      const full = D * D;
+      const pct = (lora / full) * 100;
+      const w = Math.max(3, Math.round(420 * pct / 100));
+      let h = '';
+      h += T(0, 16, '一层注意力的可训练参数：LoRA vs 全参', { size: 10.5, fill: SUB });
+      h += R(0, 30, 420, 22, { rx: 4, fill: '#e8edf7' });
+      h += R(0, 30, w, 22, { rx: 4, fill: C2, opacity: .9 });
+      h += T(0, 72, `${lora.toLocaleString()} / ${full.toLocaleString()}`, { size: 11, fill: INK, weight: 700 });
+      h += T(0, 90, `占比 ${pct.toFixed(1)}%`, { size: 10.5, fill: pct < 5 ? C2 : C3, weight: 700 });
+      el.innerHTML = S(h, 100);
+      const lab = document.getElementById('fig-lora-lab');
+      if (lab) lab.textContent = 'r = ' + r2;
+    };
+    setTimeout(() => window.__loraDraw(8), 0);
+    return `
+      <div class="figctl" style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+        <input id="fig-lora-r" type="range" min="1" max="16" step="1" value="4"
+               style="flex:1;accent-color:var(--accent)"
+               oninput="window.__loraDraw([1,2,4,8,16,32,64,128][this.value-1])">
+        <b id="fig-lora-lab" style="font-size:12.5px;color:var(--ink);min-width:56px">r = 8</b>
+      </div>
+      <div id="fig-lora-body" style="color:var(--accent)"></div>`;
+  };
+
   /* ---------- 导出 ---------- */
   function render(key, el) {
     const fn = F[key];
