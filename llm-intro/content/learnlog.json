@@ -4,6 +4,90 @@
  "season": "https://www.bilibili.com/video/BV1sMEyzhEM3",
  "entries": [
   {
+   "no": 1,
+   "date": "2026-12-06",
+   "time": "",
+   "title": "EP01 课程介绍",
+   "detail": "手动确认已看完（B 站历史未记录）",
+   "module": "m1",
+   "watched": true,
+   "viewAt": 0,
+   "progress": 410,
+   "duration": 410,
+   "percent": 100,
+   "confirmed": "2026-12-06"
+  },
+  {
+   "no": 2,
+   "date": "2026-12-06",
+   "time": "",
+   "title": "EP02 导言介绍",
+   "detail": "手动确认已看完（B 站历史未记录）",
+   "module": "m1",
+   "watched": true,
+   "viewAt": 0,
+   "progress": 316,
+   "duration": 316,
+   "percent": 100,
+   "confirmed": "2026-12-06"
+  },
+  {
+   "no": 3,
+   "date": "2026-12-06",
+   "time": "",
+   "title": "EP03 生成式人工智能与 LLM",
+   "detail": "手动确认已看完（B 站历史未记录）",
+   "module": "m1",
+   "watched": true,
+   "viewAt": 0,
+   "progress": 264,
+   "duration": 264,
+   "percent": 100,
+   "confirmed": "2026-12-06"
+  },
+  {
+   "no": 4,
+   "date": "2026-12-06",
+   "time": "",
+   "title": "EP04 LLM 用例和任务",
+   "detail": "手动确认已看完（B 站历史未记录）",
+   "module": "m1",
+   "watched": true,
+   "viewAt": 0,
+   "progress": 177,
+   "duration": 177,
+   "percent": 100,
+   "confirmed": "2026-12-06"
+  },
+  {
+   "no": 5,
+   "date": "2026-12-06",
+   "time": "",
+   "title": "EP05 Transformer 之前的文本生成",
+   "detail": "手动确认已看完（B 站历史未记录）",
+   "module": "m1",
+   "watched": true,
+   "viewAt": 0,
+   "progress": 158,
+   "duration": 158,
+   "percent": 100,
+   "confirmed": "2026-12-06"
+  },
+  {
+   "no": 6,
+   "date": "2026-12-06",
+   "time": "",
+   "title": "EP06 Transformer 结构",
+   "detail": "手动确认已看完（B 站历史未记录）",
+   "module": "m1",
+   "watched": true,
+   "viewAt": 0,
+   "progress": 466,
+   "duration": 466,
+   "percent": 100,
+   "confirmed": "2026-12-06"
+  },
+  {
    "no": 7,
    "date": "2026-12-05",
    "time": "21:53",
@@ -18,9 +102,9 @@
   }
  ],
  "summary": {
-  "watched": 0,
+  "watched": 6,
   "total": 59,
-  "minutes": 0,
-  "percent": 0
+  "minutes": 30,
+  "percent": 10
  }
 }
