@@ -4246,7 +4246,7 @@ window.ML15_COURSE = {
   }
  ],
  "log": {
-  "syncedAt": "2026-12-06 22:40",
+  "syncedAt": "2026-12-06 22:50",
   "source": "bilibili",
   "season": "https://www.bilibili.com/video/BV1sMEyzhEM3",
   "entries": [
@@ -4259,7 +4259,8 @@ window.ML15_COURSE = {
     "module": "m1",
     "watched": false,
     "viewAt": 1796478810,
-    "progress": 1,
+    "progress": 3,
+    "percent": 1,
     "duration": 330
    }
   ],

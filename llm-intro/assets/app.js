@@ -47,6 +47,9 @@
   const isDone = no => !!progress.done[no] || logDone(logByNo[no]);
   function saveProgress() { progress.updated = new Date().toISOString(); try { localStorage.setItem(PKEY, JSON.stringify(progress)); } catch (e) { } }
   const doneCount = () => C.episodes.filter(e => isDone(e.no)).length;
+  // 部分观看：日志里有记录、但还没到完成线
+  const partCount = () => C.episodes.filter(e => !isDone(e.no) && logByNo[e.no]
+    && (logByNo[e.no].progress || 0) > 0).length;
   // 已投入时长 = 本地标记的整集 + 日志里实际播放的秒数
   const doneSec = () => C.episodes.reduce((s, e) => {
     if (progress.done[e.no]) return s + e.duration;
@@ -212,6 +215,7 @@
           <div class="progress-nums">
             <span>已学 <b>${doneCount()}</b> / ${C.episodes.length} 集</span>
             <span>已投入 <b>${fmtSec(doneSec())}</b></span>
+        ${partCount() ? '<span>另有 <b>' + partCount() + '</b> 集部分观看</span>' : ''}
             <span>剩余 <b>${fmtSec(total - doneSec())}</b></span>
             <a href="./learn-log.html">查看学习记录 →</a>
           </div>
