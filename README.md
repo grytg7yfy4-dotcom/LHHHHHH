@@ -29,6 +29,7 @@
 | 案例库 | `/mindmap/cases.html` | 1-123 集的综合案例：题目、思路、答案代码、运行结果（也能从导图的知识点直接打开） | `mindmap/cases-data.js` |
 | Python 后端导图 | `/mindmap/fastapi/` | 黑马 FastAPI 68 集：看板 / 知识块 / 思维导图三视图，逐集知识点、可跳 B 站分集、按集打勾 | `mindmap/fastapi/index.html` 内嵌数据 |
 | 数据库导图 | `/mindmap/database/` | 黑马 MySQL 按学习计划收窄到 46 集（建表/增删改查/连接/约束/事务 + SQLAlchemy）：三视图 + 26 集 SQL 代码图 + 执行顺序流程图 | `mindmap/database/index.html` 内嵌数据 |
+| 论文精读 | `/papers/` | 论文逐段拆解，一段只讲一件事：一句话结论 + 最多两段大白话 + 一张图/公式/表 + 一条提醒；当前是 Transformer（8 段 / 4 图 / 3 题），另有公式速查表 | `papers/data/papers.js`、`papers/data/paper-*.js` |
 
 博客和主页用的是**同一份笔记数据**，不会出现「主页有、博客没有」。加一篇笔记，两边同时多一篇。
 
@@ -82,6 +83,12 @@ python 规范/内容体检.py --series series/xxx
 │  ├─ map.css            画布、节点、详情抽屉的样式
 │  ├─ map.js             布局、缩放拖拽、选中高亮
 │  └─ data.js            阶段 / 节点 / 连线（唯一要改的数据文件）
+├─ papers/               论文精读（新模块，纯静态、无构建）
+│  ├─ index.html         论文库：清单 + 进度
+│  ├─ transformer.html   Attention Is All You Need 逐段精读
+│  ├─ cheatsheet.html    公式速查
+│  ├─ assets/            复用 ml15 的设计系统 + 渲染器 + 「论」图标
+│  └─ data/              论文清单与正文（唯一要改的地方）
 ├─ .github/workflows/pages.yml   推 main 就自动发布到 Pages
 ├─ .nojekyll             让 GitHub Pages 跳过 Jekyll 处理
 └─ 启动预览.bat          本地起个服务，方便手机连同一个 WiFi 看
@@ -124,6 +131,18 @@ python 规范/内容体检.py --series series/xxx
 ```
 
 `kind` 只有三种：`done`（绿）、`doing`（黄）、`todo`（灰）。
+
+## 加一篇论文
+
+`papers/` 是三页纯静态：`index.html`（清单）、`<id>.html`（正文）、`cheatsheet.html`（速查表），
+数据全在 `papers/data/`，没有构建步骤。
+
+1. 复制 `papers/data/paper-transformer.js` → `paper-<id>.js`，改 `PAPER_DATA`；
+2. 复制 `papers/transformer.html` → `<id>.html`，改 `body` 的 `data-paper` 和 `<script>` 里的文件名；
+3. 在 `papers/data/papers.js` 的 `papers` 数组里加一条（`status: 'todo'` 先占位）。
+
+每张卡的写法固定：`lead` 一句话结论 → `paras` 最多两段 → 一个 `formula`/`fig`/`table` → 一条 `callout`。
+公式只用 `<sub>/<sup>`，不写 LaTeX。<a href="papers/README.md">详见 papers/README.md</a>。
 
 ## 部署（设置一次，之后每次 push 自动重建）
 
