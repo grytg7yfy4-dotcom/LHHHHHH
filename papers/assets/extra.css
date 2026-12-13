@@ -1,0 +1,13 @@
+/* 论文模块的补充样式：只做三件事 —— 公式在窄屏可换行、标题别太大、小屏省掉冗余导航 */
+.formula .f{overflow-x:auto}
+
+@media (max-width:760px){
+  .formula .f{white-space:normal;font-size:15.5px;overflow-wrap:anywhere;line-height:1.7}
+  .hero h1{font-size:27px;line-height:1.3}
+  .pagehead h1{font-size:24px}
+  .pagehead .sub{font-size:13.5px}
+  .chaps{display:none}
+  .topnav a.hide-m{display:none}
+  .leadcard p{font-size:15px}
+  .concept p,.concept li{font-size:13.8px}
+}
