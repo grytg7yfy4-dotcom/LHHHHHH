@@ -178,7 +178,7 @@
       h('section', null,
         h('div', { class: 'sec-head' },
           h('h2', null, h('span', { class: 'no' }, 'PAPERS'), '论文清单'),
-          h('p', null, '按「读到什么程度」排序，未读的留在队列里')),
+          h('p', null, '现在只有这一篇，读完新的再往下加')),
         grid),
       howto,
       footer());

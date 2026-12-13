@@ -40,48 +40,6 @@ window.PAPERS_INDEX = {
       pages: 'transformer.html',
       cards: 8,
       quiz: 3
-    },
-    {
-      id: 'bert',
-      tag: 'PAPER 02',
-      title: 'BERT',
-      year: 2019,
-      venue: 'NAACL',
-      oneLiner: '只留编码器，用「挖空填词」做预训练，微调一下就能刷遍各种理解类任务。',
-      tags: ['编码器', '预训练'],
-      status: 'todo',
-      color: '#2563eb',
-      pages: 'index.html',
-      cards: 0,
-      quiz: 0
-    },
-    {
-      id: 'gpt3',
-      tag: 'PAPER 03',
-      title: 'GPT-3',
-      year: 2020,
-      venue: 'NeurIPS',
-      oneLiner: '只留解码器，把模型放大到 175B，然后不微调——给几个例子它就会做。',
-      tags: ['解码器', '大模型'],
-      status: 'todo',
-      color: '#7c3aed',
-      pages: 'index.html',
-      cards: 0,
-      quiz: 0
-    },
-    {
-      id: 'vit',
-      tag: 'PAPER 04',
-      title: 'ViT',
-      year: 2021,
-      venue: 'ICLR',
-      oneLiner: '把图片切成 16×16 的小块当 token，Transformer 直接进视觉。',
-      tags: ['视觉', 'Patch'],
-      status: 'todo',
-      color: '#d97706',
-      pages: 'index.html',
-      cards: 0,
-      quiz: 0
     }
   ],
 
