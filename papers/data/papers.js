@@ -14,8 +14,9 @@ window.PAPERS_INDEX = {
     footerNote: '按视频讲解顺序整理，数字取自原论文 · 非逐字稿',
     nav: [
       ['index', '论文库', 'index.html'],
-      ['paper', 'Transformer', 'transformer.html'],
-      ['cheatsheet', '公式速查', 'cheatsheet.html'],
+      ['transformer', 'Transformer', 'transformer.html'],
+      ['gnn', 'GNN', 'gnn.html'],
+      ['cheatsheet', '速查表', 'cheatsheet.html'],
       ['home', '回主页', '../']
     ]
   },
@@ -23,7 +24,7 @@ window.PAPERS_INDEX = {
   hero: {
     title: '论文，<span class="grad">一段一段读</span>',
     lead: '每篇论文拆成几段，一段只讲一件事：<b>它想解决什么问题、怎么做的、结果如何</b>。<br>公式只留必须的，术语随手解释。',
-    pills: ['<b>8</b> 段', '<b>3</b> 道自测', '<b>4</b> 张图', '<b>1</b> 张速查表']
+    pills: ['<b>2</b> 篇', '<b>16</b> 段', '<b>6</b> 道自测', '<b>7</b> 张图']
   },
 
   papers: [
@@ -38,6 +39,20 @@ window.PAPERS_INDEX = {
       status: 'done',
       color: '#0d9488',
       pages: 'transformer.html',
+      cards: 8,
+      quiz: 3
+    },
+    {
+      id: 'gnn',
+      tag: 'PAPER 02',
+      title: 'A Gentle Introduction to GNN',
+      year: 2021,
+      venue: 'Distill',
+      oneLiner: '把图网络讲透的一篇教程：节点收集邻居信息再更新自己，一层 = 一次消息传递。',
+      tags: ['图神经网络', '消息传递'],
+      status: 'done',
+      color: '#2563eb',
+      pages: 'gnn.html',
       cards: 8,
       quiz: 3
     }

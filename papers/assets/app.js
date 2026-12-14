@@ -178,7 +178,7 @@
       h('section', null,
         h('div', { class: 'sec-head' },
           h('h2', null, h('span', { class: 'no' }, 'PAPERS'), '论文清单'),
-          h('p', null, '现在只有这一篇，读完新的再往下加')),
+          h('p', null, '共 ' + idx.papers.length + ' 篇，读完新的再往下加')),
         grid),
       howto,
       footer());
@@ -203,10 +203,10 @@
       h('div', { class: 'meta-row' },
         h('span', { class: 'mchip2 mc', html: '<b>' + P.venue + '</b> · ' + P.year }),
         h('span', { class: 'mchip2', html: P.authors }),
-        h('span', { class: 'mchip2', html: '原文 <b>' + P.pages + '</b> 页 · <b>' + P.secs + '</b> 节' }),
+        h('span', { class: 'mchip2', html: P.metaText || ('原文 <b>' + P.pages + '</b> 页 · <b>' + P.secs + '</b> 节') }),
         h('span', { class: 'mchip2', html: '视频 <b>' + P.videoDur + '</b>' }),
         h('a', { class: 'mchip2', href: P.videoUrl, target: '_blank', rel: 'noopener', html: '李沐精读 ↗' }),
-        h('a', { class: 'mchip2', href: P.arxiv, target: '_blank', rel: 'noopener', html: 'arXiv ↗' })
+        h('a', { class: 'mchip2', href: P.arxiv, target: '_blank', rel: 'noopener', html: P.linkText || 'arXiv ↗' })
       ),
       h('div', { class: 'chaps' },
         sections.slice(0, 4).map(function (s) {
@@ -282,7 +282,7 @@
       h('a', { class: 'next', href: 'cheatsheet.html' }, h('div', { class: 'dir' }, '下一篇 →'), h('div', { class: 't' }, '公式速查表'))
     );
 
-    document.body.appendChild(topbar('paper'));
+    document.body.appendChild(topbar(P.id));
     document.body.appendChild(h('main', { class: 'wrap' },
       head,
       h('div', { class: 'doc' }, toc,

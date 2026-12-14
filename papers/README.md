@@ -12,8 +12,9 @@
 | 页面 | 干什么 |
 | --- | --- |
 | `index.html` | 论文库：清单 + 进度 + 「怎么加一篇」 |
-| `transformer.html` | 本篇正文：8 段拆解 + 4 张图 + 3 道自测 |
-| `cheatsheet.html` | 速查表：5 个公式、3 张表、容易记错的 4 条 |
+| `transformer.html` | Transformer 正文：8 段拆解 + 4 张图 + 3 道自测 |
+| `gnn.html` | 图神经网络入门（Distill）：8 段拆解 + 3 张图 + 3 道自测 |
+| `cheatsheet.html` | Transformer 速查表：5 个公式、3 张表、容易记错的 4 条 |
 
 ## 一篇论文的写法
 
