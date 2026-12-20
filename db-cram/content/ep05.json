@@ -31,7 +31,7 @@
   {
    "h": "数据定义：建立基本表",
    "lead": "**CREATE TABLE 表名（列名 数据类型 [列级约束]，…，[表级约束]）**，重点在数据类型与完整性约束。",
-   "body": "定义基本表的语句格式：CREATE TABLE 表名（列名 数据类型 [列级完整性约束]，…，[表级完整性约束]）。常见数据类型：字符型 CHAR(n)（定长）、VARCHAR(n)（变长）；数值型 SMALLINT、INT、NUMERIC(p,d) / DECIMAL；日期型 DATE；时间型 TIME 等。\n\n常见约束：NOT NULL、UNIQUE、PRIMARY KEY、FOREIGN KEY … REFERENCES …、CHECK。例如给学生表建表：学号是主码，姓名不能为空，性别只能取「男」或「女」，年龄有范围限制。\n\n表级约束和列级约束是对同一约束的两种写法。主码由多个属性组成时（如选课表的学号+课程号），必须用表级约束 PRIMARY KEY (学号, 课程号)。",
+   "body": "定义基本表的语句格式：CREATE TABLE 表名（列名 数据类型 [列级完整性约束]，…，[表级完整性约束]）。常见数据类型：字符型 CHAR(n)（定长）、VARCHAR(n)（变长）；数值型 SMALLINT、INT、NUMERIC(p,d) / DECIMAL；日期型 DATE；时间型 TIME 等。\n\n常见约束：NOT NULL、UNIQUE、PRIMARY KEY、FOREIGN KEY … REFERENCES …、CHECK。例如给学生表建表：学号是主码，姓名不能为空，性别只能取「男」或「女」，年龄有范围限制。\n\n表级约束和列级约束是对同一约束的两种写法。主码由多个属性组成时（如选课表的学号+课程号），必须用表级约束 PRIMARY KEY (学号, 课程号)。\n\n完整性约束如果涉及多个属性列，必须写在表级；只涉及单个属性时，列级或表级都可以。",
    "code": {
     "lang": "sql",
     "title": "建学生表：数据类型 + 三类完整性约束",
@@ -43,7 +43,7 @@
   {
    "h": "修改与删除基本表",
    "lead": "**ALTER TABLE** 改结构（加列、删列、改列），**DROP TABLE** 删整张表。",
-   "body": "修改基本表的语句是 ALTER TABLE，常见操作有：**ADD** 增加列或表级约束；**DROP** 删除列或约束；**ALTER COLUMN** 修改列的数据类型或长度（SQL 标准是 ALTER COLUMN 列 SET DATA TYPE 类型；MySQL 常用 MODIFY COLUMN，SQL Server 用 ALTER COLUMN 列 类型）。\n\n删除基本表用 DROP TABLE 表名 [RESTRICT | CASCADE]。RESTRICT 表示如果有依赖对象（比如视图、外码引用）就拒绝删除；CASCADE 表示把依赖对象一并删除。\n\n注意：删除基本表不只是删数据，而是连表结构（定义）一起删掉。基本表被删后，由它导出的视图可能还在，但已经无法使用。",
+   "body": "修改基本表的语句是 ALTER TABLE，常见操作有：**ADD** 增加列或表级约束；**DROP** 删除列或约束；**ALTER COLUMN** 修改列的数据类型或长度（SQL 标准是 ALTER COLUMN 列 SET DATA TYPE 类型；MySQL 常用 MODIFY COLUMN，SQL Server 用 ALTER COLUMN 列 类型）。\n\n删除基本表用 DROP TABLE 表名 [RESTRICT | CASCADE]。RESTRICT 表示如果有依赖对象（比如视图、外码引用）就拒绝删除；CASCADE 表示把依赖对象一并删除。\n\n注意：删除基本表不只是删数据，而是连表结构（定义）一起删掉。基本表被删后，由它导出的视图可能还在，但已经无法使用。\n\n删除列时同样可以带 RESTRICT / CASCADE：RESTRICT 在有依赖时拒绝删除，CASCADE 会连带删除依赖对象。",
    "code": {
     "lang": "sql",
     "title": "修改与删除基本表",
@@ -55,7 +55,7 @@
   {
    "h": "索引与数据字典",
    "lead": "索引是**加速查找的辅助结构**，用 CREATE INDEX 建立；数据字典则是 DBMS 存放**所有定义信息**的系统表。",
-   "body": "索引可以建立在表的一个或多个列上，格式为 CREATE INDEX 索引名 ON 表名 (列名 [ASC | DESC], …)。删除索引用 DROP INDEX 索引名。修改索引名可用 ALTER INDEX。\n\n索引能加快查询和连接速度，但会占用存储空间，并且插入、删除、更新时要维护索引，会降低更新速度。因此不是索引越多越好，通常建在查询条件、连接属性和排序属性上。\n\n**数据字典**是关系数据库管理系统内部的一组系统表，存放数据库中的所有定义信息：模式、视图、索引的定义、完整性约束、用户权限等。DBMS 执行 SQL 数据定义语句时，实际上就是在更新数据字典中的相应信息。数据字典就像数据库的「新华字典」，记录每个对象是什么、由谁创建、有什么约束。",
+   "body": "索引可以建立在表的一个或多个列上，格式为 CREATE INDEX 索引名 ON 表名 (列名 [ASC | DESC], …)。删除索引用 DROP INDEX 索引名。修改索引名可用 ALTER INDEX。\n\n索引能加快查询和连接速度，但会占用存储空间，并且插入、删除、更新时要维护索引，会降低更新速度。因此不是索引越多越好，通常建在查询条件、连接属性和排序属性上。\n\n**数据字典**是关系数据库管理系统内部的一组系统表，存放数据库中的所有定义信息：模式、视图、索引的定义、完整性约束、用户权限等。DBMS 执行 SQL 数据定义语句时，实际上就是在更新数据字典中的相应信息。数据字典就像数据库的「新华字典」，记录每个对象是什么、由谁创建、有什么约束。\n\n索引只能由数据库管理员（DBA）或表的属主建立。常见类型有唯一索引（UNIQUE，索引列的值不能重复）和聚簇索引（CLUSTER，按索引键集中存放数据）；索引列可指定 ASC / DESC，默认 ASC。",
    "table": {
     "head": ["操作", "语句", "说明"],
     "rows": [
@@ -71,7 +71,7 @@
   {
    "h": "单表查询基础",
    "lead": "**SELECT 列 FROM 表 WHERE 条件**：先确定要显示什么、从哪张表查、按什么条件筛选。",
-   "body": "数据查询的基本格式是 SELECT [DISTINCT] 目标列表达式 FROM 表名 [WHERE 条件] [GROUP BY …] [HAVING …] [ORDER BY …]。写查询前先想清楚三件事：查哪个表、筛选条件是什么、最后显示什么。\n\n查询指定列：SELECT Sno, Sname FROM Student。查询全部列：SELECT * FROM Student，等价于把所有属性列写出来。查询经计算的值：目标列可以是表达式，例如 SELECT Sname, 2026-Sage AS 出生年份 FROM Student；可以用字符串常量（用单引号）和别名 AS。\n\n**DISTINCT** 用于消除重复行。例如成绩表的学号原本会出现多次，SELECT DISTINCT Sno FROM SC 只保留不重复的学号。注意 DISTINCT 作用于整个目标列组合，不是只作用于紧跟它的那一列。",
+   "body": "数据查询的基本格式是 SELECT [DISTINCT] 目标列表达式 FROM 表名 [WHERE 条件] [GROUP BY …] [HAVING …] [ORDER BY …]。写查询前先想清楚三件事：查哪个表、筛选条件是什么、最后显示什么。\n\n查询指定列：SELECT Sno, Sname FROM Student。查询全部列：SELECT * FROM Student，等价于把所有属性列写出来。查询经计算的值：目标列可以是表达式，例如 SELECT Sname, 2026-Sage AS 出生年份 FROM Student；可以用字符串常量（用单引号）和别名 AS。\n\n**DISTINCT** 用于消除重复行。例如成绩表的学号原本会出现多次，SELECT DISTINCT Sno FROM SC 只保留不重复的学号。注意 DISTINCT 作用于整个目标列组合，不是只作用于紧跟它的那一列。\n\n目标列还可以是函数表达式，例如 LOWER(Sdept)、UPPER(Sname)。",
    "code": {
     "lang": "sql",
     "title": "单表查询：指定列、全部列、计算列、去重",
@@ -83,7 +83,7 @@
   {
    "h": "WHERE 条件与谓词",
    "lead": "**比较、范围、集合、字符匹配、空值、多重条件**——WHERE 子句的六类谓词要能对号入座。",
-   "body": "WHERE 后面跟条件表达式，常用谓词有六类：**比较**（=、>、<、>=、<=、<>）；**确定范围**（BETWEEN … AND …、NOT BETWEEN）；**确定集合**（IN、NOT IN）；**字符匹配**（LIKE、NOT LIKE）；**空值**（IS NULL、IS NOT NULL）；**多重条件**（AND、OR、NOT）。\n\n字符匹配中，通配符 % 表示任意长度（可以为 0）的字符串，_ 表示任意单个字符。例如「刘%」匹配所有姓刘的名字，「欧阳_」匹配欧阳后面只有一个字的名字。如果要用 % 或 _ 本身，需用 ESCAPE 指定转义字符。\n\n空值必须用 IS NULL / IS NOT NULL 判断，不能写「= NULL」。AND 的优先级高于 OR，混合时最好加括号。",
+   "body": "WHERE 后面跟条件表达式，常用谓词有六类：**比较**（=、>、<、>=、<=、<>）；**确定范围**（BETWEEN … AND …、NOT BETWEEN）；**确定集合**（IN、NOT IN）；**字符匹配**（LIKE、NOT LIKE）；**空值**（IS NULL、IS NOT NULL）；**多重条件**（AND、OR、NOT）。\n\n字符匹配中，通配符 % 表示任意长度（可以为 0）的字符串，_ 表示任意单个字符。例如「刘%」匹配所有姓刘的名字，「欧阳_」匹配欧阳后面只有一个字的名字。如果要用 % 或 _ 本身，需用 ESCAPE 指定转义字符。\n\n空值必须用 IS NULL / IS NOT NULL 判断，不能写「= NULL」。AND 的优先级高于 OR，混合时最好加括号。\n\nBETWEEN … AND … 包含端点，等价于「>= 下界 AND <= 上界」。",
    "code": {
     "lang": "sql",
     "title": "WHERE 的六类谓词",
@@ -95,7 +95,7 @@
   {
    "h": "排序与聚合函数",
    "lead": "**ORDER BY** 排序（ASC 升序、DESC 降序）；**COUNT / SUM / AVG / MAX / MIN** 做列上的统计。",
-   "body": "ORDER BY 子句按一个或多个列排序，默认升序 ASC，降序用 DESC。例如 ORDER BY Sno ASC, Cno DESC：先按学号升序排，学号相同再按课程号降序排。ORDER BY 通常是查询语句的最后一步（可配合 LIMIT）。\n\n聚合函数（聚集函数）：COUNT 统计个数、SUM 求和、AVG 求平均、MAX 求最大值、MIN 求最小值。COUNT(*) 统计元组个数（包含 NULL 行），COUNT(列名) 只统计该列非 NULL 的行数。SUM、AVG 只对数值列有意义，并且会忽略 NULL。\n\n聚合函数只能出现在 SELECT 列表、HAVING 和 ORDER BY 中，不能直接出现在 WHERE 子句里。例如查询平均成绩大于 80 的课程，要先用 GROUP BY 分组再用 HAVING。",
+   "body": "ORDER BY 子句按一个或多个列排序，默认升序 ASC，降序用 DESC。例如 ORDER BY Sno ASC, Cno DESC：先按学号升序排，学号相同再按课程号降序排。ORDER BY 通常是查询语句的最后一步（可配合 LIMIT）。\n\n聚合函数（聚集函数）：COUNT 统计个数、SUM 求和、AVG 求平均、MAX 求最大值、MIN 求最小值。COUNT(*) 统计元组个数（包含 NULL 行），COUNT(列名) 只统计该列非 NULL 的行数。SUM、AVG 只对数值列有意义，并且会忽略 NULL。\n\n聚合函数只能出现在 SELECT 列表、HAVING 和 ORDER BY 中，不能直接出现在 WHERE 子句里。例如查询平均成绩大于 80 的课程，要先用 GROUP BY 分组再用 HAVING。\n\n聚合函数前可以加 DISTINCT，表示先去重再统计，例如 AVG(DISTINCT Grade)、COUNT(DISTINCT Sno)。",
    "formula": {
     "f": "COUNT(*) / COUNT(DISTINCT 列) / SUM(列) / AVG(列) / MAX(列) / MIN(列)",
     "n": "聚合函数忽略 NULL（COUNT(*) 除外）"
