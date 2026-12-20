@@ -132,11 +132,11 @@
   {
    "h": "连接查询",
    "lead": "**连接查询把多个表按连接条件拼起来**：等值连接、自然连接、自身连接、外连接、多表连接。",
-   "body": "连接查询的 WHERE 子句用来表示连接两个表的条件，称为连接条件（连接谓词）。最常用的是等值连接，例如 Student.Sno = SC.Sno；若两张表有同名属性，要在属性名前加表名区分。\n\n**自然连接**是在所有同名属性上做等值连接，并去掉重复的属性列。**自身连接**是同一张表与自身连接，必须给表起两个不同的别名。例如课程表 Course(Cno, Cname, Cpno, Ccredit) 中 Cpno 是先修课，查询每门课的间接先修课需要三张表分别代表「课程—直接先修—间接先修」。\n\n**外连接**用 LEFT/RIGHT JOIN 保留左 / 右表中不满足连接条件的元组，另一侧填 NULL。**多表连接**就是依次按连接条件把多个表拼起来，例如学生—选课—课程三表连接。",
+   "body": "连接查询的 WHERE 子句用来表示连接两个表的条件，称为连接条件（连接谓词）。最常用的是等值连接，例如 Student.Sno = SC.Sno；若两张表有同名属性，要在属性名前加表名区分。\n\n**自然连接**是在所有同名属性上做等值连接，并去掉重复的属性列。**自身连接**是同一张表与自身连接，必须给表起两个不同的别名。例如课程表 Course(Cno, Cname, Cpno, Ccredit) 中 Cpno 是先修课，查询每门课的间接先修课需要三张表分别代表「课程—直接先修—间接先修」。\n\n**外连接**用 LEFT/RIGHT OUTER JOIN 保留左 / 右表中不满足连接条件的元组，另一侧填 NULL。这里的 OUTER 可以省略，`LEFT JOIN` 就是 `LEFT OUTER JOIN` 的简写，两者完全等价。**多表连接**就是依次按连接条件把多个表拼起来，例如学生—选课—课程三表连接。",
    "code": {
     "lang": "sql",
     "title": "连接查询的四种常见写法",
-    "src": "-- 三表连接：学生、选课、课程\nSELECT Student.Sno, Sname, Cname, Grade\nFROM Student, SC, Course\nWHERE Student.Sno = SC.Sno AND SC.Cno = Course.Cno;\n\n-- 自身连接：查询每门课程的间接先修课\nSELECT A.Cno AS 课程, C.Cno AS 间接先修课\nFROM Course A, Course B, Course C\nWHERE A.Cpno = B.Cno AND B.Cpno = C.Cno;\n\n-- 左外连接：保留所有学生，没有选课的也列出来\nSELECT Student.Sno, Sname, Cno\nFROM Student LEFT JOIN SC ON Student.Sno = SC.Sno;\n\n-- 自然连接：按同名属性自动匹配并去掉重复列（写法因 DBMS 而异）"
+    "src": "-- 三表连接：学生、选课、课程\nSELECT Student.Sno, Sname, Cname, Grade\nFROM Student, SC, Course\nWHERE Student.Sno = SC.Sno AND SC.Cno = Course.Cno;\n\n-- 自身连接：查询每门课程的间接先修课\nSELECT A.Cno AS 课程, C.Cno AS 间接先修课\nFROM Course A, Course B, Course C\nWHERE A.Cpno = B.Cno AND B.Cpno = C.Cno;\n\n-- 左外连接：保留所有学生，没有选课的也列出来\n-- LEFT JOIN 是 LEFT OUTER JOIN 的简写，两者等价\nSELECT Student.Sno, Sname, Ssex, Sage, Sdept, Cno, Grade\nFROM Student LEFT OUTER JOIN SC ON (Student.Sno = SC.Sno);\n\n-- 自然连接：按同名属性自动匹配并去掉重复列（写法因 DBMS 而异）"
    },
    "fig": "fig-sql-order",
    "figCap": "SQL 各子句的书写顺序与执行顺序不同；连接、筛选、分组、排序分别发生在不同阶段。",
