@@ -43,11 +43,11 @@
   {
    "h": "修改与删除基本表",
    "lead": "**ALTER TABLE** 改结构（加列、删列、改列），**DROP TABLE** 删整张表。",
-   "body": "修改基本表的语句是 ALTER TABLE，常见操作有：**ADD** 增加列或表级约束；**DROP** 删除列或约束；**ALTER COLUMN** 修改列的数据类型或长度（不同 DBMS 的写法略有差异，MySQL 常用 MODIFY/CHANGE）。\n\n删除基本表用 DROP TABLE 表名 [RESTRICT | CASCADE]。RESTRICT 表示如果有依赖对象（比如视图、外码引用）就拒绝删除；CASCADE 表示把依赖对象一并删除。\n\n注意：删除基本表不只是删数据，而是连表结构（定义）一起删掉。基本表被删后，由它导出的视图可能还在，但已经无法使用。",
+   "body": "修改基本表的语句是 ALTER TABLE，常见操作有：**ADD** 增加列或表级约束；**DROP** 删除列或约束；**ALTER COLUMN** 修改列的数据类型或长度（SQL 标准是 ALTER COLUMN 列 SET DATA TYPE 类型；MySQL 常用 MODIFY COLUMN，SQL Server 用 ALTER COLUMN 列 类型）。\n\n删除基本表用 DROP TABLE 表名 [RESTRICT | CASCADE]。RESTRICT 表示如果有依赖对象（比如视图、外码引用）就拒绝删除；CASCADE 表示把依赖对象一并删除。\n\n注意：删除基本表不只是删数据，而是连表结构（定义）一起删掉。基本表被删后，由它导出的视图可能还在，但已经无法使用。",
    "code": {
     "lang": "sql",
     "title": "修改与删除基本表",
-    "src": "ALTER TABLE Student ADD Sclass CHAR(10);        -- 加一列\nALTER TABLE Student ADD UNIQUE(Sname);          -- 加唯一约束\nALTER TABLE Student DROP COLUMN Sclass;         -- 删一列\nALTER TABLE Student ALTER COLUMN Sage INT;      -- 改类型（标准写法）\n\nDROP TABLE Student RESTRICT;                    -- 有依赖则拒绝\nDROP TABLE Student CASCADE;                     -- 连带依赖对象一起删"
+    "src": "ALTER TABLE Student ADD Sclass CHAR(10);        -- 加一列\nALTER TABLE Student ADD UNIQUE(Sname);          -- 加唯一约束\nALTER TABLE Student DROP COLUMN Sclass;         -- 删一列\nALTER TABLE Student ALTER COLUMN Sage SET DATA TYPE INT;  -- 改类型（SQL 标准；MySQL 用 MODIFY COLUMN）\n\nDROP TABLE Student RESTRICT;                    -- 有依赖则拒绝\nDROP TABLE Student CASCADE;                     -- 连带依赖对象一起删"
    },
    "pitfall": "DROP TABLE 会删掉表结构和数据，DELETE 只删数据不删表定义；两个都要慎用，尤其是 CASCADE。",
    "tip": "**ALTER 只动结构，DROP 整表消失，DELETE 只清内容。**"
@@ -132,11 +132,11 @@
   {
    "h": "连接查询",
    "lead": "**连接查询把多个表按连接条件拼起来**：等值连接、自然连接、自身连接、外连接、多表连接。",
-   "body": "连接查询的 WHERE 子句用来表示连接两个表的条件，称为连接条件（连接谓词）。最常用的是等值连接，例如 Student.Sno = SC.Sno；若两张表有同名属性，要在属性名前加表名区分。\n\n**自然连接**是在所有同名属性上做等值连接，并去掉重复的属性列。**自身连接**是同一张表与自身连接，必须给表起两个不同的别名。例如课程表 Course(Cno, Cname, Cpno, Ccredit) 中 Cpno 是先修课，查询每门课的间接先修课需要三张表分别代表「课程—直接先修—间接先修」。\n\n**外连接**用 LEFT/RIGHT OUTER JOIN 保留左 / 右表中不满足连接条件的元组，另一侧填 NULL。这里的 OUTER 可以省略，`LEFT JOIN` 就是 `LEFT OUTER JOIN` 的简写，两者完全等价。**多表连接**就是依次按连接条件把多个表拼起来，例如学生—选课—课程三表连接。",
+   "body": "连接查询用 JOIN … ON 指定连接条件（INNER JOIN 的 INNER 可省略；老教材也常把连接条件写在 WHERE 中）。最常用的是等值连接，例如 Student.Sno = SC.Sno；若两张表有同名属性，要在属性名前加表名区分。\n\n**自然连接**是在所有同名属性上做等值连接，并去掉重复的属性列。**自身连接**是同一张表与自身连接，必须给表起两个不同的别名。例如课程表 Course(Cno, Cname, Cpno, Ccredit) 中 Cpno 是先修课，查询每门课的间接先修课需要三张表分别代表「课程—直接先修—间接先修」。\n\n**外连接**用 LEFT/RIGHT [OUTER] JOIN … ON 保留左 / 右表中不满足连接条件的元组，另一侧填 NULL。OUTER 可以省略，最常用的是 `LEFT JOIN` / `RIGHT JOIN`（完整写法 `LEFT OUTER JOIN` / `RIGHT OUTER JOIN` 与之等价）。**多表连接**就是依次按连接条件把多个表拼起来，例如学生—选课—课程三表连接。",
    "code": {
     "lang": "sql",
     "title": "连接查询的四种常见写法",
-    "src": "-- 三表连接：学生、选课、课程\nSELECT Student.Sno, Sname, Cname, Grade\nFROM Student, SC, Course\nWHERE Student.Sno = SC.Sno AND SC.Cno = Course.Cno;\n\n-- 自身连接：查询每门课程的间接先修课\nSELECT A.Cno AS 课程, C.Cno AS 间接先修课\nFROM Course A, Course B, Course C\nWHERE A.Cpno = B.Cno AND B.Cpno = C.Cno;\n\n-- 左外连接：保留所有学生，没有选课的也列出来\n-- LEFT JOIN 是 LEFT OUTER JOIN 的简写，两者等价\nSELECT Student.Sno, Sname, Ssex, Sage, Sdept, Cno, Grade\nFROM Student LEFT OUTER JOIN SC ON (Student.Sno = SC.Sno);\n\n-- 自然连接：按同名属性自动匹配并去掉重复列（写法因 DBMS 而异）"
+    "src": "-- 三表连接：学生、选课、课程（显式 JOIN，最常用）\nSELECT Student.Sno, Sname, Cname, Grade\nFROM Student\nJOIN SC ON Student.Sno = SC.Sno\nJOIN Course ON SC.Cno = Course.Cno;\n\n-- 自身连接：查询每门课程的间接先修课\nSELECT A.Cno AS 课程, C.Cno AS 间接先修课\nFROM Course AS A\nJOIN Course AS B ON A.Cpno = B.Cno\nJOIN Course AS C ON B.Cpno = C.Cno;\n\n-- 左外连接：保留所有学生，没有选课的也列出来\n-- LEFT JOIN 是最常用写法；LEFT OUTER JOIN 完整写法等价\nSELECT Student.Sno, Sname, Ssex, Sage, Sdept, Cno, Grade\nFROM Student LEFT JOIN SC ON (Student.Sno = SC.Sno);\n\n-- 自然连接：按同名属性自动匹配并去掉重复列（写法因 DBMS 而异）"
    },
    "fig": "fig-sql-order",
    "figCap": "SQL 各子句的书写顺序与执行顺序不同；连接、筛选、分组、排序分别发生在不同阶段。",
