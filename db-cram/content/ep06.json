@@ -1,0 +1,156 @@
+{
+ "no": 6,
+ "short": "SQL（下）",
+ "oneLiner": "嵌套查询与集合查询收尾，再讲 INSERT / UPDATE / DELETE 和视图的定义、消解与更新限制。",
+ "core": "SQL 下半场：**用子查询和集合运算把复杂查询拆开，再用更新语句和视图把数据「写」进去、把视角「框」出来。**",
+ "takeaways": [
+  "嵌套查询：子查询可出现在 WHERE / FROM，IN、比较运算符、ANY / ALL、EXISTS 都是它的搭配",
+  "相关子查询依赖外层元组，NOT EXISTS 常用来表达「所有 / 没有」",
+  "UNION 并集去重，UNION ALL 不去重；集合运算要求列数相同、类型兼容",
+  "INSERT 插数据、UPDATE 改数据、DELETE 删数据（不删表结构）；WHERE 省略会作用全表",
+  "视图是虚表，只存定义不存数据；视图消解把对视图的查询改写成对基本表的查询"
+ ],
+ "concepts": [
+  {
+   "h": "嵌套查询基础",
+   "lead": "**一个 SELECT 里再套一个 SELECT**；内层查询（子查询）的结果作为外层查询的条件，不能使用 ORDER BY。",
+   "body": "嵌套查询是指在 SELECT 语句中把一个查询块嵌套在另一个查询块的 WHERE 或 HAVING 子句中（教材里还可以出现在 FROM 子句中，当作派生表）。外层查询称为父查询，内层查询称为子查询。子查询通常用来做「分步求解」：先查出子结果，再拿子结果去筛选外层。\n\n例如：查询与「刘晨」在同一个系的学生。先查出刘晨所在的系，再查该系的其他学生。写成嵌套就是：SELECT Sname FROM Student WHERE Sdept IN (SELECT Sdept FROM Student WHERE Sname='刘晨')。这里的子查询不依赖外层元组，称为**不相关子查询**，只执行一次。\n\n子查询的 SELECT 列表通常只有一列（除非用 EXISTS 或允许比较的场合）；子查询中不能直接使用 ORDER BY，因为结果是一个集合，没有顺序。",
+   "code": {
+    "lang": "sql",
+    "title": "嵌套查询：与「刘晨」同系的学生",
+    "src": "SELECT Sname, Sdept\nFROM Student\nWHERE Sdept IN (\n  SELECT Sdept FROM Student WHERE Sname = '刘晨'\n);"
+   },
+   "pitfall": "把嵌套查询和连接查询混为一谈。嵌套查询是「先算子查询，再拿去筛外层」，不相关子查询只执行一次；连接查询是把两张表拼在一起再筛选。",
+   "tip": "**先写内层「查出什么」，再在外层用 IN / 比较运算符接上。**"
+  },
+  {
+   "h": "比较运算符与 ANY / ALL",
+   "lead": "**比较运算符配子查询要求子查询返回单值；ANY / ALL 允许子查询返回一列多行。**",
+   "body": "当子查询的结果是单个值时，可以直接用比较运算符：>、<、>=、<=、=、<>。例如：查询与「刘晨」同系的学生，子查询返回单个系名，外层可用 = 比较。若子查询可能返回多个值，必须用 IN 或 ANY / ALL。\n\n**ANY**：与子查询结果中的某个值比较成立即可，相当于「存在一个」。例如 Sage > ANY (SELECT Sage FROM Student WHERE Sdept='CS') 表示比计算机系任意一个学生的年龄大，也就是比计算机系最小的年龄大。**ALL**：与子查询结果中的所有值比较都成立，例如 Sage > ALL (...) 表示比计算机系所有学生都大，也就是比最大的还大。\n\n等价关系要会转：> ANY ⇔ > MIN(...)，> ALL ⇔ > MAX(...)；< ANY ⇔ < MAX(...)，< ALL ⇔ < MIN(...)。当子查询结果为空时，ANY 与比较的结果为假，而 ALL 为真（空集上全称命题为真）。",
+   "table": {
+    "head": ["写法", "含义", "等价于"],
+    "rows": [
+     ["> ANY (子查询)", "大于结果中某一个值", "> MIN(子查询)"],
+     ["< ANY (子查询)", "小于结果中某一个值", "< MAX(子查询)"],
+     ["> ALL (子查询)", "大于结果中所有值", "> MAX(子查询)"],
+     ["< ALL (子查询)", "小于结果中所有值", "< MIN(子查询)"],
+     ["= ANY (子查询)", "等于结果中某一个值", "IN (子查询)"]
+    ]
+   },
+   "pitfall": "ANY 不是「全部」，ALL 才是「全部」。ANY 等价于存在一个满足即可，和 MAX/MIN 的对应关系别记反。",
+   "tip": "**ANY 门槛取最宽松（MIN/MAX 反着看），ALL 取最严格。**"
+  },
+  {
+   "h": "EXISTS 与相关子查询",
+   "lead": "**EXISTS 只判断子查询是否为空**；子查询引用外层属性时称为**相关子查询**，外层每取一行就执行一次。",
+   "body": "EXISTS（子查询）不返回具体值，只返回真 / 假：子查询结果非空为真，为空为假。NOT EXISTS 则相反。EXISTS 的子查询 SELECT 后面写什么列都一样，因为只看有没有行。\n\n如果子查询的条件依赖外层查询的属性（例如子查询里出现 Student.Sno），它就是**相关子查询**：外层每取一个元组，子查询就执行一次。典型例子：查询没有选任何课的学生：SELECT Sname FROM Student WHERE NOT EXISTS (SELECT * FROM SC WHERE SC.Sno = Student.Sno)。\n\nNOT EXISTS 是表达「所有」的强大工具。查询选修了全部课程的学生，可以等价写成「不存在一门该学生没有选的课」：外层遍历学生，子查询检查「存在没选的课」，外面再套 NOT EXISTS，这就是双重 NOT EXISTS。",
+   "code": {
+    "lang": "sql",
+    "title": "EXISTS / NOT EXISTS：没有选课的学生",
+    "src": "SELECT Sname\nFROM Student\nWHERE NOT EXISTS (\n  SELECT *\n  FROM SC\n  WHERE SC.Sno = Student.Sno\n);\n\n-- 选修了全部课程的学生（双重 NOT EXISTS）\nSELECT Sname FROM Student S WHERE NOT EXISTS (\n  SELECT * FROM Course C WHERE NOT EXISTS (\n    SELECT * FROM SC WHERE SC.Sno = S.Sno AND SC.Cno = C.Cno\n  )\n);"
+   },
+   "pitfall": "相关子查询和普通子查询的执行次数不同：相关子查询外层每行执行一次，性能开销大；把能改写成连接 / EXISTS 的 IN 子查询改写，有时能显著提速。",
+   "tip": "**EXISTS 看有没有；NOT EXISTS 表达「没有一门 / 一个都不」；相关子查询用外层别名。**"
+  },
+  {
+   "h": "集合查询与派生表",
+   "lead": "**UNION / INTERSECT / EXCEPT** 把多个查询结果做集合运算；**FROM 子查询**就是派生表。",
+   "body": "集合查询是把两个或多个 SELECT 的结果合并 / 求交 / 求差。**UNION** 是并集并去掉重复行；**UNION ALL** 是并集但保留重复行。**INTERSECT** 是交集，**EXCEPT**（Oracle 用 MINUS）是差集。\n\n参与集合运算的各 SELECT 必须具有相同的列数，对应列的数据类型相同或相容；结果列名以第一个查询为准。集合运算通常放在查询的最后，对整个结果做合并。\n\n**派生表**：子查询出现在 FROM 子句中，作为一张「临时表」供外层查询使用，必须给它起别名。例如先按学号分组求平均成绩，再从结果里筛出超过 90 分的：SELECT Sno, avg_g FROM (SELECT Sno, AVG(Grade) AS avg_g FROM SC GROUP BY Sno) AS T WHERE avg_g > 90。",
+   "code": {
+    "lang": "sql",
+    "title": "集合运算与派生表",
+    "src": "-- 计算机系学生 ∪ 年龄小于 19 的学生（去重）\nSELECT Sno FROM Student WHERE Sdept = 'CS'\nUNION\nSELECT Sno FROM Student WHERE Sage < 19;\n\n-- 交集 / 差集\nSELECT Sno FROM Student WHERE Sdept = 'CS'\nINTERSECT\nSELECT Sno FROM Student WHERE Sage < 19;\n\n-- 派生表：FROM 子查询\nSELECT Sno, avg_g\nFROM (SELECT Sno, AVG(Grade) AS avg_g FROM SC GROUP BY Sno) AS T\nWHERE avg_g > 90;"
+   },
+   "pitfall": "UNION 会自动去重，UNION ALL 不会；如果要求保留重复行（例如合并且计数），必须用 UNION ALL。",
+   "tip": "**UNION 去重，UNION ALL 不去重；FROM 里的子查询要起别名。**"
+  },
+  {
+   "h": "数据插入：INSERT",
+   "lead": "**INSERT INTO 表名 (列名…) VALUES (值…) **插入一个元组；也可以 INSERT … SELECT 插入子查询结果。",
+   "body": "插入数据有三种常见形式。第一，插入完整元组：INSERT INTO Student VALUES ('2024001','张三','男',19,'CS')，值的顺序和个数必须与表结构一致。第二，插入部分列：INSERT INTO Student (Sno, Sname, Sdept) VALUES ('2024002','李四','CS')，没有列出的属性取默认值或 NULL（前提是允许为空）。第三，插入子查询结果：INSERT INTO 表名 (列名…) SELECT …，把查询结果批量插进去。\n\n插入时要满足完整性约束：主码不能重复、不能为空；外码值必须存在于被参照表中；CHECK 约束要满足。否则插入会失败。DBMS 也可以一次插入多行（不同 DBMS 语法不同）。",
+   "code": {
+    "lang": "sql",
+    "title": "INSERT 的三种写法",
+    "src": "INSERT INTO Student VALUES ('2024001','张三','男',19,'CS');\nINSERT INTO Student (Sno, Sname, Sdept)\nVALUES ('2024002','李四','CS');\n\nINSERT INTO Student (Sno, Sname, Sdept)\nSELECT Sno, Sname, Sdept FROM OldStudent WHERE Sdept = 'CS';"
+   },
+   "pitfall": "省略列名列表时，VALUES 的个数和顺序必须与建表时的列顺序完全一致；省略列名又只给部分值会直接报错。",
+   "tip": "**指定列名最稳妥；插入前先检查主码、外码、非空约束。**"
+  },
+  {
+   "h": "数据修改：UPDATE",
+   "lead": "**UPDATE 表 SET 列 = 表达式 [WHERE 条件]**；省略 WHERE 会修改整张表的所有元组。",
+   "body": "UPDATE 语句用于修改满足 WHERE 条件的元组。格式：UPDATE 表名 SET 列名 = 表达式, … WHERE 条件。SET 可以同时修改多列，表达式可以使用列的原值和其他表达式。\n\n例如：把学号 2024001 的年龄改为 22：UPDATE Student SET Sage = 22 WHERE Sno = '2024001'。把计算机系所有学生的年龄加 1：UPDATE Student SET Sage = Sage + 1 WHERE Sdept = 'CS'。\n\nWHERE 条件可以是子查询：例如把计算机系所有学生的成绩改为 0，可以先在子查询里查出计算机系学生的学号，再据此更新 SC 表。注意：**省略 WHERE 意味着对所有元组执行更新**，这是很危险的操作，考试也常考「不带 WHERE 的 UPDATE 会怎样」。",
+   "code": {
+    "lang": "sql",
+    "title": "UPDATE：单行、多列、带子查询",
+    "src": "UPDATE Student SET Sage = 22 WHERE Sno = '2024001';\nUPDATE Student SET Sage = Sage + 1 WHERE Sdept = 'CS';\n\nUPDATE SC SET Grade = 0\nWHERE Sno IN (\n  SELECT Sno FROM Student WHERE Sdept = 'CS'\n);"
+   },
+   "pitfall": "不带 WHERE 的 UPDATE 会修改所有元组；更新主码值或外码值时可能违反完整性约束，要特别注意。",
+   "tip": "**UPDATE 一定先写 WHERE 再写 SET 的内容；改前先 SELECT 验证会影响到哪些行。**"
+  },
+  {
+   "h": "数据删除：DELETE",
+   "lead": "**DELETE FROM 表 [WHERE 条件]** 删除的是元组；省略 WHERE 删除表中全部数据，但表结构还在。",
+   "body": "DELETE 语句格式：DELETE FROM 表名 [WHERE 条件]。WHERE 给出要删除的元组应满足的条件，可以是子查询。删除满足条件的整行数据，不能只删某个属性值（置空要用 UPDATE）。\n\n例如：删除学号为 2024001 的学生：DELETE FROM Student WHERE Sno = '2024001'。删除计算机系所有学生的选课记录：DELETE FROM SC WHERE Sno IN (SELECT Sno FROM Student WHERE Sdept='CS')。\n\n**DELETE 与 DROP 的区别**：DELETE 只删数据，表结构和索引仍在；DROP TABLE 删除表结构和数据。不带 WHERE 的 DELETE 清空所有行，但表还留着。如果删除被外码引用的行，可能因参照完整性约束而失败（除非有级联规则）。",
+   "code": {
+    "lang": "sql",
+    "title": "DELETE：单行、多行、带子查询",
+    "src": "DELETE FROM Student WHERE Sno = '2024001';\nDELETE FROM Student WHERE Sdept = 'CS';\n\nDELETE FROM SC\nWHERE Sno IN (SELECT Sno FROM Student WHERE Sdept = 'CS');"
+   },
+   "pitfall": "DELETE FROM 表（没有 WHERE）是清空数据，不是删表；删除表要用 DROP TABLE。两个都不可逆，先备份。",
+   "tip": "**DELETE 删行、不删表；UPDATE 改值、不删行。**"
+  },
+  {
+   "h": "视图：定义、删除与消解",
+   "lead": "视图是**虚表**，数据库只存它的定义；查询视图时用**视图消解**改写成对基本表的查询。",
+   "body": "视图是从一个或几个基本表（或其他视图）导出的表。它和基本表不同：数据库中只存放视图的**定义**，不存放对应的数据；数据仍存放在基本表中。基本表数据变化时，视图查询出来的数据也随之变化。\n\n定义视图：CREATE VIEW 视图名 [(列名…)] AS 子查询 [WITH CHECK OPTION]。WITH CHECK OPTION 表示以后对视图做更新时，必须满足视图定义中的条件。删除视图用 DROP VIEW 视图名 [CASCADE]。\n\n**视图消解**：查询视图时，DBMS 先做有效性检查，然后把对视图的查询转换成等价的、对基本表的查询，最后执行。例如「信息系学生视图」的查询，转换后会在基本表上自动加上「所在系 = 'IS'」的条件。",
+   "code": {
+    "lang": "sql",
+    "title": "定义、使用、删除视图",
+    "src": "CREATE VIEW IS_Student AS\nSELECT Sno, Sname, Sage\nFROM Student\nWHERE Sdept = 'IS'\nWITH CHECK OPTION;\n\nSELECT Sno, Sage FROM IS_Student WHERE Sage < 20;\n-- 消解后等价于：\nSELECT Sno, Sage FROM Student WHERE Sdept = 'IS' AND Sage < 20;\n\nDROP VIEW IS_Student;"
+   },
+   "pitfall": "视图查询结果「看起来像表」，但数据不存两份。视图的列名列表要么全省，要么全给；用 SELECT * 定义视图后再增删列可能有风险，最好显式列名。",
+   "tip": "**视图是窗口，不是仓库。**"
+  },
+  {
+   "h": "视图更新与作用",
+   "lead": "视图更新最终要转换成对基本表的更新，**并非所有视图都可更新**；视图能简化查询、保护数据、提供逻辑独立性。",
+   "body": "对视图的 INSERT / UPDATE / DELETE 操作，最终要由 DBMS 通过视图消解转换成对基本表的更新。但视图是虚表，如果视图的列不是基本表的某些列、或者由聚合 / 分组 / 去重 / 连接导出，就可能无法唯一映射回基本表，不能更新。\n\n一般地，由**单个基本表**导出、保留了主码或候选码、没有分组和聚合的视图是可更新的（具体规则各 DBMS 略有不同）。带 WITH CHECK OPTION 的视图，更新时必须满足视图定义的条件，否则拒绝执行。\n\n视图的作用：**简化用户操作**（把复杂查询封装成视图）、**以多种角度看待同一数据**、**提供逻辑独立性**、**对机密数据提供安全保护**（只把允许看的列做成视图）。",
+   "list": [
+    "可更新：通常要求来自单个基本表，保留主码，不含分组 / 聚合 / DISTINCT",
+    "WITH CHECK OPTION：更新必须满足视图定义条件",
+    "作用：简化查询、多角度、逻辑独立性、安全保护",
+    "视图消解：查询 / 更新都先改写成对基本表的操作"
+   ],
+   "pitfall": "视图是由聚合、分组、连接或 DISTINCT 导出的，一般不能直接更新；即使视图可更新，更新也要满足基本表的完整性约束。",
+   "tip": "**视图三件事：定义（AS 子查询）、消解（转基本表）、更新（能转才可更）。**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "嵌套查询中，IN 与 EXISTS 分别适合什么场景？子查询里出现外层属性叫什么查询？",
+   "a": "IN 适合子查询返回一列值、外层做集合成员判断；EXISTS 只判断子查询结果是否非空，常和 NOT EXISTS 一起表达「所有 / 没有」。子查询引用外层属性时称为相关子查询。",
+   "why": "相关子查询外层每行执行一次；EXISTS 不关心 SELECT 列表写什么，只看有没有行。"
+  },
+  {
+   "q": "X > ANY (S) 和 X > ALL (S) 分别等价于什么？",
+   "a": "X > ANY (S) 等价于 X > MIN(S)（大于最小值即可）；X > ALL (S) 等价于 X > MAX(S)（必须大于最大值）。",
+   "why": "ANY 是「存在一个」，ALL 是「对所有」；对应到最值时要反着看大小关系。"
+  },
+  {
+   "q": "UNION 与 UNION ALL 有什么区别？",
+   "a": "UNION 在合并结果时去掉重复行，UNION ALL 保留重复行。",
+   "why": "两者都要求各 SELECT 列数相同、类型相容；UNION ALL 更快但可能包含重复。"
+  },
+  {
+   "q": "不带 WHERE 的 DELETE 和不带 WHERE 的 UPDATE 分别会怎样？",
+   "a": "DELETE 删除表中所有元组（表结构保留）；UPDATE 修改表中所有元组的指定列。",
+   "why": "两者都是危险操作；删表结构要用 DROP TABLE。"
+  },
+  {
+   "q": "视图的数据存在哪里？查询视图时 DBMS 做了什么？",
+   "a": "数据仍存在基本表中，视图只存定义；查询视图时 DBMS 先检查有效性，再通过视图消解把对视图的查询转换为对基本表的等价查询，然后执行。",
+   "why": "视图是虚表；基本表数据变化，视图查询结果自动跟着变化。"
+  }
+ ]
+}

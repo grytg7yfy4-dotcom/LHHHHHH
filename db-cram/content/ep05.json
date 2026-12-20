@@ -1,0 +1,174 @@
+{
+ "no": 5,
+ "short": "SQL（上）",
+ "oneLiner": "SQL 的五个特点、建表改表删表与索引，再到单表查询、排序、聚合、分组和连接查询。",
+ "core": "SQL 上半场就三件事：**定义表（DDL）、查单表（SELECT … WHERE … GROUP BY）、把多张表接起来（JOIN）**。",
+ "takeaways": [
+  "SQL 五个特点：综合统一、高度非过程化、面向集合、同语法多方式、简洁易学",
+  "DDL 管结构：CREATE / ALTER / DROP TABLE，索引用 CREATE / DROP INDEX",
+  "单表查询三问：从哪个表查、按什么条件筛、显示哪些列",
+  "WHERE 筛行、GROUP BY 分组、HAVING 筛组、ORDER BY 最后排序",
+  "聚合函数忽略 NULL；COUNT(*) 数与 COUNT(列) 数的不是一回事"
+ ],
+ "concepts": [
+  {
+   "h": "SQL 概述与五个特点",
+   "lead": "SQL 是关系数据库的标准语言，**集 DDL、DML、DCL 于一体**，声明「要什么」而不是「怎么做」。",
+   "body": "SQL（Structured Query Language，结构化查询语言）是关系数据库的标准语言。它于 1974 年提出，因为功能强大、使用方便而得到广泛认可。SQL 有五个主要特点。\n\n**综合统一**：SQL 集数据定义语言 DDL、数据操纵语言 DML、数据控制语言 DCL 于一体，可以独立完成数据库生命周期中的定义、查询、更新、控制等操作。**高度非过程化**：用户只要说明「做什么」，不需要指定「怎么做」，存取路径由 DBMS 自动选择。**面向集合的操作方式**：一次操作的对象和结果都可以是元组的集合。\n\n**以同一种语法结构提供多种使用方式**：既可以作为独立语言交互使用，也可以嵌入到高级语言中。**语言简洁、易学易用**：核心功能只用了几个动词，接近英语自然语言。",
+   "table": {
+    "head": ["特点", "一句话解释"],
+    "rows": [
+     ["综合统一", "DDL + DML + DCL 一体，覆盖数据库生命周期"],
+     ["高度非过程化", "只说做什么，不说怎么做"],
+     ["面向集合", "操作对象和结果都可以是元组集合"],
+     ["同语法多方式", "交互式 SQL 与嵌入式 SQL"],
+     ["简洁易学", "核心动词少，接近自然语言"]
+    ]
+   },
+   "pitfall": "「非过程化」不等于「没有过程」。你仍然按语法写 SELECT/FROM/WHERE，只是不需要告诉 DBMS 用哪个索引、怎样遍历。",
+   "tip": "五个词：**综合、非过程、集合、多方式、简洁**。"
+  },
+  {
+   "h": "数据定义：建立基本表",
+   "lead": "**CREATE TABLE 表名（列名 数据类型 [列级约束]，…，[表级约束]）**，重点在数据类型与完整性约束。",
+   "body": "定义基本表的语句格式：CREATE TABLE 表名（列名 数据类型 [列级完整性约束]，…，[表级完整性约束]）。常见数据类型：字符型 CHAR(n)（定长）、VARCHAR(n)（变长）；数值型 SMALLINT、INT、NUMERIC(p,d) / DECIMAL；日期型 DATE；时间型 TIME 等。\n\n常见约束：NOT NULL、UNIQUE、PRIMARY KEY、FOREIGN KEY … REFERENCES …、CHECK。例如给学生表建表：学号是主码，姓名不能为空，性别只能取「男」或「女」，年龄有范围限制。\n\n表级约束和列级约束是对同一约束的两种写法。主码由多个属性组成时（如选课表的学号+课程号），必须用表级约束 PRIMARY KEY (学号, 课程号)。",
+   "code": {
+    "lang": "sql",
+    "title": "建学生表：数据类型 + 三类完整性约束",
+    "src": "CREATE TABLE Student (\n  Sno   CHAR(10)  PRIMARY KEY,\n  Sname VARCHAR(20) NOT NULL UNIQUE,\n  Ssex  CHAR(2)   CHECK (Ssex IN ('男','女')),\n  Sage  SMALLINT  CHECK (Sage BETWEEN 15 AND 45),\n  Sdept VARCHAR(20) DEFAULT '计算机系'\n);\n\nCREATE TABLE SC (\n  Sno   CHAR(10),\n  Cno   CHAR(6),\n  Grade SMALLINT,\n  PRIMARY KEY (Sno, Cno),\n  FOREIGN KEY (Sno) REFERENCES Student(Sno),\n  FOREIGN KEY (Cno) REFERENCES Course(Cno)\n);"
+   },
+   "pitfall": "定长 CHAR 与变长 VARCHAR 不要混：CHAR(n) 长度固定、不足补空格；VARCHAR(n) 按实际长度存，最长为 n。",
+   "tip": "**建表先写列和类型，再写主码、外码、CHECK。**"
+  },
+  {
+   "h": "修改与删除基本表",
+   "lead": "**ALTER TABLE** 改结构（加列、删列、改列），**DROP TABLE** 删整张表。",
+   "body": "修改基本表的语句是 ALTER TABLE，常见操作有：**ADD** 增加列或表级约束；**DROP** 删除列或约束；**ALTER COLUMN** 修改列的数据类型或长度（不同 DBMS 的写法略有差异，MySQL 常用 MODIFY/CHANGE）。\n\n删除基本表用 DROP TABLE 表名 [RESTRICT | CASCADE]。RESTRICT 表示如果有依赖对象（比如视图、外码引用）就拒绝删除；CASCADE 表示把依赖对象一并删除。\n\n注意：删除基本表不只是删数据，而是连表结构（定义）一起删掉。基本表被删后，由它导出的视图可能还在，但已经无法使用。",
+   "code": {
+    "lang": "sql",
+    "title": "修改与删除基本表",
+    "src": "ALTER TABLE Student ADD Sclass CHAR(10);        -- 加一列\nALTER TABLE Student ADD UNIQUE(Sname);          -- 加唯一约束\nALTER TABLE Student DROP COLUMN Sclass;         -- 删一列\nALTER TABLE Student ALTER COLUMN Sage INT;      -- 改类型（标准写法）\n\nDROP TABLE Student RESTRICT;                    -- 有依赖则拒绝\nDROP TABLE Student CASCADE;                     -- 连带依赖对象一起删"
+   },
+   "pitfall": "DROP TABLE 会删掉表结构和数据，DELETE 只删数据不删表定义；两个都要慎用，尤其是 CASCADE。",
+   "tip": "**ALTER 只动结构，DROP 整表消失，DELETE 只清内容。**"
+  },
+  {
+   "h": "索引与数据字典",
+   "lead": "索引是**加速查找的辅助结构**，用 CREATE INDEX 建立；数据字典则是 DBMS 存放**所有定义信息**的系统表。",
+   "body": "索引可以建立在表的一个或多个列上，格式为 CREATE INDEX 索引名 ON 表名 (列名 [ASC | DESC], …)。删除索引用 DROP INDEX 索引名。修改索引名可用 ALTER INDEX。\n\n索引能加快查询和连接速度，但会占用存储空间，并且插入、删除、更新时要维护索引，会降低更新速度。因此不是索引越多越好，通常建在查询条件、连接属性和排序属性上。\n\n**数据字典**是关系数据库管理系统内部的一组系统表，存放数据库中的所有定义信息：模式、视图、索引的定义、完整性约束、用户权限等。DBMS 执行 SQL 数据定义语句时，实际上就是在更新数据字典中的相应信息。数据字典就像数据库的「新华字典」，记录每个对象是什么、由谁创建、有什么约束。",
+   "table": {
+    "head": ["操作", "语句", "说明"],
+    "rows": [
+     ["建索引", "CREATE INDEX idx ON 表(列)", "加速按该列查询 / 排序"],
+     ["删索引", "DROP INDEX 索引名", "索引是独立对象，删除不影响表数据"],
+     ["改索引名", "ALTER INDEX 旧名 RENAME TO 新名", "不同 DBMS 语法略有差异"],
+     ["查看定义", "查数据字典", "表、视图、索引、约束、权限等"]
+    ]
+   },
+   "pitfall": "索引不是越多越好：每个索引都要占空间并在更新时维护；考试问「索引的作用与缺点」要两面都答。",
+   "tip": "**索引像书的目录：查得快，改起来要多翻一页。**"
+  },
+  {
+   "h": "单表查询基础",
+   "lead": "**SELECT 列 FROM 表 WHERE 条件**：先确定要显示什么、从哪张表查、按什么条件筛选。",
+   "body": "数据查询的基本格式是 SELECT [DISTINCT] 目标列表达式 FROM 表名 [WHERE 条件] [GROUP BY …] [HAVING …] [ORDER BY …]。写查询前先想清楚三件事：查哪个表、筛选条件是什么、最后显示什么。\n\n查询指定列：SELECT Sno, Sname FROM Student。查询全部列：SELECT * FROM Student，等价于把所有属性列写出来。查询经计算的值：目标列可以是表达式，例如 SELECT Sname, 2026-Sage AS 出生年份 FROM Student；可以用字符串常量（用单引号）和别名 AS。\n\n**DISTINCT** 用于消除重复行。例如成绩表的学号原本会出现多次，SELECT DISTINCT Sno FROM SC 只保留不重复的学号。注意 DISTINCT 作用于整个目标列组合，不是只作用于紧跟它的那一列。",
+   "code": {
+    "lang": "sql",
+    "title": "单表查询：指定列、全部列、计算列、去重",
+    "src": "SELECT Sno, Sname FROM Student;                     -- 指定列\nSELECT * FROM Student;                              -- 全部列\nSELECT Sname, 2026 - Sage AS 出生年份 FROM Student; -- 计算列 + 别名\nSELECT Sname, '本科学历' AS 学历 FROM Student;      -- 字符串常量\nSELECT DISTINCT Sno FROM SC;                        -- 去掉重复的学号"
+   },
+   "pitfall": "DISTINCT 是修饰整个 SELECT 列表的：SELECT DISTINCT Sno, Cno 去掉的是 (Sno, Cno) 完全相同的行，而不是每个 Sno 只留一个。",
+   "tip": "**SELECT 写要什么，FROM 写从哪来，WHERE 写筛什么。**"
+  },
+  {
+   "h": "WHERE 条件与谓词",
+   "lead": "**比较、范围、集合、字符匹配、空值、多重条件**——WHERE 子句的六类谓词要能对号入座。",
+   "body": "WHERE 后面跟条件表达式，常用谓词有六类：**比较**（=、>、<、>=、<=、<>）；**确定范围**（BETWEEN … AND …、NOT BETWEEN）；**确定集合**（IN、NOT IN）；**字符匹配**（LIKE、NOT LIKE）；**空值**（IS NULL、IS NOT NULL）；**多重条件**（AND、OR、NOT）。\n\n字符匹配中，通配符 % 表示任意长度（可以为 0）的字符串，_ 表示任意单个字符。例如「刘%」匹配所有姓刘的名字，「欧阳_」匹配欧阳后面只有一个字的名字。如果要用 % 或 _ 本身，需用 ESCAPE 指定转义字符。\n\n空值必须用 IS NULL / IS NOT NULL 判断，不能写「= NULL」。AND 的优先级高于 OR，混合时最好加括号。",
+   "code": {
+    "lang": "sql",
+    "title": "WHERE 的六类谓词",
+    "src": "SELECT Sname, Sage FROM Student WHERE Sage < 20;              -- 比较\nSELECT Sname FROM Student WHERE Sage BETWEEN 20 AND 23;       -- 范围\nSELECT Sname, Sdept FROM Student WHERE Sdept IN ('CS','IS');  -- 集合\nSELECT Sname FROM Student WHERE Sname LIKE '刘%';             -- 字符匹配\nSELECT Sname FROM Student WHERE Sname NOT LIKE '刘_';         -- 下划线是单个字符\nSELECT Sname FROM Student WHERE Grade IS NULL;                -- 空值\nSELECT Sname FROM Student WHERE Sdept = 'CS' AND Sage < 20;   -- 多重条件"
+   },
+   "pitfall": "判断 NULL 不能用 `= NULL` 或 `<> NULL`，必须用 IS NULL / IS NOT NULL。NULL 表示「未知」，参与比较时结果是 UNKNOWN。",
+   "tip": "**范围 BETWEEN，集合 IN，模糊 LIKE，空值 IS NULL。**"
+  },
+  {
+   "h": "排序与聚合函数",
+   "lead": "**ORDER BY** 排序（ASC 升序、DESC 降序）；**COUNT / SUM / AVG / MAX / MIN** 做列上的统计。",
+   "body": "ORDER BY 子句按一个或多个列排序，默认升序 ASC，降序用 DESC。例如 ORDER BY Sno ASC, Cno DESC：先按学号升序排，学号相同再按课程号降序排。ORDER BY 通常是查询语句的最后一步（可配合 LIMIT）。\n\n聚合函数（聚集函数）：COUNT 统计个数、SUM 求和、AVG 求平均、MAX 求最大值、MIN 求最小值。COUNT(*) 统计元组个数（包含 NULL 行），COUNT(列名) 只统计该列非 NULL 的行数。SUM、AVG 只对数值列有意义，并且会忽略 NULL。\n\n聚合函数只能出现在 SELECT 列表、HAVING 和 ORDER BY 中，不能直接出现在 WHERE 子句里。例如查询平均成绩大于 80 的课程，要先用 GROUP BY 分组再用 HAVING。",
+   "formula": {
+    "f": "COUNT(*) / COUNT(DISTINCT 列) / SUM(列) / AVG(列) / MAX(列) / MIN(列)",
+    "n": "聚合函数忽略 NULL（COUNT(*) 除外）"
+   },
+   "code": {
+    "lang": "sql",
+    "title": "排序与统计",
+    "src": "SELECT Sno, Cno, Grade FROM SC\nORDER BY Sno ASC, Cno DESC;                  -- 多列排序\n\nSELECT COUNT(*) AS 学生人数 FROM Student;      -- 行数（含 NULL 行）\nSELECT COUNT(Sno) AS 有学号人数 FROM Student;  -- 忽略 NULL\nSELECT AVG(Grade) AS 平均成绩 FROM SC;        -- 自动忽略 NULL\nSELECT MAX(Grade), MIN(Grade) FROM SC;        -- 最高 / 最低分\nSELECT COUNT(DISTINCT Sno) AS 选课人数 FROM SC; -- 去重后计数"
+   },
+   "pitfall": "COUNT(*) 与 COUNT(列) 不一样：列中为 NULL 的行不被 COUNT(列) 计数；另外 WHERE 里不能直接写 COUNT(*) > 3。",
+   "tip": "**排序放最后；统计函数只认非空值。**"
+  },
+  {
+   "h": "分组查询：GROUP BY 与 HAVING",
+   "lead": "**GROUP BY 把行分组，HAVING 筛组**；WHERE 在分组之前筛行，HAVING 在分组之后筛组。",
+   "body": "GROUP BY 子句把查询结果按指定列（或多个列）的值分组，值相同的元组成为一组。分组后，SELECT 列表通常只能出现分组列和聚合函数，不能再写其他非分组列，否则含义不明确。\n\nHAVING 子句用于对分组后的结果施加条件，条件中可以使用聚合函数。例如：查询平均成绩不低于 90 分的学生学号和平均成绩，需要 GROUP BY Sno，再用 HAVING AVG(Grade) >= 90。\n\nWHERE 和 HAVING 的区别是高频考点：WHERE 作用于原始表，在分组之前过滤行，不能用聚合函数；HAVING 作用于分组后的组，可以用聚合函数。如果条件只需要列值，就放在 WHERE；如果条件涉及聚合结果，就放在 HAVING。",
+   "table": {
+    "head": ["子句", "作用对象", "执行时机", "能用聚合函数吗"],
+    "rows": [
+     ["WHERE", "原始表中的行", "分组前", "不能"],
+     ["GROUP BY", "把行分组", "筛行之后", "—"],
+     ["HAVING", "分组后的组", "分组后", "能"],
+     ["ORDER BY", "最终结果", "最后", "能（但建议用别名 / 列）"]
+    ]
+   },
+   "code": {
+    "lang": "sql",
+    "title": "分组与筛组",
+    "src": "SELECT Sno, AVG(Grade) AS 平均分\nFROM SC\nWHERE Grade IS NOT NULL\nGROUP BY Sno\nHAVING AVG(Grade) >= 90\nORDER BY 平均分 DESC;"
+   },
+   "pitfall": "把过滤聚合结果的条件写进 WHERE，例如 WHERE AVG(Grade) >= 90 是错的；应该用 HAVING。",
+   "tip": "**WHERE 先筛行，HAVING 后筛组；分组之后只列分组列和聚合。**"
+  },
+  {
+   "h": "连接查询",
+   "lead": "**连接查询把多个表按连接条件拼起来**：等值连接、自然连接、自身连接、外连接、多表连接。",
+   "body": "连接查询的 WHERE 子句用来表示连接两个表的条件，称为连接条件（连接谓词）。最常用的是等值连接，例如 Student.Sno = SC.Sno；若两张表有同名属性，要在属性名前加表名区分。\n\n**自然连接**是在所有同名属性上做等值连接，并去掉重复的属性列。**自身连接**是同一张表与自身连接，必须给表起两个不同的别名。例如课程表 Course(Cno, Cname, Cpno, Ccredit) 中 Cpno 是先修课，查询每门课的间接先修课需要三张表分别代表「课程—直接先修—间接先修」。\n\n**外连接**用 LEFT/RIGHT JOIN 保留左 / 右表中不满足连接条件的元组，另一侧填 NULL。**多表连接**就是依次按连接条件把多个表拼起来，例如学生—选课—课程三表连接。",
+   "code": {
+    "lang": "sql",
+    "title": "连接查询的四种常见写法",
+    "src": "-- 三表连接：学生、选课、课程\nSELECT Student.Sno, Sname, Cname, Grade\nFROM Student, SC, Course\nWHERE Student.Sno = SC.Sno AND SC.Cno = Course.Cno;\n\n-- 自身连接：查询每门课程的间接先修课\nSELECT A.Cno AS 课程, C.Cno AS 间接先修课\nFROM Course A, Course B, Course C\nWHERE A.Cpno = B.Cno AND B.Cpno = C.Cno;\n\n-- 左外连接：保留所有学生，没有选课的也列出来\nSELECT Student.Sno, Sname, Cno\nFROM Student LEFT JOIN SC ON Student.Sno = SC.Sno;\n\n-- 自然连接：按同名属性自动匹配并去掉重复列（写法因 DBMS 而异）"
+   },
+   "fig": "fig-sql-order",
+   "figCap": "SQL 各子句的书写顺序与执行顺序不同；连接、筛选、分组、排序分别发生在不同阶段。",
+   "pitfall": "自身连接忘记起别名，或别名起错导致条件指代不清；多表连接漏写连接条件会变成笛卡尔积。",
+   "tip": "**有共同属性就写连接条件；自己连自己必须起两个别名。**"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "SQL 的五个特点是什么？「非过程化」具体指什么？",
+   "a": "综合统一、高度非过程化、面向集合的操作方式、同一种语法提供多种使用方式、语言简洁易学。非过程化指只说明「做什么」，不用说明「怎么做」，存取路径由 DBMS 决定。",
+   "why": "「非过程化」是最常考的一个特点，答案要落到「只描述目标，不描述过程」上。"
+  },
+  {
+   "q": "CHAR(n) 与 VARCHAR(n) 有什么区别？DROP TABLE 和 DELETE 有什么区别？",
+   "a": "CHAR(n) 定长、不足补空格；VARCHAR(n) 变长、按实际长度存。DROP TABLE 删除整张表（结构+数据）；DELETE 只删除表中的数据，表结构仍保留。",
+   "why": "两类对比题最容易设陷阱：定长/变长，删表/删数据。"
+  },
+  {
+   "q": "查询「平均成绩大于等于 80 分的学生学号和平均成绩」，条件应该写在 WHERE 还是 HAVING？为什么？",
+   "a": "写在 HAVING。因为 AVG(Grade) 是分组后的聚合结果，必须先 GROUP BY Sno，再在 HAVING 中筛选，WHERE 不能用聚合函数。",
+   "why": "WHERE 筛行、HAVING 筛组；聚合条件只能放 HAVING。"
+  },
+  {
+   "q": "COUNT(*) 和 COUNT(Score) 的结果一定相同吗？",
+   "a": "不一定。COUNT(*) 统计所有行；COUNT(Score) 只统计 Score 非 NULL 的行。",
+   "why": "聚合函数（除 COUNT(*)）都会忽略 NULL 值。"
+  },
+  {
+   "q": "查询每门课的间接先修课需要几张 Course 表参与连接？需要什么条件？",
+   "a": "三张，分别起别名代表「课程本身—直接先修课—间接先修课」；条件为 A.Cpno = B.Cno 且 B.Cpno = C.Cno。",
+   "why": "自身连接的本质是把同一张表当多张表用，别名用来区分不同角色。"
+  }
+ ]
+}
