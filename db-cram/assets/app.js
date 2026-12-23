@@ -500,7 +500,7 @@
 
     <section class="block"><div class="sec-head"><h2><span class="no">TABLE</span>逐集明细</h2><p>按课程顺序</p></div>
       <div class="tablewrap"><table class="logtable"><thead><tr><th>集</th><th>标题</th><th>模块</th><th class="num">时长</th><th class="num">完成时间</th></tr></thead><tbody>${rows}</tbody></table></div>
-      ${C.episodes.some(e => logByNo[e.no] && logByNo[e.no].confirmed) ? '<p class="hint" style="margin:8px 2px 0">* 这几集 B 站最后一次进度没记录到结尾，按本人确认标记为已学完；其余为 B 站同步的真实进度。</p>' : ''}
+      ${C.episodes.some(e => logByNo[e.no] && logByNo[e.no].confirmed) ? '<p class="hint" style="margin:8px 2px 0">* 标 * 的几集为本人确认已学完（没有对应的 B 站观看进度记录）；其余为 B 站同步的真实进度。</p>' : ''}
       <div class="mapcard" style="margin-top:16px"><div data-fig="fig-log-timeline" id="logFig"></div></div>
     </section>
     </div></main>`);
