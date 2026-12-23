@@ -443,7 +443,7 @@
         <div class="when">${esc(e.publish || '')} · 课程更新</div>
         <div class="what">EP${String(e.no).padStart(2, '0')} ${esc(e.short)}</div>
         <div class="detail">时长 ${fmtSec(e.duration)} · ${esc((MOD[e.module] || {}).name || '')}</div></div>`).join('')
-        + `<div class="mini" style="padding:8px 0 0;color:var(--muted);font-size:11.5px">以上是课程发布时间线；用下方脚本同步 B 站观看记录后，这里会换成你的真实学习时间轴。</div>`;
+        + `<div class="mini" style="padding:8px 0 0;color:var(--muted);font-size:11.5px">以上是课程发布时间线；在 content/learnlog.json 记录进度后，这里会换成你的学习时间轴。</div>`;
 
     const rows = C.episodes.map(e => {
       const d = progress.done[e.no], rec = logByNo[e.no];
@@ -484,12 +484,12 @@
       </div>
     </div>
 
-    <section class="block"><div class="sec-head"><h2><span class="no">SYNC</span>同步 B 站观看记录</h2><p>只读你自己的观看历史，不上传账号</p></div>
+    <section class="block"><div class="sec-head"><h2><span class="no">PROGRESS</span>更新学习进度</h2><p>改仓库数据后全设备同步；页面勾选只存本机</p></div>
       <div class="syncbox">
-        <h3>方式一：本地脚本（推荐，真实观看时间）</h3>
-<p>在电脑上运行仓库里的 <code>工具/同步B站学习记录.py</code>（需要 B 站 SESSDATA，只读观看历史、不碰账号），脚本会把这个合集每集的观看时间与进度写入 <code>data/learnlog.js</code>，提交后本页自动更新。SESSDATA 获取：浏览器登录 B 站 → F12 → Application → Cookies → bilibili.com → SESSDATA。</p>
-        <h3 style="margin-top:14px">方式二：手动补录</h3>
-        <p>点每集页面的「标记已学完」，这里会记录完成日期；时间轴按完成时间排序。</p>
+        <h3>方式一：改 content/learnlog.json（推荐，跨设备）</h3>
+<p>在 <code>content/learnlog.json</code> 的 entries 里写每集的 <code>no / watched / progress / duration / confirmed</code>，然后运行 <code>python _build/build.py</code> 并提交推送；本页进度会随仓库更新。</p>
+        <h3 style="margin-top:14px">方式二：页面手动标记（只存这台浏览器）</h3>
+        <p>点每集页面的「标记已学完」，记录会存在浏览器本地；需要跨设备时再写回 content/learnlog.json。</p>
         <div class="row">
           <button class="btn sm" id="exportLog">导出我的学习记录</button>
           <a class="btn sm ghost" href="https://www.bilibili.com/account/history" target="_blank" rel="noopener">打开 B 站观看历史 ↗</a>

@@ -28,7 +28,7 @@
    "logoColors": ["#0f766e", "#0d9488"],
    "searchPlaceholder": "搜分集：三级模式 / 范式 / 关系代数 / SQL …",
    "cheatPlaceholder": "搜：BCNF / 候选码 / GROUP BY / 视图 …",
-   "finishedAt": "",
+   "finishedAt": "2026-12-23",
    "heroFigure": "fig-hero-db",
    "mapFigure": "fig-course-map"
   }

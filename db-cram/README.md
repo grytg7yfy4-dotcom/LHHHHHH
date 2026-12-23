@@ -71,13 +71,15 @@ python -m http.server 8787 --directory .
 python ..\规范\内容体检.py --series db-cram
 ```
 
-## 标记「已学」
+## 学习进度
 
-当前 `content/learnlog.json` 为空，所有集显示「未学」。三种方式：
+当前 6 集全部为**手动确认已看完**（`confirmed` 2026-12-23），课程进度 6/6、已完结；没有同步 B 站真实观看时间（需要 SESSDATA）。
 
-1. 自动同步 B 站观看进度：`工具\同步B站学习记录.bat`（需要 `工具/bili_cookie.txt` 里的 SESSDATA，只读观看历史）；
-2. 手动标记：打开某一集，点「标记已学完」，记录存在浏览器本地（本系列使用独立存储键 `db-cram.progress.v1`，不会和 ml15 / llm-intro 串进度）；
-3. 直接改数据：在 `content/learnlog.json` 的 `entries` 里加 `{"no": 1, "progress": 100, "watched": true}`，重新构建。
+更新进度有三种方式：
+
+1. 直接改数据（跨设备）：在 `content/learnlog.json` 的 `entries` 里为每集写 `no / watched / progress / duration / confirmed`，运行 `python _build/build.py` 后提交推送；
+2. 页面手动标记：打开某一集点「标记已学完」，记录存在浏览器本地（本系列使用独立存储键 `db-cram.progress.v1`，不会和 ml15 / llm-intro 串进度）；
+3. 仓库自带的 `工具/同步B站学习记录.py` 目前只配置了 ml15 的 BV 号；db-cram 六个分集共用一个 BV，如果要同步 B 站历史需要按分集 cid 扩展脚本。
 
 ## 和模板的差异
 
