@@ -1,7 +1,7 @@
 {
  "no": 6,
  "short": "SQL（下）",
- "oneLiner": "嵌套查询与集合查询收尾，再讲 INSERT / UPDATE / DELETE 和视图的定义、消解与更新限制。",
+ "oneLiner": "嵌套查询与集合查询收尾，再讲 INSERT / UPDATE / DELETE 和视图的定义、消解与更新限制。 教材补充涵盖视图、触发器、权限、事务、并发、备份、日志。",
  "core": "SQL 下半场：**用子查询和集合运算把复杂查询拆开，再用更新语句和视图把数据「写」进去、把视角「框」出来。**",
  "takeaways": [
   "嵌套查询：子查询可出现在 WHERE / FROM，IN、比较运算符、ANY / ALL、EXISTS 都是它的搭配",
@@ -13,49 +13,73 @@
  "concepts": [
   {
    "h": "嵌套查询基础",
-   "lead": "**一个 SELECT 里再套一个 SELECT**；内层查询（子查询）的结果作为外层查询的条件，不能使用 ORDER BY。",
-   "body": "嵌套查询是指在 SELECT 语句中把一个查询块嵌套在另一个查询块的 WHERE 或 HAVING 子句中（教材里还可以出现在 FROM 子句中，当作派生表）。外层查询称为父查询，内层查询称为子查询。子查询通常用来做「分步求解」：先查出子结果，再拿子结果去筛选外层。\n\n例如：查询与「刘晨」在同一个系的学生。先查出刘晨所在的系，再查该系的其他学生。写成嵌套就是：SELECT Sname FROM Student WHERE Sdept IN (SELECT Sdept FROM Student WHERE Sname='刘晨')。这里的子查询不依赖外层元组，称为**不相关子查询**，只执行一次。\n\n子查询的 SELECT 列表通常只有一列（除非用 EXISTS 或允许比较的场合）；子查询中不能直接使用 ORDER BY，因为结果是一个集合，没有顺序。",
+   "lead": "**一个 SELECT 里再套一个 SELECT**；内层查询（子查询）的结果作为外层查询的条件，最终显示顺序由外层 ORDER BY 决定。",
+   "body": "嵌套查询是指在 SELECT 语句中把一个查询块嵌套在另一个查询块的 WHERE 或 HAVING 子句中（教材里还可以出现在 FROM 子句中，当作派生表）。外层查询称为父查询，内层查询称为子查询。子查询通常用来做「分步求解」：先查出子结果，再拿子结果去筛选外层。\n\n例如：查询与「刘晨」在同一个系的学生。先查出刘晨所在的系，再查该系的学生（包括刘晨本人）。写成嵌套就是：SELECT Sname FROM Student WHERE Sdept IN (SELECT Sdept FROM Student WHERE Sname='刘晨')。这里的子查询不依赖外层元组，称为**不相关子查询**，逻辑上可独立计算，实际执行次数由优化器决定。\n\n子查询的 SELECT 列表通常只有一列（除非用 EXISTS 或允许比较的场合）；子查询可在支持的场景中排序，如派生表配合 LIMIT 取前几行。",
    "code": {
     "lang": "sql",
     "title": "嵌套查询：与「刘晨」同系的学生",
     "src": "SELECT Sname, Sdept\nFROM Student\nWHERE Sdept IN (\n  SELECT Sdept FROM Student WHERE Sname = '刘晨'\n);"
    },
-   "pitfall": "把嵌套查询和连接查询混为一谈。嵌套查询是「先算子查询，再拿去筛外层」，不相关子查询只执行一次；连接查询是把两张表拼在一起再筛选。",
+   "pitfall": "把嵌套查询和连接查询混为一谈。嵌套查询是「先算子查询，再拿去筛外层」，不相关子查询逻辑上可独立计算，实际执行次数由优化器决定；连接查询是把两张表拼在一起再筛选。",
    "tip": "**先写内层「查出什么」，再在外层用 IN / 比较运算符接上。**"
   },
   {
    "h": "比较运算符与 ANY / ALL",
    "lead": "**比较运算符配子查询要求子查询返回单值；ANY / ALL 允许子查询返回一列多行。**",
-   "body": "当子查询的结果是单个值时，可以直接用比较运算符：>、<、>=、<=、=、<>。例如：查询与「刘晨」同系的学生，子查询返回单个系名，外层可用 = 比较。若子查询可能返回多个值，必须用 IN 或 ANY / ALL。\n\n**ANY**：与子查询结果中的某个值比较成立即可，相当于「存在一个」。例如 Sage > ANY (SELECT Sage FROM Student WHERE Sdept='CS') 表示比计算机系任意一个学生的年龄大，也就是比计算机系最小的年龄大。**ALL**：与子查询结果中的所有值比较都成立，例如 Sage > ALL (...) 表示比计算机系所有学生都大，也就是比最大的还大。\n\n等价关系要会转：> ANY ⇔ > MIN(...)，> ALL ⇔ > MAX(...)；< ANY ⇔ < MAX(...)，< ALL ⇔ < MIN(...)。当子查询结果为空时，ANY 与比较的结果为假，而 ALL 为真（空集上全称命题为真）。\n\n另外，SQL 标准中的 SOME 与 ANY 同义，写 SOME 或 ANY 效果相同。",
+   "body": "当子查询的结果是单个值时，可以直接用比较运算符：>、<、>=、<=、=、<>。例如：查询与「刘晨」同系的学生，子查询返回单个系名，外层可用 = 比较。若子查询可能返回多个值，必须用 IN 或 ANY / ALL。\n\n**ANY**：与子查询结果中的某个值比较成立即可，相当于「存在一个」。例如 Sage > ANY (SELECT Sage FROM Student WHERE Sdept='CS') 表示比计算机系任意一个学生的年龄大，也就是比计算机系最小的年龄大。**ALL**：与子查询结果中的所有值比较都成立，例如 Sage > ALL (...) 表示比计算机系所有学生都大，也就是比最大的还大。\n\n当子查询非空且不含 NULL 时可以转换：> ANY ⇔ > MIN(...)，> ALL ⇔ > MAX(...)；< ANY ⇔ < MAX(...)，< ALL ⇔ < MIN(...)。当子查询结果为空时，ANY 与比较的结果为假，而 ALL 为真（空集上全称命题为真）。\n\n另外，SQL 标准中的 SOME 与 ANY 同义，写 SOME 或 ANY 效果相同。",
    "table": {
-    "head": ["写法", "含义", "等价于"],
+    "head": [
+     "写法",
+     "含义",
+     "等价于"
+    ],
     "rows": [
-     ["> ANY (子查询)", "大于结果中某一个值", "> MIN(子查询)"],
-     ["< ANY (子查询)", "小于结果中某一个值", "< MAX(子查询)"],
-     ["> ALL (子查询)", "大于结果中所有值", "> MAX(子查询)"],
-     ["< ALL (子查询)", "小于结果中所有值", "< MIN(子查询)"],
-     ["= ANY (子查询)", "等于结果中某一个值", "IN (子查询)"]
+     [
+      "> ANY (子查询)",
+      "大于结果中某一个值",
+      "> MIN(子查询)"
+     ],
+     [
+      "< ANY (子查询)",
+      "小于结果中某一个值",
+      "< MAX(子查询)"
+     ],
+     [
+      "> ALL (子查询)",
+      "大于结果中所有值",
+      "> MAX(子查询)"
+     ],
+     [
+      "< ALL (子查询)",
+      "小于结果中所有值",
+      "< MIN(子查询)"
+     ],
+     [
+      "= ANY (子查询)",
+      "等于结果中某一个值",
+      "IN (子查询)"
+     ]
     ]
    },
-   "pitfall": "ANY 不是「全部」，ALL 才是「全部」。ANY 等价于存在一个满足即可，和 MAX/MIN 的对应关系别记反。",
+   "pitfall": "下表最值换算要求子查询非空且不含 NULL。空集时 ANY 为假、ALL 为真，MIN 和 MAX 则返回 NULL。",
    "tip": "**ANY 门槛取最宽松（MIN/MAX 反着看），ALL 取最严格。**"
   },
   {
    "h": "EXISTS 与相关子查询",
    "lead": "**EXISTS 只判断子查询是否为空**；子查询引用外层属性时称为**相关子查询**，外层每取一行就执行一次。",
-   "body": "EXISTS（子查询）不返回具体值，只返回真 / 假：子查询结果非空为真，为空为假。NOT EXISTS 则相反。EXISTS 的子查询 SELECT 后面写什么列都一样，因为只看有没有行。\n\n如果子查询的条件依赖外层查询的属性（例如子查询里出现 Student.Sno），它就是**相关子查询**：外层每取一个元组，子查询就执行一次。典型例子：查询没有选任何课的学生：SELECT Sname FROM Student WHERE NOT EXISTS (SELECT * FROM SC WHERE SC.Sno = Student.Sno)。\n\nNOT EXISTS 是表达「所有」的强大工具。查询选修了全部课程的学生，可以等价写成「不存在一门该学生没有选的课」：外层遍历学生，子查询检查「存在没选的课」，外面再套 NOT EXISTS，这就是双重 NOT EXISTS。",
+   "body": "EXISTS（子查询）不返回具体值，只返回真 / 假：子查询结果非空为真，为空为假。NOT EXISTS 则相反。EXISTS 的子查询 SELECT 后面写什么列都一样，因为只看有没有行。\n\n如果子查询的条件依赖外层查询的属性（例如子查询里出现 Student.Sno），它就是**相关子查询**：逻辑上按外层行求值，实际执行计划可能被优化。典型例子：查询没有选任何课的学生：SELECT Sname FROM Student WHERE NOT EXISTS (SELECT * FROM SC WHERE SC.Sno = Student.Sno)。\n\nNOT EXISTS 是表达「所有」的强大工具。查询选修了全部课程的学生，可以等价写成「不存在一门该学生没有选的课」：外层遍历学生，子查询检查「存在没选的课」，外面再套 NOT EXISTS，这就是双重 NOT EXISTS。",
    "code": {
     "lang": "sql",
     "title": "EXISTS / NOT EXISTS：没有选课的学生",
     "src": "SELECT Sname\nFROM Student\nWHERE NOT EXISTS (\n  SELECT *\n  FROM SC\n  WHERE SC.Sno = Student.Sno\n);\n\n-- 选修了全部课程的学生（双重 NOT EXISTS）\nSELECT Sname FROM Student S WHERE NOT EXISTS (\n  SELECT * FROM Course C WHERE NOT EXISTS (\n    SELECT * FROM SC WHERE SC.Sno = S.Sno AND SC.Cno = C.Cno\n  )\n);"
    },
-   "pitfall": "相关子查询和普通子查询的执行次数不同：相关子查询外层每行执行一次，性能开销大；把能改写成连接 / EXISTS 的 IN 子查询改写，有时能显著提速。",
+   "pitfall": "相关子查询和普通子查询的执行次数不同：相关子查询逻辑上逐行求值，实际执行次数由优化器决定，性能开销大；把能改写成连接 / EXISTS 的 IN 子查询改写，有时能显著提速。",
    "tip": "**EXISTS 看有没有；NOT EXISTS 表达「没有一门 / 一个都不」；相关子查询用外层别名。**"
   },
   {
    "h": "集合查询与派生表",
    "lead": "**UNION / INTERSECT / EXCEPT** 把多个查询结果做集合运算；**FROM 子查询**就是派生表。",
-   "body": "集合查询是把两个或多个 SELECT 的结果合并 / 求交 / 求差。**UNION** 是并集并去掉重复行；**UNION ALL** 是并集但保留重复行。**INTERSECT** 是交集，**EXCEPT**（Oracle 用 MINUS）是差集。\n\n参与集合运算的各 SELECT 必须具有相同的列数，对应列的数据类型相同或相容；结果列名以第一个查询为准。集合运算通常放在查询的最后，对整个结果做合并。\n\n**派生表**：子查询出现在 FROM 子句中，作为一张「临时表」供外层查询使用，必须给它起别名。例如先按学号分组求平均成绩，再从结果里筛出超过 90 分的：SELECT Sno, avg_g FROM (SELECT Sno, AVG(Grade) AS avg_g FROM SC GROUP BY Sno) AS T WHERE avg_g > 90。",
+   "body": "集合查询是把两个或多个 SELECT 的结果合并 / 求交 / 求差。**UNION** 是并集并去掉重复行；**UNION ALL** 是并集但保留重复行。MySQL 8.0.31 起支持以下两种运算。**INTERSECT** 是交集，**EXCEPT**（Oracle 用 MINUS）是差集。\n\n参与集合运算的各 SELECT 必须具有相同的列数，对应列的数据类型相同或相容；结果列名以第一个查询为准。集合运算通常放在查询的最后，对整个结果做合并。\n\n**派生表**：子查询出现在 FROM 子句中，作为一张「临时表」供外层查询使用，必须给它起别名。例如先按学号分组求平均成绩，再从结果里筛出超过 90 分的：SELECT Sno, avg_g FROM (SELECT Sno, AVG(Grade) AS avg_g FROM SC GROUP BY Sno) AS T WHERE avg_g > 90。",
    "code": {
     "lang": "sql",
     "title": "集合运算与派生表",
@@ -97,13 +121,13 @@
     "title": "DELETE：单行、多行、带子查询",
     "src": "DELETE FROM Student WHERE Sno = '2024001';\nDELETE FROM Student WHERE Sdept = 'CS';\n\nDELETE FROM SC\nWHERE Sno IN (SELECT Sno FROM Student WHERE Sdept = 'CS');"
    },
-   "pitfall": "DELETE FROM 表（没有 WHERE）是清空数据，不是删表；删除表要用 DROP TABLE。两个都不可逆，先备份。",
+   "pitfall": "DELETE FROM 表（没有 WHERE）是清空数据，不是删表；删除表要用 DROP TABLE。InnoDB 事务中未提交的 DELETE 可回滚，普通表 DROP TABLE 会隐式提交。",
    "tip": "**DELETE 删行、不删表；UPDATE 改值、不删行。**"
   },
   {
    "h": "视图：定义、删除与消解",
    "lead": "视图是**虚表**，数据库只存它的定义；查询视图时用**视图消解**改写成对基本表的查询。",
-   "body": "视图是从一个或几个基本表（或其他视图）导出的表。它和基本表不同：数据库中只存放视图的**定义**，不存放对应的数据；数据仍存放在基本表中。基本表数据变化时，视图查询出来的数据也随之变化。\n\n定义视图：CREATE VIEW 视图名 [(列名…)] AS 子查询 [WITH CHECK OPTION]。WITH CHECK OPTION 表示以后对视图做更新时，必须满足视图定义中的条件。删除视图用 DROP VIEW 视图名 [CASCADE]。\n\n**视图消解**：查询视图时，DBMS 先做有效性检查，然后把对视图的查询转换成等价的、对基本表的查询，最后执行。例如「信息系学生视图」的查询，转换后会在基本表上自动加上「所在系 = 'IS'」的条件。\n\nDROP VIEW 带 CASCADE 时，会连同由该视图导出的其他视图一起删除；基本表被删除后，由它导出的视图定义还在，但已经无法使用。定义视图时列名列表可以省略，此时使用子查询的列名；若子查询中有表达式、函数或聚合列，必须显式指定列名。",
+   "body": "视图是从一个或几个基本表（或其他视图）导出的表。它和基本表不同：数据库中只存放视图的**定义**，不存放对应的数据；数据仍存放在基本表中。基本表数据变化时，视图查询出来的数据也随之变化。\n\n定义视图：CREATE VIEW 视图名 [(列名…)] AS 子查询 [WITH CHECK OPTION]。WITH CHECK OPTION 表示以后对视图做更新时，必须满足视图定义中的条件。删除视图用 DROP VIEW 视图名 [CASCADE]。\n\n**视图消解**：查询视图时，DBMS 先做有效性检查，然后把对视图的查询转换成等价的、对基本表的查询，最后执行。例如「信息系学生视图」的查询，转换后会在基本表上自动加上「所在系 = 'IS'」的条件。\n\nMySQL 中 DROP VIEW 的 CASCADE 不会自动清理依赖视图；基本表被删除后，由它导出的视图定义还在，但已经无法使用。定义视图时列名列表可以省略，此时使用子查询的列名；若子查询中有表达式、函数或聚合列，必须显式指定列名。",
    "code": {
     "lang": "sql",
     "title": "定义、使用、删除视图",
@@ -124,17 +148,116 @@
    ],
    "pitfall": "视图是由聚合、分组、连接或 DISTINCT 导出的，一般不能直接更新；即使视图可更新，更新也要满足基本表的完整性约束。",
    "tip": "**视图三件事：定义（AS 子查询）、消解（转基本表）、更新（能转才可更）。**"
+  },
+  {
+   "h": "视图的作用与基本语法",
+   "body": "普通视图保存查询定义。封装常用连接能简化查询，给不同角色展示不同列能限制信息暴露。基本表重构后，调整视图定义还可以维持原有查询接口。要限制访问，还须控制底表权限。 示例沿用第 5 讲练习库的 Student(Sno,Sname,Sdept,Sage) 与 SC(Sno,Cno,Grade)。",
+   "code": {
+    "lang": "sql",
+    "title": "视图的作用与基本语法",
+    "src": "CREATE VIEW IS_Student AS\nSELECT Sno, Sname, Sage, Sdept\nFROM Student WHERE Sdept = 'IS'\nWITH CHECK OPTION;\n\nSELECT * FROM IS_Student WHERE Sage < 20;\nSHOW CREATE VIEW IS_Student;\nALTER VIEW IS_Student AS\nSELECT Sno, Sname FROM Student WHERE Sdept = 'IS';\nDROP VIEW IS_Student;"
+   },
+   "pitfall": "WITH CHECK OPTION 要求通过可更新视图插入或修改后的行仍满足条件。ALTER VIEW 重写定义时想保留检查就再写一次。",
+   "lead": "李辉第 2 版 · 第 9、10 章 · 老师强调"
+  },
+  {
+   "h": "按学号建立平均成绩视图",
+   "body": "先写能独立执行的查询，再在前面加 CREATE VIEW。用 AS 给聚合结果取列名。",
+   "code": {
+    "lang": "sql",
+    "title": "按学号建立平均成绩视图",
+    "src": "CREATE VIEW Student_Avg AS\nSELECT Sno, AVG(Grade) AS AvgGrade\nFROM SC GROUP BY Sno;\n\nSELECT Sno, AvgGrade FROM Student_Avg\nWHERE AvgGrade >= 80;"
+   },
+   "pitfall": "分组视图不能直接更新平均分。没有选课记录的学生不会出现在此视图中。",
+   "lead": "李辉第 2 版 · 第 9、10 章 · 老师强调"
+  },
+  {
+   "h": "常用函数与相关子查询",
+   "body": "COUNT、AVG 等对组计算。ROUND 保留小数位，CONCAT 拼接字符串，CHAR_LENGTH 数字符，CURDATE 取当前日期，COALESCE 返回首个非 NULL 参数。查高于本门课平均分的记录，要在子查询中关联课程号。",
+   "code": {
+    "lang": "sql",
+    "title": "常用函数与相关子查询",
+    "src": "SELECT X.Sno,X.Cno,X.Grade FROM SC X\nWHERE X.Grade > (SELECT AVG(Y.Grade) FROM SC Y\n                 WHERE Y.Cno=X.Cno);"
+   },
+   "pitfall": "AVG(COALESCE(Grade,0)) 把缺考当零分，AVG(Grade) 忽略空值。",
+   "lead": "李辉第 2 版 · 第 8、11–16 章"
+  },
+  {
+   "h": "触发器与事件",
+   "body": "触发器由表上的 INSERT、UPDATE 或 DELETE 激活。BEFORE 可校验或调整 NEW，AFTER 可记录变化。事件由调度器按时间执行，需要开启事件调度器。",
+   "code": {
+    "lang": "sql",
+    "title": "触发器与事件",
+    "src": "CREATE TABLE GradeLog (\n  Sno CHAR(6), Cno CHAR(4),\n  old_grade DECIMAL(5,2), new_grade DECIMAL(5,2)\n);\nCREATE TRIGGER log_grade AFTER UPDATE ON SC\nFOR EACH ROW INSERT INTO GradeLog\nVALUES (OLD.Sno, OLD.Cno, OLD.Grade, NEW.Grade);\nSHOW TRIGGERS;\n-- DROP TRIGGER log_grade;\n-- 每天统计选课数，假设已建 DailyCount(d,n)\n-- CREATE EVENT count_sc ON SCHEDULE EVERY 1 DAY\n-- DO INSERT INTO DailyCount SELECT CURDATE(), COUNT(*) FROM SC;"
+   },
+   "pitfall": "该示例记录每次行更新，包括成绩未改变的更新。",
+   "lead": "李辉第 2 版 · 第 8、11–16 章"
+  },
+  {
+   "h": "用户与权限",
+   "body": "MySQL 账号由用户名和主机共同标识。GRANT 授权，REVOKE 收回权限，WITH GRANT OPTION 允许转授相应权限。以下假设账号已存在。",
+   "code": {
+    "lang": "sql",
+    "title": "用户与权限",
+    "src": "GRANT SELECT ON db_revision.Student_Avg TO 'reader'@'localhost';\nSHOW GRANTS FOR 'reader'@'localhost';\nREVOKE SELECT ON db_revision.Student_Avg FROM 'reader'@'localhost';"
+   },
+   "pitfall": "授权范围可写 库名.* 或 库名.对象名。按需要授予最小范围。",
+   "lead": "李辉第 2 版 · 第 8、11–16 章"
+  },
+  {
+   "h": "事务 ACID 与控制语句",
+   "body": "原子性保证一组操作全做或全撤销。一致性要求事务从一个合法状态到另一个合法状态。隔离性约束并发干扰。持久性保证已提交的结果在故障恢复后仍保留。",
+   "code": {
+    "lang": "sql",
+    "title": "事务 ACID 与控制语句",
+    "src": "START TRANSACTION;\nUPDATE SC SET Grade=88 WHERE Sno='S1' AND Cno='C1';\nSAVEPOINT p;\nUPDATE SC SET Grade=60 WHERE Sno='S1' AND Cno='C1';\nROLLBACK TO p;\nCOMMIT;"
+   },
+   "pitfall": "ROLLBACK TO 只撤销保存点之后的修改，事务还在继续。",
+   "lead": "李辉第 2 版 · 第 8、11–16 章"
+  },
+  {
+   "h": "隔离级别与并发异常",
+   "body": "脏读是读到未提交后又回滚的值。不可重复读是重读同一行发现值变化。幻读是按同一条件重查发现行集合变化。丢失更新常见于两个事务都按旧值计算后覆盖写入。按标准最低保证，读未提交可能出现前三种，读已提交防脏读，可重复读再防不可重复读，串行化防三种。",
+   "code": {
+    "lang": "sql",
+    "title": "隔离级别与并发异常",
+    "src": "SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;"
+   },
+   "pitfall": "InnoDB 默认可重复读。普通一致性读使用快照，范围锁定读可使用临键锁，实际幻读表现不能只套标准表。",
+   "lead": "李辉第 2 版 · 第 8、11–16 章"
+  },
+  {
+   "h": "共享锁、排他锁与死锁",
+   "body": "不同事务对同一记录加锁时，S 与 S 兼容，X 与 S、X 都冲突。InnoDB 可以按索引记录加锁，MyISAM 常用表锁。若事务甲先锁 A 再等 B，乙先锁 B 再等 A，就形成死锁。固定访问顺序、缩短事务可降低风险。",
+   "code": {
+    "lang": "sql",
+    "title": "共享锁、排他锁与死锁",
+    "src": "START TRANSACTION;\nSELECT Grade FROM SC WHERE Sno='S1' AND Cno='C1' FOR UPDATE;\nROLLBACK;"
+   },
+   "pitfall": "发生死锁时数据库可能回滚其中一个事务，应用需要准备重试完整事务。",
+   "lead": "李辉第 2 版 · 第 8、11–16 章"
+  },
+  {
+   "h": "备份、还原与四类日志",
+   "body": "完整备份提供恢复起点，增量备份保存自上次备份以来的变化。错误日志查启动与运行故障，通用查询日志查收到的语句，慢查询日志定位耗时查询，二进制日志支持复制和按时间点恢复。误删后先将备份还原到独立库，再按备份位置重放 binlog 至误删之前，校验后再切换。",
+   "code": {
+    "lang": "sql",
+    "title": "备份、还原与四类日志",
+    "src": "-- 以下为系统终端命令，恢复目标应为独立空库\n-- mysqldump -u user -p --single-transaction db_revision > backup.sql\n-- mysql -u user -p db_restore < backup.sql"
+   },
+   "pitfall": "--single-transaction 适合 InnoDB 等事务表。备份后还要试恢复。",
+   "lead": "李辉第 2 版 · 第 8、11–16 章"
   }
  ],
  "quiz": [
   {
    "q": "嵌套查询中，IN 与 EXISTS 分别适合什么场景？子查询里出现外层属性叫什么查询？",
    "a": "IN 适合子查询返回一列值、外层做集合成员判断；EXISTS 只判断子查询结果是否非空，常和 NOT EXISTS 一起表达「所有 / 没有」。子查询引用外层属性时称为相关子查询。",
-   "why": "相关子查询外层每行执行一次；EXISTS 不关心 SELECT 列表写什么，只看有没有行。"
+   "why": "相关子查询逻辑上逐行求值，实际执行次数由优化器决定；EXISTS 不关心 SELECT 列表写什么，只看有没有行。"
   },
   {
    "q": "X > ANY (S) 和 X > ALL (S) 分别等价于什么？",
-   "a": "X > ANY (S) 等价于 X > MIN(S)（大于最小值即可）；X > ALL (S) 等价于 X > MAX(S)（必须大于最大值）。",
+   "a": "当 S 非空且不含 NULL 时，X > ANY (S) 等价于 X > MIN(S)（大于最小值即可）；X > ALL (S) 等价于 X > MAX(S)（必须大于最大值）。",
    "why": "ANY 是「存在一个」，ALL 是「对所有」；对应到最值时要反着看大小关系。"
   },
   {
@@ -151,6 +274,56 @@
    "q": "视图的数据存在哪里？查询视图时 DBMS 做了什么？",
    "a": "数据仍存在基本表中，视图只存定义；查询视图时 DBMS 先检查有效性，再通过视图消解把对视图的查询转换为对基本表的等价查询，然后执行。",
    "why": "视图是虚表；基本表数据变化，视图查询结果自动跟着变化。"
+  },
+  {
+   "q": "删除视图后学生记录还在吗？",
+   "a": "在。DROP VIEW 只删除视图定义。",
+   "why": "WITH CHECK OPTION 要求通过可更新视图插入或修改后的行仍满足条件。ALTER VIEW 重写定义时想保留检查就再写一次。"
+  },
+  {
+   "q": "外层为什么能用 WHERE 筛平均分？",
+   "a": "AvgGrade 已是视图的列。在原分组查询里筛 AVG(Grade) 才用 HAVING。",
+   "why": "分组视图不能直接更新平均分。没有选课记录的学生不会出现在此视图中。"
+  },
+  {
+   "q": "90、70、NULL 的平均分是多少？",
+   "a": "AVG 得 80，先把空值换成零再 AVG 约为 53.33。",
+   "why": "AVG(COALESCE(Grade,0)) 把缺考当零分，AVG(Grade) 忽略空值。"
+  },
+  {
+   "q": "INSERT、DELETE、UPDATE 分别能引用哪些行值？",
+   "a": "INSERT 只有 NEW，DELETE 只有 OLD，UPDATE 两者都有。",
+   "why": "该示例记录每次行更新，包括成绩未改变的更新。"
+  },
+  {
+   "q": "只允许查均分，怎样避免读到每门成绩？",
+   "a": "授予均分视图 SELECT，确保账号未从其他授权或角色获得 SC 的读取权限。",
+   "why": "授权范围可写 库名.* 或 库名.对象名。按需要授予最小范围。"
+  },
+  {
+   "q": "若两次更新命中同一行，最终成绩是多少？",
+   "a": "88。第二次更新被撤销，第一次在 COMMIT 时提交。",
+   "why": "ROLLBACK TO 只撤销保存点之后的修改，事务还在继续。"
+  },
+  {
+   "q": "两次查询同一学号，成绩由 80 变成已提交的 90，叫什么？",
+   "a": "不可重复读。若变化是条件命中的行集合，则关注幻读。",
+   "why": "InnoDB 默认可重复读。普通一致性读使用快照，范围锁定读可使用临键锁，实际幻读表现不能只套标准表。"
+  },
+  {
+   "q": "一个事务已持有排他锁，另一个事务还能立即申请同一行的共享锁吗？",
+   "a": "不能。普通快照读与请求共享锁的锁定读要分开考虑。",
+   "why": "发生死锁时数据库可能回滚其中一个事务，应用需要准备重试完整事务。"
+  },
+  {
+   "q": "定位耗时 SQL 和恢复误删前的数据分别看什么？",
+   "a": "前者看慢查询日志，后者用可恢复的备份和连续的二进制日志。",
+   "why": "--single-transaction 适合 InnoDB 等事务表。备份后还要试恢复。"
+  },
+  {
+   "q": "用 SC(Sno,Cno,Grade) 建视图 V_Avg，显示学号和平均分 AvgGrade，再删除视图。",
+   "a": "CREATE VIEW V_Avg AS SELECT Sno, AVG(Grade) AS AvgGrade FROM SC GROUP BY Sno; DROP VIEW V_Avg;",
+   "why": "必须按学号分组，给平均分指定列名。"
   }
  ]
 }

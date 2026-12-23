@@ -1,7 +1,7 @@
 {
  "no": 5,
  "short": "SQL（上）",
- "oneLiner": "SQL 的五个特点、建表改表删表与索引，再到单表查询、排序、聚合、分组和连接查询。",
+ "oneLiner": "SQL 的五个特点、建表改表删表与索引，再到单表查询、排序、聚合、分组和连接查询。 教材补充涵盖MySQL 建表、联合索引、综合查询。",
  "core": "SQL 上半场就三件事：**定义表（DDL）、查单表（SELECT … WHERE … GROUP BY）、把多张表接起来（JOIN）**。",
  "takeaways": [
   "SQL 五个特点：综合统一、高度非过程化、面向集合、同语法多方式、简洁易学",
@@ -16,13 +16,31 @@
    "lead": "SQL 是关系数据库的标准语言，**集 DDL、DML、DCL 于一体**，声明「要什么」而不是「怎么做」。",
    "body": "SQL（Structured Query Language，结构化查询语言）是关系数据库的标准语言。它于 1974 年提出，因为功能强大、使用方便而得到广泛认可。SQL 有五个主要特点。\n\n**综合统一**：SQL 集数据定义语言 DDL、数据操纵语言 DML、数据控制语言 DCL 于一体，可以独立完成数据库生命周期中的定义、查询、更新、控制等操作。**高度非过程化**：用户只要说明「做什么」，不需要指定「怎么做」，存取路径由 DBMS 自动选择。**面向集合的操作方式**：一次操作的对象和结果都可以是元组的集合。\n\n**以同一种语法结构提供多种使用方式**：既可以作为独立语言交互使用，也可以嵌入到高级语言中。**语言简洁、易学易用**：核心功能只用了几个动词，接近英语自然语言。",
    "table": {
-    "head": ["特点", "一句话解释"],
+    "head": [
+     "特点",
+     "一句话解释"
+    ],
     "rows": [
-     ["综合统一", "DDL + DML + DCL 一体，覆盖数据库生命周期"],
-     ["高度非过程化", "只说做什么，不说怎么做"],
-     ["面向集合", "操作对象和结果都可以是元组集合"],
-     ["同语法多方式", "交互式 SQL 与嵌入式 SQL"],
-     ["简洁易学", "核心动词少，接近自然语言"]
+     [
+      "综合统一",
+      "DDL + DML + DCL 一体，覆盖数据库生命周期"
+     ],
+     [
+      "高度非过程化",
+      "只说做什么，不说怎么做"
+     ],
+     [
+      "面向集合",
+      "操作对象和结果都可以是元组集合"
+     ],
+     [
+      "同语法多方式",
+      "交互式 SQL 与嵌入式 SQL"
+     ],
+     [
+      "简洁易学",
+      "核心动词少，接近自然语言"
+     ]
     ]
    },
    "pitfall": "「非过程化」不等于「没有过程」。你仍然按语法写 SELECT/FROM/WHERE，只是不需要告诉 DBMS 用哪个索引、怎样遍历。",
@@ -31,11 +49,11 @@
   {
    "h": "数据定义：建立基本表",
    "lead": "**CREATE TABLE 表名（列名 数据类型 [列级约束]，…，[表级约束]）**，重点在数据类型与完整性约束。",
-   "body": "定义基本表的语句格式：CREATE TABLE 表名（列名 数据类型 [列级完整性约束]，…，[表级完整性约束]）。常见数据类型：字符型 CHAR(n)（定长）、VARCHAR(n)（变长）；数值型 SMALLINT、INT、NUMERIC(p,d) / DECIMAL；日期型 DATE；时间型 TIME 等。\n\n常见约束：NOT NULL、UNIQUE、PRIMARY KEY、FOREIGN KEY … REFERENCES …、CHECK。例如给学生表建表：学号是主码，姓名不能为空，性别只能取「男」或「女」，年龄有范围限制。\n\n表级约束和列级约束是对同一约束的两种写法。主码由多个属性组成时（如选课表的学号+课程号），必须用表级约束 PRIMARY KEY (学号, 课程号)。\n\n完整性约束如果涉及多个属性列，必须写在表级；只涉及单个属性时，列级或表级都可以。",
+   "body": "定义基本表的语句格式：CREATE TABLE 表名（列名 数据类型 [列级完整性约束]，…，[表级完整性约束]）。常见数据类型：字符型 CHAR(n)（定长）、VARCHAR(n)（变长）；数值型 SMALLINT、INT、NUMERIC(p,d) / DECIMAL；日期型 DATE；时间型 TIME 等。\n\n常见约束：NOT NULL、UNIQUE、PRIMARY KEY、FOREIGN KEY … REFERENCES …、CHECK。例如给学生表建表：学号是主码，姓名不能为空，性别只能取「男」或「女」，年龄有范围限制。\n\n表级约束和列级约束是对同一约束的两种写法。主码由多个属性组成时（如选课表的学号+课程号），必须用表级约束 PRIMARY KEY (学号, 课程号)。\n\n完整性约束如果涉及多个属性列，必须写在表级；单列约束依类型选择写法，例如 NOT NULL 写在列定义中。",
    "code": {
     "lang": "sql",
     "title": "建学生表：数据类型 + 三类完整性约束",
-    "src": "CREATE TABLE Student (\n  Sno   CHAR(10)  PRIMARY KEY,\n  Sname VARCHAR(20) NOT NULL UNIQUE,\n  Ssex  CHAR(2)   CHECK (Ssex IN ('男','女')),\n  Sage  SMALLINT  CHECK (Sage BETWEEN 15 AND 45),\n  Sdept VARCHAR(20) DEFAULT '计算机系'\n);\n\nCREATE TABLE SC (\n  Sno   CHAR(10),\n  Cno   CHAR(6),\n  Grade SMALLINT,\n  PRIMARY KEY (Sno, Cno),\n  FOREIGN KEY (Sno) REFERENCES Student(Sno),\n  FOREIGN KEY (Cno) REFERENCES Course(Cno)\n);"
+    "src": "CREATE TABLE Student (\n  Sno   CHAR(10)  PRIMARY KEY,\n  Sname VARCHAR(20) NOT NULL,\n  Ssex  CHAR(2)   CHECK (Ssex IN ('男','女')),\n  Sage  SMALLINT  CHECK (Sage BETWEEN 15 AND 45),\n  Sdept VARCHAR(20) DEFAULT '计算机系'\n);\n\nCREATE TABLE Course (\n  Cno CHAR(6) PRIMARY KEY, Cname VARCHAR(40),\n  Cpno CHAR(6), Ccredit INT\n);\n\nCREATE TABLE SC (\n  Sno   CHAR(10),\n  Cno   CHAR(6),\n  Grade SMALLINT,\n  PRIMARY KEY (Sno, Cno),\n  FOREIGN KEY (Sno) REFERENCES Student(Sno),\n  FOREIGN KEY (Cno) REFERENCES Course(Cno)\n);"
    },
    "pitfall": "定长 CHAR 与变长 VARCHAR 不要混：CHAR(n) 长度固定、不足补空格；VARCHAR(n) 按实际长度存，最长为 n。",
    "tip": "**建表先写列和类型，再写主码、外码、CHECK。**"
@@ -43,26 +61,46 @@
   {
    "h": "修改与删除基本表",
    "lead": "**ALTER TABLE** 改结构（加列、删列、改列），**DROP TABLE** 删整张表。",
-   "body": "修改基本表的语句是 ALTER TABLE，常见操作有：**ADD** 增加列或表级约束；**DROP** 删除列或约束；**ALTER COLUMN** 修改列的数据类型或长度（SQL 标准是 ALTER COLUMN 列 SET DATA TYPE 类型；MySQL 常用 MODIFY COLUMN，SQL Server 用 ALTER COLUMN 列 类型）。\n\n删除基本表用 DROP TABLE 表名 [RESTRICT | CASCADE]。RESTRICT 表示如果有依赖对象（比如视图、外码引用）就拒绝删除；CASCADE 表示把依赖对象一并删除。\n\n注意：删除基本表不只是删数据，而是连表结构（定义）一起删掉。基本表被删后，由它导出的视图可能还在，但已经无法使用。\n\n删除列时同样可以带 RESTRICT / CASCADE：RESTRICT 在有依赖时拒绝删除，CASCADE 会连带删除依赖对象。",
+   "body": "MySQL 用 ALTER TABLE 修改表。ADD 添加列或约束，DROP COLUMN 删除列，MODIFY COLUMN 修改列类型。DROP TABLE 删除定义和数据。MySQL 的 DROP TABLE 中 RESTRICT、CASCADE 关键字不起级联作用，不能靠它们自动解除外键。",
    "code": {
     "lang": "sql",
     "title": "修改与删除基本表",
-    "src": "ALTER TABLE Student ADD Sclass CHAR(10);        -- 加一列\nALTER TABLE Student ADD UNIQUE(Sname);          -- 加唯一约束\nALTER TABLE Student DROP COLUMN Sclass;         -- 删一列\nALTER TABLE Student ALTER COLUMN Sage SET DATA TYPE INT;  -- 改类型（SQL 标准；MySQL 用 MODIFY COLUMN）\n\nDROP TABLE Student RESTRICT;                    -- 有依赖则拒绝\nDROP TABLE Student CASCADE;                     -- 连带依赖对象一起删"
+    "src": "ALTER TABLE Student ADD Sclass CHAR(10);\nALTER TABLE Student MODIFY COLUMN Sclass VARCHAR(20);\nALTER TABLE Student DROP COLUMN Sclass;\n-- 独立例子：DROP TABLE 临时练习表;"
    },
-   "pitfall": "DROP TABLE 会删掉表结构和数据，DELETE 只删数据不删表定义；两个都要慎用，尤其是 CASCADE。",
+   "pitfall": "先处理外键依赖。DELETE 删行，DROP TABLE 删表。",
    "tip": "**ALTER 只动结构，DROP 整表消失，DELETE 只清内容。**"
   },
   {
    "h": "索引与数据字典",
    "lead": "索引是**加速查找的辅助结构**，用 CREATE INDEX 建立；数据字典则是 DBMS 存放**所有定义信息**的系统表。",
-   "body": "索引可以建立在表的一个或多个列上，格式为 CREATE INDEX 索引名 ON 表名 (列名 [ASC | DESC], …)。删除索引用 DROP INDEX 索引名。修改索引名可用 ALTER INDEX。\n\n索引能加快查询和连接速度，但会占用存储空间，并且插入、删除、更新时要维护索引，会降低更新速度。因此不是索引越多越好，通常建在查询条件、连接属性和排序属性上。\n\n**数据字典**是关系数据库管理系统内部的一组系统表，存放数据库中的所有定义信息：模式、视图、索引的定义、完整性约束、用户权限等。DBMS 执行 SQL 数据定义语句时，实际上就是在更新数据字典中的相应信息。数据字典就像数据库的「新华字典」，记录每个对象是什么、由谁创建、有什么约束。\n\n索引只能由数据库管理员（DBA）或表的属主建立。常见类型有唯一索引（UNIQUE，索引列的值不能重复）和聚簇索引（CLUSTER，按索引键集中存放数据）；索引列可指定 ASC / DESC，默认 ASC。",
+   "body": "索引可以建立在表的一个或多个列上，格式为 CREATE INDEX 索引名 ON 表名 (列名 [ASC | DESC], …)。删除索引用 DROP INDEX 索引名 ON 表名。MySQL 修改索引名用 ALTER TABLE 表名 RENAME INDEX 旧名 TO 新名。\n\n索引能加快查询和连接速度，但会占用存储空间，并且插入、删除、更新时要维护索引，会降低更新速度。因此不是索引越多越好，通常建在查询条件、连接属性和排序属性上。\n\n**数据字典**是关系数据库管理系统内部的一组系统表，存放数据库中的所有定义信息：模式、视图、索引的定义、完整性约束、用户权限等。DBMS 执行 SQL 数据定义语句时，实际上就是在更新数据字典中的相应信息。数据字典就像数据库的「新华字典」，记录每个对象是什么、由谁创建、有什么约束。\n\n建索引需要相应权限。常见类型有唯一索引（UNIQUE，索引列的值不能重复）和聚簇索引（CLUSTER，按索引键集中存放数据）；索引列可指定 ASC / DESC，默认 ASC。",
    "table": {
-    "head": ["操作", "语句", "说明"],
+    "head": [
+     "操作",
+     "语句",
+     "说明"
+    ],
     "rows": [
-     ["建索引", "CREATE INDEX idx ON 表(列)", "加速按该列查询 / 排序"],
-     ["删索引", "DROP INDEX 索引名", "索引是独立对象，删除不影响表数据"],
-     ["改索引名", "ALTER INDEX 旧名 RENAME TO 新名", "不同 DBMS 语法略有差异"],
-     ["查看定义", "查数据字典", "表、视图、索引、约束、权限等"]
+     [
+      "建索引",
+      "CREATE INDEX idx ON 表(列)",
+      "加速按该列查询 / 排序"
+     ],
+     [
+      "删索引",
+      "DROP INDEX 索引名 ON 表名",
+      "索引是独立对象，删除不影响表数据"
+     ],
+     [
+      "改索引名",
+      "ALTER TABLE 表名 RENAME INDEX 旧名 TO 新名",
+      "不同 DBMS 语法略有差异"
+     ],
+     [
+      "查看定义",
+      "查数据字典",
+      "表、视图、索引、约束、权限等"
+     ]
     ]
    },
    "pitfall": "索引不是越多越好：每个索引都要占空间并在更新时维护；考试问「索引的作用与缺点」要两面都答。",
@@ -87,7 +125,7 @@
    "code": {
     "lang": "sql",
     "title": "WHERE 的六类谓词",
-    "src": "SELECT Sname, Sage FROM Student WHERE Sage < 20;              -- 比较\nSELECT Sname FROM Student WHERE Sage BETWEEN 20 AND 23;       -- 范围\nSELECT Sname, Sdept FROM Student WHERE Sdept IN ('CS','IS');  -- 集合\nSELECT Sname FROM Student WHERE Sname LIKE '刘%';             -- 字符匹配\nSELECT Sname FROM Student WHERE Sname NOT LIKE '刘_';         -- 下划线是单个字符\nSELECT Sname FROM Student WHERE Grade IS NULL;                -- 空值\nSELECT Sname FROM Student WHERE Sdept = 'CS' AND Sage < 20;   -- 多重条件"
+    "src": "SELECT Sname, Sage FROM Student WHERE Sage < 20;              -- 比较\nSELECT Sname FROM Student WHERE Sage BETWEEN 20 AND 23;       -- 范围\nSELECT Sname, Sdept FROM Student WHERE Sdept IN ('CS','IS');  -- 集合\nSELECT Sname FROM Student WHERE Sname LIKE '刘%';             -- 字符匹配\nSELECT Sname FROM Student WHERE Sname NOT LIKE '刘_';         -- 下划线是单个字符\nSELECT DISTINCT S.Sno, S.Sname FROM Student S JOIN SC X ON S.Sno=X.Sno WHERE X.Grade IS NULL;                -- 空值\nSELECT Sname FROM Student WHERE Sdept = 'CS' AND Sage < 20;   -- 多重条件"
    },
    "pitfall": "判断 NULL 不能用 `= NULL` 或 `<> NULL`，必须用 IS NULL / IS NOT NULL。NULL 表示「未知」，参与比较时结果是 UNKNOWN。",
    "tip": "**范围 BETWEEN，集合 IN，模糊 LIKE，空值 IS NULL。**"
@@ -113,12 +151,37 @@
    "lead": "**GROUP BY 把行分组，HAVING 筛组**；WHERE 在分组之前筛行，HAVING 在分组之后筛组。",
    "body": "GROUP BY 子句把查询结果按指定列（或多个列）的值分组，值相同的元组成为一组。分组后，SELECT 列表通常只能出现分组列和聚合函数，不能再写其他非分组列，否则含义不明确。\n\nHAVING 子句用于对分组后的结果施加条件，条件中可以使用聚合函数。例如：查询平均成绩不低于 90 分的学生学号和平均成绩，需要 GROUP BY Sno，再用 HAVING AVG(Grade) >= 90。\n\nWHERE 和 HAVING 的区别是高频考点：WHERE 作用于原始表，在分组之前过滤行，不能用聚合函数；HAVING 作用于分组后的组，可以用聚合函数。如果条件只需要列值，就放在 WHERE；如果条件涉及聚合结果，就放在 HAVING。",
    "table": {
-    "head": ["子句", "作用对象", "执行时机", "能用聚合函数吗"],
+    "head": [
+     "子句",
+     "作用对象",
+     "执行时机",
+     "能用聚合函数吗"
+    ],
     "rows": [
-     ["WHERE", "原始表中的行", "分组前", "不能"],
-     ["GROUP BY", "把行分组", "筛行之后", "—"],
-     ["HAVING", "分组后的组", "分组后", "能"],
-     ["ORDER BY", "最终结果", "最后", "能（但建议用别名 / 列）"]
+     [
+      "WHERE",
+      "原始表中的行",
+      "分组前",
+      "不能"
+     ],
+     [
+      "GROUP BY",
+      "把行分组",
+      "筛行之后",
+      "—"
+     ],
+     [
+      "HAVING",
+      "分组后的组",
+      "分组后",
+      "能"
+     ],
+     [
+      "ORDER BY",
+      "最终结果",
+      "最后",
+      "能（但建议用别名 / 列）"
+     ]
     ]
    },
    "code": {
@@ -132,16 +195,93 @@
   {
    "h": "连接查询",
    "lead": "**连接查询把多个表按连接条件拼起来**：等值连接、自然连接、自身连接、外连接、多表连接。",
-   "body": "连接查询用 JOIN … ON 指定连接条件（INNER JOIN 的 INNER 可省略；老教材也常把连接条件写在 WHERE 中）。最常用的是等值连接，例如 Student.Sno = SC.Sno；若两张表有同名属性，要在属性名前加表名区分。\n\n**自然连接**是在所有同名属性上做等值连接，并去掉重复的属性列。**自身连接**是同一张表与自身连接，必须给表起两个不同的别名。例如课程表 Course(Cno, Cname, Cpno, Ccredit) 中 Cpno 是先修课，查询每门课的间接先修课需要三张表分别代表「课程—直接先修—间接先修」。\n\n**外连接**用 LEFT/RIGHT [OUTER] JOIN … ON 保留左 / 右表中不满足连接条件的元组，另一侧填 NULL。OUTER 可以省略，最常用的是 `LEFT JOIN` / `RIGHT JOIN`（完整写法 `LEFT OUTER JOIN` / `RIGHT OUTER JOIN` 与之等价）。**多表连接**就是依次按连接条件把多个表拼起来，例如学生—选课—课程三表连接。",
+   "body": "连接查询用 JOIN … ON 指定连接条件（INNER JOIN 的 INNER 可省略；老教材也常把连接条件写在 WHERE 中）。最常用的是等值连接，例如 Student.Sno = SC.Sno；若两张表有同名属性，要在属性名前加表名区分。\n\n**自然连接**是在所有同名属性上做等值连接，并去掉重复的属性列。**自身连接**是同一张表与自身连接，必须给表起两个不同的别名。例如课程表 Course(Cno, Cname, Cpno, Ccredit) 中 Cpno 是先修课，若还要读取间接先修课的名称，可用三个别名分别代表「课程—直接先修—间接先修」。\n\n**外连接**用 LEFT/RIGHT [OUTER] JOIN … ON 保留左 / 右表中不满足连接条件的元组，另一侧填 NULL。OUTER 可以省略，最常用的是 `LEFT JOIN` / `RIGHT JOIN`（完整写法 `LEFT OUTER JOIN` / `RIGHT OUTER JOIN` 与之等价）。**多表连接**就是依次按连接条件把多个表拼起来，例如学生—选课—课程三表连接。",
    "code": {
     "lang": "sql",
     "title": "连接查询的四种常见写法",
-    "src": "-- 三表连接：学生、选课、课程（显式 JOIN，最常用）\nSELECT Student.Sno, Sname, Cname, Grade\nFROM Student\nJOIN SC ON Student.Sno = SC.Sno\nJOIN Course ON SC.Cno = Course.Cno;\n\n-- 自身连接：查询每门课程的间接先修课\nSELECT A.Cno AS 课程, C.Cno AS 间接先修课\nFROM Course AS A\nJOIN Course AS B ON A.Cpno = B.Cno\nJOIN Course AS C ON B.Cpno = C.Cno;\n\n-- 左外连接：保留所有学生，没有选课的也列出来\n-- LEFT JOIN 是最常用写法；LEFT OUTER JOIN 完整写法等价\nSELECT Student.Sno, Sname, Ssex, Sage, Sdept, Cno, Grade\nFROM Student LEFT JOIN SC ON (Student.Sno = SC.Sno);\n\n-- 自然连接：按同名属性自动匹配并去掉重复列（写法因 DBMS 而异）"
+    "src": "-- 三表连接：学生、选课、课程（显式 JOIN，最常用）\nSELECT Student.Sno, Sname, Cname, Grade\nFROM Student\nJOIN SC ON Student.Sno = SC.Sno\nJOIN Course ON SC.Cno = Course.Cno;\n\n-- 自身连接：查询每门课程的间接先修课\nSELECT A.Cno AS 课程, C.Cno AS 间接先修课\nFROM Course AS A\nJOIN Course AS B ON A.Cpno = B.Cno\nJOIN Course AS C ON B.Cpno = C.Cno;\n\n-- 左外连接：保留所有学生，没有选课的也列出来\n-- LEFT JOIN 是最常用写法；LEFT OUTER JOIN 完整写法等价\nSELECT Student.Sno, Sname, Ssex, Sage, Sdept, Cno, Grade\nFROM Student LEFT JOIN SC ON (Student.Sno = SC.Sno);\n\n-- 自然连接：按同名属性自动匹配并去掉重复列（写法因 DBMS 而异）\nSELECT Sno, Sname, Cno FROM Student NATURAL JOIN SC;"
    },
    "fig": "fig-sql-order",
    "figCap": "SQL 各子句的书写顺序与执行顺序不同；连接、筛选、分组、排序分别发生在不同阶段。",
    "pitfall": "自身连接忘记起别名，或别名起错导致条件指代不清；多表连接漏写连接条件会变成笛卡尔积。",
    "tip": "**有共同属性就写连接条件；自己连自己必须起两个别名。**"
+  },
+  {
+   "h": "索引的作用与增删查改",
+   "body": "索引帮助定位行，也可能减少连接、排序的工作量。代价是占空间，写入时还要维护。优先考虑常用过滤列、连接列和排序组合。唯一索引还限制非空键值重复。",
+   "code": {
+    "lang": "sql",
+    "title": "索引的作用与增删查改",
+    "src": "CREATE INDEX idx_name ON Student(Sname);\nCREATE INDEX idx_dept_age ON Student(Sdept, Sage);\nSHOW INDEX FROM Student;\nALTER TABLE Student RENAME INDEX idx_name TO idx_sname;\nDROP INDEX idx_sname ON Student;\n-- 假设另有唯一注册号 RegNo\n-- CREATE UNIQUE INDEX uq_reg ON Student(RegNo);"
+   },
+   "pitfall": "MySQL 删除索引要写 ON 表名。不能给允许重名的姓名列加 UNIQUE。",
+   "lead": "李辉第 2 版 · 第 9、10 章 · 老师强调"
+  },
+  {
+   "h": "联合索引与最左前缀",
+   "body": "B+ 树索引 (Sdept,Sage) 先按系排序，同系再按年龄排序。按系查、按系和年龄查都能利用左前缀。只按年龄查通常无法直接按左前缀定位。",
+   "code": {
+    "lang": "sql",
+    "title": "联合索引与最左前缀",
+    "src": "EXPLAIN SELECT Sno FROM Student\nWHERE Sdept = 'CS' AND Sage >= 18;"
+   },
+   "pitfall": "WHERE 条件书写顺序不决定索引列顺序。优化器可能选择扫描。",
+   "lead": "李辉第 2 版 · 第 9、10 章 · 老师强调"
+  },
+  {
+   "h": "建库、建表与约束",
+   "body": "MySQL 客户端连接服务器，常用 TCP 端口为 3306。字符集 utf8mb4 支持完整 Unicode。下面在独立空练习库建表，后续练习以此为准。先建被引用表，使用 MySQL 8.0.16 及以上。",
+   "code": {
+    "lang": "sql",
+    "title": "建库、建表与约束",
+    "src": "CREATE DATABASE db_revision CHARACTER SET utf8mb4;\nUSE db_revision;\nCREATE TABLE Student (\n  Sno CHAR(6) PRIMARY KEY,\n  Sname VARCHAR(30) NOT NULL,\n  Sdept VARCHAR(20) DEFAULT 'CS',\n  Sage SMALLINT CHECK (Sage BETWEEN 15 AND 60)\n) ENGINE=InnoDB;\nCREATE TABLE Course (\n  Cno CHAR(4) PRIMARY KEY,\n  Cname VARCHAR(40) NOT NULL\n) ENGINE=InnoDB;\nCREATE TABLE SC (\n  Sno CHAR(6), Cno CHAR(4), Grade DECIMAL(5,2),\n  PRIMARY KEY (Sno,Cno),\n  CONSTRAINT fk_stu FOREIGN KEY (Sno) REFERENCES Student(Sno),\n  FOREIGN KEY (Cno) REFERENCES Course(Cno),\n  CONSTRAINT ck_grade CHECK (Grade BETWEEN 0 AND 100)\n) ENGINE=InnoDB;"
+   },
+   "pitfall": "CHECK 结果为 UNKNOWN 时可以通过。要求成绩必填还需 NOT NULL。",
+   "lead": "李辉第 2 版 · 第 5–8 章"
+  },
+  {
+   "h": "查看、复制和修改表",
+   "body": "CHAR 适合定长编号，VARCHAR 适合变长姓名，DECIMAL(5,2) 共五位数字，其中两位小数。日期用 DATE，日期和时间可用 DATETIME。",
+   "code": {
+    "lang": "sql",
+    "title": "查看、复制和修改表",
+    "src": "SHOW TABLES;\nDESC Student;\nSHOW CREATE TABLE SC;\nALTER TABLE Student ADD Email VARCHAR(60);\nALTER TABLE Student MODIFY COLUMN Email VARCHAR(100);\nALTER TABLE Student DROP COLUMN Email;\nCREATE TABLE SC_copy LIKE SC;\nINSERT INTO SC_copy SELECT * FROM SC;\n-- 删除命名外键的独立示例\n-- ALTER TABLE SC DROP FOREIGN KEY fk_stu;"
+   },
+   "pitfall": "CREATE TABLE ... LIKE 不复制数据或外键。MODIFY 时保留需要的列属性。",
+   "lead": "李辉第 2 版 · 第 5–8 章"
+  },
+  {
+   "h": "插入、更新、删除与回滚",
+   "body": "INSERT 可一次写多行。REPLACE 遇到主键或唯一键冲突时采用删除冲突行再插入的语义，未提供的字段取默认值，不能当作局部更新。",
+   "code": {
+    "lang": "sql",
+    "title": "插入、更新、删除与回滚",
+    "src": "INSERT INTO Student(Sno,Sname,Sdept,Sage) VALUES\n('S1','小林','CS',19),('S2','小何','IS',20),('S3','小周','CS',18);\nINSERT INTO Course VALUES ('C1','数据库'),('C2','高数');\nINSERT INTO SC VALUES\n('S1','C1',90),('S1','C2',70),('S2','C1',NULL);\nSTART TRANSACTION;\nUPDATE SC SET Grade=85 WHERE Sno='S1' AND Cno='C2';\nDELETE FROM SC WHERE Sno='S2' AND Cno='C1';\nROLLBACK;"
+   },
+   "pitfall": "InnoDB 未提交的 DELETE 可回滚。TRUNCATE TABLE SC 清空全表并重置自增计数器，DROP TABLE SC 删除表定义和数据。后两者对普通表隐式提交。",
+   "lead": "李辉第 2 版 · 第 5–8 章"
+  },
+  {
+   "h": "过滤、分组和排序",
+   "body": "逻辑顺序为 FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT。LIKE 中 % 匹配任意长度，_ 匹配单个字符。BETWEEN 含两端。",
+   "code": {
+    "lang": "sql",
+    "title": "过滤、分组和排序",
+    "src": "SELECT DISTINCT Sname FROM Student\nWHERE Sname LIKE '小%' AND Sage BETWEEN 18 AND 20;\nSELECT Sno, AVG(Grade) AS AvgGrade\nFROM SC WHERE Grade IS NOT NULL\nGROUP BY Sno HAVING AVG(Grade) >= 80\nORDER BY AvgGrade DESC, Sno ASC LIMIT 5;"
+   },
+   "pitfall": "NULL 与普通值比较得到 UNKNOWN。WHERE 只保留 TRUE。NOT IN 的子查询含 NULL 时可能漏行，可改用相关 NOT EXISTS。",
+   "lead": "李辉第 2 版 · 第 5–8 章"
+  },
+  {
+   "h": "左连接保留零选课学生",
+   "body": "要求列出所有学生，就以 Student 为左表。统计选课数要数右表中非空的课程号。",
+   "code": {
+    "lang": "sql",
+    "title": "左连接保留零选课学生",
+    "src": "SELECT S.Sno,S.Sname,COUNT(X.Cno) AS Courses,\n       COUNT(X.Grade) AS Marks\nFROM Student S LEFT JOIN SC X ON S.Sno=X.Sno\nGROUP BY S.Sno,S.Sname ORDER BY S.Sno;"
+   },
+   "pitfall": "若要保留所有学生，右表的课程筛选写入 ON。在 WHERE 限定右表课程号会过滤掉补 NULL 的行。",
+   "lead": "李辉第 2 版 · 第 5–8 章"
   }
  ],
  "quiz": [
@@ -167,8 +307,48 @@
   },
   {
    "q": "查询每门课的间接先修课需要几张 Course 表参与连接？需要什么条件？",
-   "a": "三张，分别起别名代表「课程本身—直接先修课—间接先修课」；条件为 A.Cpno = B.Cno 且 B.Cpno = C.Cno。",
+   "a": "只查二级先修课号用两个别名即可。SELECT A.Cno, B.Cpno FROM Course A JOIN Course B ON A.Cpno=B.Cno WHERE B.Cpno IS NOT NULL；查名称时再连接 C，条件 B.Cpno=C.Cno。",
    "why": "自身连接的本质是把同一张表当多张表用，别名用来区分不同角色。"
+  },
+  {
+   "q": "已有主键 (Sno,Cno)，还需要同顺序的普通索引吗？",
+   "a": "通常不需要，主键已提供该索引。",
+   "why": "MySQL 删除索引要写 ON 表名。不能给允许重名的姓名列加 UNIQUE。"
+  },
+  {
+   "q": "查询某门课成绩大于 80 的学生，建什么索引？",
+   "a": "CREATE INDEX idx_course_grade ON SC(Cno, Grade)；课程号等值在前，成绩范围在后。",
+   "why": "WHERE 条件书写顺序不决定索引列顺序。优化器可能选择扫描。"
+  },
+  {
+   "q": "为什么 SC 不能只用 Sno 作主键？",
+   "a": "一个学生可选多门课。这里假设每人每门课只记一条成绩。",
+   "why": "CHECK 结果为 UNKNOWN 时可以通过。要求成绩必填还需 NOT NULL。"
+  },
+  {
+   "q": "如何只复制查询结果？",
+   "a": "CREATE TABLE CS_copy AS SELECT * FROM Student WHERE Sdept = 'CS'；不会完整复制主键、索引等约束。",
+   "why": "CREATE TABLE ... LIKE 不复制数据或外键。MODIFY 时保留需要的列属性。"
+  },
+  {
+   "q": "撤销后 S1 的平均分是多少？",
+   "a": "(90+70)/2 = 80。",
+   "why": "InnoDB 未提交的 DELETE 可回滚。TRUNCATE TABLE SC 清空全表并重置自增计数器，DROP TABLE SC 删除表定义和数据。后两者对普通表隐式提交。"
+  },
+  {
+   "q": "先过滤低于 80 的成绩再求平均，结果相同吗？",
+   "a": "不同。S1 会从 80 变为 90，统计对象变了。",
+   "why": "NULL 与普通值比较得到 UNKNOWN。WHERE 只保留 TRUE。NOT IN 的子查询含 NULL 时可能漏行，可改用相关 NOT EXISTS。"
+  },
+  {
+   "q": "第 5 讲样例中 S1 有两门已评分，S2 一门未评分，S3 没选课。COUNT(X.Cno)、COUNT(X.Grade) 各是多少？",
+   "a": "S1 为 2、2，S2 为 1、0，S3 为 0、0。COUNT(*) 会把 S3 的占位行也计入。",
+   "why": "若要保留所有学生，右表的课程筛选写入 ON。在 WHERE 限定右表课程号会过滤掉补 NULL 的行。"
+  },
+  {
+   "q": "写 SQL，在 Student 的 Sdept 和 Sage 上按此顺序建联合索引 idx_ds，再删除它。",
+   "a": "CREATE INDEX idx_ds ON Student(Sdept,Sage); DROP INDEX idx_ds ON Student;",
+   "why": "索引指定所属表。"
   }
  ]
 }

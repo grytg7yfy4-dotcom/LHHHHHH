@@ -356,6 +356,23 @@
     $$('.concept', $('.content')).forEach(c => io.observe(c));
     links.forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); $('#' + a.getAttribute('href').slice(1)).scrollIntoView({ behavior: 'smooth' }); }));
 
+    // 复制本卡 SQL
+    $$('.codeblock .cp').forEach(button => button.addEventListener('click', async () => {
+      const code = button.closest('.codeblock').querySelector('code');
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        button.textContent = '已复制';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        button.textContent = '已选中，请手动复制';
+      }
+      setTimeout(() => { button.textContent = '复制'; }, 2000);
+    }));
+
     // 自测展开
     $$('.quiz .reveal').forEach(b => b.addEventListener('click', () => b.closest('.q').classList.add('open')));
 

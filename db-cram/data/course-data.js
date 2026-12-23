@@ -14,7 +14,7 @@ window.ML15_COURSE = {
   "ui": {
    "kicker": "B 站 · 小绩老师计算机 · 6 讲",
    "heroTitle": "3 小时串完数据库",
-   "heroLead": "把期末常考的内容拆成 {concepts} 个知识点：每讲一句话讲透、5 条要点、知识卡 + 图解 + 自测题。",
+   "heroLead": "原视频六讲与李辉第 2 版教材复习共 {concepts} 个知识点。先练第 5 讲基本语法和索引、第 6 讲视图，再用每讲自测查漏。",
    "heroCaption": "左边：三级模式与两级映像；右边：一条 SQL 从 FROM 到 ORDER BY 的执行顺序。",
    "cta": "从第 1 讲开始 →",
    "footerSeries": "数据库系统概论",
@@ -68,9 +68,11 @@ window.ML15_COURSE = {
    "publish": "2025-03-05",
    "tags": [
     "基本概念",
-    "三级模式"
+    "三级模式",
+    "存储引擎",
+    "体系结构"
    ],
-   "oneLiner": "把数据、数据库、DBMS、DBS 四个概念分清，掌握数据管理三阶段、三级模式与两级映像、三类数据模型。",
+   "oneLiner": "把数据、数据库、DBMS、DBS 四个概念分清，掌握数据管理三阶段、三级模式与两级映像、三类数据模型。 教材补充涵盖存储引擎、体系结构。",
    "chapters": [
     {
      "from": 0,
@@ -100,7 +102,7 @@ window.ML15_COURSE = {
    ],
    "core": "整讲只做一件事：**把「数据库系统」这个词拆开**——它由哪些部分组成、怎么分层、怎样保证独立性。",
    "takeaways": [
-    "数据 → 数据库 → DBMS → DBS 是逐层包裹的关系，DBS 还包含应用程序与 DBA",
+    "数据库是有组织的数据集合，DBMS 管理数据库，DBS 还包含应用程序与 DBA",
     "数据管理三阶段：人工管理 → 文件系统 → 数据库系统",
     "DBMS 五功能：定义、操纵、组织存储、运行控制、建立维护",
     "三级模式：外模式可以有多个，模式与内模式各只有一个",
@@ -195,7 +197,7 @@ window.ML15_COURSE = {
     {
      "h": "数据库系统的特点",
      "lead": "**结构化、共享性高、冗余低、独立性高、由 DBMS 统一管理**，最小存取单位是数据项。",
-     "body": "第一，**数据结构化**：数据面向整个系统，按统一的数据模型组织，而不是针对某个应用零散存放。第二，**共享性高、冗余度低、易扩充**：同一份数据可以被多个用户访问，新增需求时可以在原结构上扩充。\n\n第三，**数据独立性高**：包括物理独立性（存储结构变化不影响逻辑结构）和逻辑独立性（逻辑结构变化不影响用户程序）。第四，**数据由 DBMS 统一管理和控制**，提供安全性、完整性、并发控制和恢复机制。\n\n第五，**数据的最小存取单位是数据项**：这是教材中容易出填空题的一句。注意数据库系统的特点有不同表述版本，答题时按教材列出的五条作答。",
+     "body": "第一，**数据结构化**：数据面向整个系统，按统一的数据模型组织，而不是针对某个应用零散存放。第二，**共享性高、冗余度低、易扩充**：同一份数据可以被多个用户访问，新增需求时可以在原结构上扩充。\n\n第三，**数据独立性高**：包括物理独立性（存储结构变化不影响逻辑结构）和逻辑独立性（逻辑结构变化不影响用户程序）。第四，**数据由 DBMS 统一管理和控制**，提供安全性、完整性、并发控制和恢复机制。\n\n补充：数据项是逻辑上可识别的基本单位，物理读写通常以页或块为单位。",
      "list": [
       "数据结构化：按统一数据模型组织",
       "共享性高、冗余度低、易扩充",
@@ -204,7 +206,7 @@ window.ML15_COURSE = {
       "数据的最小存取单位是数据项"
      ],
      "pitfall": "把「数据独立性高」只写成一种独立性。它包含物理独立性和逻辑独立性两层，写全才能拿满分。",
-     "tip": "**结构化、共享、独立、统管、数据项**五项一起背。"
+     "tip": "**结构化、共享、独立、统管**。"
     },
     {
      "h": "三级模式",
@@ -346,6 +348,23 @@ window.ML15_COURSE = {
      },
      "pitfall": "联系类型要看两个方向的对应数量：班级→班长 1:1，班级→学生 1:n，学生→课程 m:n；不要只看举例里「一个」的字面意思。",
      "tip": "**矩形实体、椭圆属性、菱形联系；1:1、1:n、m:n 三种联系。**"
+    },
+    {
+     "h": "数据模型、模式与实例",
+     "body": "数据模型由**数据结构、数据操作、完整性约束**组成。关系模型用表描述数据，Student(Sno,Sname) 是按该模型定义的模式，今天实际存的学生行是实例。面向对象模型以对象标识区分对象，通过类组织属性与方法，支持继承。",
+     "pitfall": "实体、属性、联系是 E-R 建模要素，和数据模型三要素分开记。",
+     "lead": "李辉第 2 版 · 第 1、2、5、6 章"
+    },
+    {
+     "h": "系统结构与存储引擎",
+     "body": "两层 C/S 中客户端直连数据库，三层结构由表示层、业务逻辑层、数据层组成。MySQL 服务器负责解析和优化，存储引擎执行数据存取。InnoDB 支持事务、外键和行级锁，适合并发选课。MyISAM 使用表级锁，不支持事务和外键。MEMORY 把数据放内存，重启后表结构保留、数据丢失。",
+     "code": {
+      "lang": "sql",
+      "title": "系统结构与存储引擎",
+      "src": "SHOW ENGINES;\nSHOW VARIABLES LIKE 'port';\nSHOW TABLE STATUS;"
+     },
+     "pitfall": "应用三层和外模式、模式、内模式回答的是不同问题。",
+     "lead": "李辉第 2 版 · 第 1、2、5、6 章"
     }
    ],
    "quiz": [
@@ -373,6 +392,16 @@ window.ML15_COURSE = {
      "q": "数据库系统（DBS）由哪几部分组成？",
      "a": "数据库、数据库管理系统、应用程序和数据库管理员（DBA）。",
      "why": "DBS 是引入数据库后的整个计算机系统，DBMS 只是其中管理数据的那层软件。"
+    },
+    {
+     "q": "新增一行学生改变了什么？",
+     "a": "实例变化，表的模式不变。",
+     "why": "实体、属性、联系是 E-R 建模要素，和数据模型三要素分开记。"
+    },
+    {
+     "q": "选课扣减名额和插入记录必须同时成功，选哪种引擎？",
+     "a": "两表都选 InnoDB，把操作放入同一事务，检查名额更新成功后提交。",
+     "why": "应用三层和外模式、模式、内模式回答的是不同问题。"
     }
    ]
   },
@@ -389,9 +418,11 @@ window.ML15_COURSE = {
    "publish": "2025-03-05",
    "tags": [
     "关系模型",
-    "关系代数"
+    "关系代数",
+    "关系演算",
+    "表达式优化"
    ],
-   "oneLiner": "从域与笛卡尔积讲到候选码、三类完整性，再把关系代数的并、差、选择、投影、连接、除一次讲清。",
+   "oneLiner": "从域与笛卡尔积讲到候选码、三类完整性，再把关系代数的并、差、选择、投影、连接、除一次讲清。 教材补充涵盖关系演算、表达式优化。",
    "chapters": [
     {
      "from": 0,
@@ -427,7 +458,7 @@ window.ML15_COURSE = {
    "core": "关系数据库只有两条主线：**关系模型规定了「数据长什么样、受什么约束」**，关系代数规定了「怎么查」。",
    "takeaways": [
     "关系是笛卡尔积的子集；元组是行、属性是列、分量是行中的一个值",
-    "候选码能唯一标识元组，主码是选中的一个候选码，外码用于表间参照",
+    "候选码是能唯一标识元组的极小属性组，主码是选中的一个候选码，外码用于表间参照",
     "三类完整性：实体完整性、参照完整性、用户定义完整性",
     "关系代数：并、交、差、笛卡尔积是集合运算；选择、投影、连接、除是专门运算",
     "选择按行筛、投影按列选、自然连接在等值连接基础上去掉重复列"
@@ -494,8 +525,8 @@ window.ML15_COURSE = {
     },
     {
      "h": "码家族：候选码与主码",
-     "lead": "**候选码**是能唯一标识元组的属性组，**主码**是从候选码里选定的那一个；含在候选码中的属性是主属性。",
-     "body": "**候选码（候选键）**：在关系中，如果某一个属性组的值能唯一地标识一个元组，且其中任意真子集都不能再唯一标识，那么这个属性组就是候选码。例如学生表中「学号」能唯一确定一名学生；若「姓名」也保证不重名，那么学号和姓名都是候选码。\n\n**主码（主键）**：一个关系可以有多个候选码，从中选定一个作为主码。**主属性**是包含在任一候选码中的属性，**非主属性**是不包含在任何候选码中的属性。如果所有属性合起来才是候选码（不存在更小的候选码），称为**全码**。\n\n**外码（外键）**：如果属性 X 不是关系 R 的主码（或候选码），而是另一个关系 S 的主码，那么 X 是 R 的外码。R 称为参照关系，S 称为被参照关系。外码用来表示两个关系之间的联系，它的值必须是 S 中某个元组的主码值，或者为空。",
+     "lead": "**候选码**是能唯一标识元组的极小属性组，**主码**是从候选码里选定的那一个；含在候选码中的属性是主属性。",
+     "body": "**候选码（候选键）**：在关系中，如果某一个属性组的值能唯一地标识一个元组，且其中任意真子集都不能再唯一标识，那么这个属性组就是候选码。例如学生表中「学号」能唯一确定一名学生；若「姓名」也保证不重名，那么学号和姓名都是候选码。\n\n**主码（主键）**：一个关系可以有多个候选码，从中选定一个作为主码。**主属性**是包含在任一候选码中的属性，**非主属性**是不包含在任何候选码中的属性。如果所有属性合起来才是候选码（不存在更小的候选码），称为**全码**。\n\n**外码（外键）**：关系 R 的属性组 X 通过参照约束引用 S 的键时，X 是外码。R 和 S 可以是同一张表，X 也可以兼任 R 的主码。R 称为参照关系，S 称为被参照关系。外码用来表示两个关系之间的联系，它的值必须是 S 中某个元组的主码值，或者在约束允许时为空。",
      "table": {
       "head": [
        "概念",
@@ -525,7 +556,7 @@ window.ML15_COURSE = {
        ],
        [
         "外码",
-        "本关系中的属性，是另一关系的主码",
+        "引用同表或其他表中键的属性组",
         "选课表中的学号、课程号"
        ]
       ]
@@ -536,7 +567,7 @@ window.ML15_COURSE = {
     {
      "h": "关系模型三要素与三类完整性",
      "lead": "关系模型 = **数据结构 + 关系操作 + 完整性约束**；完整性约束有三类：实体、参照、用户定义。",
-     "body": "关系模型的三要素：**数据结构**是二维表框架的集合；**关系操作**是对数据的查询、插入、删除、修改等；**完整性约束**是保证数据正确性、相容性的一组规则。\n\n三类完整性：**实体完整性**要求主属性（候选码中的属性）不能取空值（NULL），且关系中不能出现完全相同的两个元组；**参照完整性**要求外码的值要么为空，要么等于被参照关系中某个元组的主码值，不能引用不存在的元组；**用户定义完整性**是针对具体应用场景的约束，例如「年龄必须在 18~60 之间」「成绩不能为负」。\n\n这三类完整性通常出现在 SQL 的建表语句中：PRIMARY KEY、FOREIGN KEY、CHECK / NOT NULL 分别对应它们。",
+     "body": "关系模型的三要素：**数据结构**是二维表框架的集合；**关系操作**是对数据的查询、插入、删除、修改等；**完整性约束**是保证数据正确性、相容性的一组规则。\n\n三类完整性：**实体完整性**要求主码各分量均非空，主码值唯一；**参照完整性**要求外码的值要么为空，要么等于被参照关系中某个元组的主码值，不能引用不存在的元组；**用户定义完整性**是针对具体应用场景的约束，例如「年龄必须在 18~60 之间」「成绩不能为负」。\n\n这三类完整性通常出现在 SQL 的建表语句中：PRIMARY KEY、FOREIGN KEY、CHECK / NOT NULL 分别对应它们。",
      "table": {
       "head": [
        "完整性",
@@ -547,8 +578,8 @@ window.ML15_COURSE = {
       "rows": [
        [
         "实体完整性",
-        "主属性（候选码中的属性）",
-        "主属性非空，元组不能重复",
+        "主码的各分量",
+        "主码非空且唯一",
         "PRIMARY KEY"
        ],
        [
@@ -565,7 +596,7 @@ window.ML15_COURSE = {
        ]
       ]
      },
-     "pitfall": "主码不能为空，但**外码可以为空**（表示暂时没有关联）。注意实体完整性约束的是所有主属性，不只是主码整体；组合主码中的每个属性都不能为空。",
+     "pitfall": "主码不能为空，但**外码可以为空**（表示暂时没有关联）。若外码兼任主码或声明了 NOT NULL，就不能取空；组合主码中的每个属性都不能为空。",
      "tip": "**实体管主码，参照管外码，用户管业务。**"
     },
     {
@@ -628,7 +659,7 @@ window.ML15_COURSE = {
     {
      "h": "专门的关系运算",
      "lead": "**选择 σ 按行筛、投影 π 按列选、连接 ⋈ 把两表按条件拼接、除 ÷ 处理「对所有」类查询**。",
-     "body": "**选择** σ<sub>F</sub>(R)：从关系 R 中选出满足条件 F 的元组，结果的行数变少，属性列数不变。例如选出信息系的学生：σ<sub>所在系='IS'</sub>(Student)。\n\n**投影** π<sub>A</sub>(R)：从 R 中选出指定的属性列，并去掉重复元组。例如 π<sub>姓名,所在系</sub>(Student)。选择是水平方向（行），投影是垂直方向（列）。\n\n**连接** R ⋈ S：从两个关系的笛卡尔积中选出满足连接条件的元组。按条件分：θ 连接（比较运算符）、等值连接（条件用 =）、自然连接（在所有同名属性上做等值连接，并去掉重复的属性列）。还有外连接：左外连接保留左关系中不满足条件的元组，右外连接保留右关系中的，被保留的元组在另一侧属性上填 NULL。\n\n在关系代数中，这些按连接条件无法匹配、被外连接保留下来的元组称为**悬浮元组**；左外连接保留左关系的悬浮元组，右外连接保留右关系的悬浮元组。",
+     "body": "**选择** σ<sub>F</sub>(R)：从关系 R 中选出满足条件 F 的元组，结果的行数不增加，属性列数不变。例如选出信息系的学生：σ<sub>所在系='IS'</sub>(Student)。\n\n**投影** π<sub>A</sub>(R)：从 R 中选出指定的属性列，并去掉重复元组。例如 π<sub>姓名,所在系</sub>(Student)。选择是水平方向（行），投影是垂直方向（列）。\n\n**连接** R ⋈ S：从两个关系的笛卡尔积中选出满足连接条件的元组。按条件分：θ 连接（比较运算符）、等值连接（条件用 =）、自然连接（在所有同名属性上做等值连接，并去掉重复的属性列）。还有外连接：左外连接保留左关系中不满足条件的元组，右外连接保留右关系中的，被保留的元组在另一侧属性上填 NULL。\n\n在关系代数中，这些按连接条件无法匹配、被外连接保留下来的元组称为**悬浮元组**；左外连接保留左关系的悬浮元组，右外连接保留右关系的悬浮元组。",
      "formula": {
       "f": "σ<sub>F</sub>(R)　π<sub>A</sub>(R)　R ⋈<sub>F</sub> S　R ÷ S",
       "n": "选择、投影、连接、除——专门的关系运算"
@@ -643,7 +674,7 @@ window.ML15_COURSE = {
        [
         "选择 σ",
         "按条件筛行",
-        "行变少，列不变"
+        "行不增加，列不变"
        ],
        [
         "投影 π",
@@ -716,6 +747,18 @@ window.ML15_COURSE = {
      },
      "pitfall": "选择、投影、连接属于专门的关系运算符，不是集合运算符；并、交、差、广义笛卡尔积才是集合运算符。",
      "tip": "**集合四个（并交差积）、关系四个（选投连除）。**"
+    },
+    {
+     "h": "元组关系演算与域关系演算",
+     "body": "关系代数指定运算组合，关系演算用逻辑条件描述结果。设 S(学号,姓名,系)，查 CS 系姓名。元组变量 t 代表一行，写成 { t.姓名 | S(t) ∧ t.系 = “CS” }。域变量代表字段值，写成 { n | ∃i ∃d (S(i,n,d) ∧ d = “CS”) }。",
+     "pitfall": "∃ 表示至少一个，∀ 表示所有。变量要有取值范围。",
+     "lead": "李辉第 2 版 · 第 3 章"
+    },
+    {
+     "h": "关系代数表达式优化",
+     "body": "设 S(Sno,Sname,Sdept)、SC(Sno,Cno,Grade)。查 CS 系选 C1 的姓名。原式 π_Sname(σ_Sdept=CS ∧ Cno=C1(S ⋈ SC))。先分别筛选再连接，得到 π_Sname(π_Sno,Sname(σ_Sdept=CS(S)) ⋈ π_Sno(σ_Cno=C1(SC)))。提前筛行、裁列能缩小中间结果。",
+     "pitfall": "投影下推必须保留连接列和后面仍要用的列。外连接不能随意套用内连接的下推规则。",
+     "lead": "李辉第 2 版 · 第 3 章"
     }
    ],
    "quiz": [
@@ -731,18 +774,28 @@ window.ML15_COURSE = {
     },
     {
      "q": "候选码、主码、主属性、非主属性之间是什么关系？",
-     "a": "候选码是能唯一标识元组的属性组；主码是从中选定的一个；包含在任一候选码中的属性是主属性，其余是非主属性。",
+     "a": "候选码是能唯一标识元组的极小属性组；主码是从中选定的一个；包含在任一候选码中的属性是主属性，其余是非主属性。",
      "why": "「主属性」看所有候选码，不是只看主码，容易在这里设陷阱。"
     },
     {
      "q": "自然连接与等值连接有什么区别？自然连接对两个关系有什么要求？",
-     "a": "自然连接是在所有同名属性上做等值连接，并去掉重复的属性列；要求两个关系至少有一个同名属性。",
+     "a": "自然连接是在所有同名属性上做等值连接，并去掉重复的属性列；没有同名属性时自然连接等价于笛卡尔积。",
      "why": "等值连接只按指定的相等条件连接，保留重复列；自然连接更严格也结果更「干净」。"
     },
     {
      "q": "左外连接和右外连接的区别是什么？",
      "a": "左外连接保留左关系中未匹配的元组，右外连接保留右关系中未匹配的元组；缺失的一侧填 NULL。",
      "why": "普通连接只保留满足条件的配对的元组，外连接是「不满足也别丢」。"
+    },
+    {
+     "q": "如何把“所有课都选了”改成不存在？",
+     "a": "不存在一门该学生没有选的课。SQL 常用双重 NOT EXISTS。",
+     "why": "∃ 表示至少一个，∀ 表示所有。变量要有取值范围。"
+    },
+    {
+     "q": "SC(Sno,Cno,Grade) 与必修课 Required(Cno) 怎样求选完全部必修课的学号？",
+     "a": "π_Sno,Cno(SC) ÷ Required。先投影去掉 Grade，避免按学号和成绩一起分组。",
+     "why": "投影下推必须保留连接列和后面仍要用的列。外连接不能随意套用内连接的下推规则。"
     }
    ]
   },
@@ -759,9 +812,13 @@ window.ML15_COURSE = {
    "publish": "2025-03-05",
    "tags": [
     "E-R 图",
-    "设计六阶段"
+    "设计六阶段",
+    "行为设计",
+    "分布式",
+    "Web",
+    "NoSQL"
    ],
-   "oneLiner": "记住数据库设计的六个阶段，掌握 E-R 图向关系模式的转换规则，以及 1:1、1:n、m:n 联系怎么落地成表。",
+   "oneLiner": "记住数据库设计的六个阶段，掌握 E-R 图向关系模式的转换规则，以及 1:1、1:n、m:n 联系怎么落地成表。 教材补充涵盖行为设计、分布式、Web、NoSQL。",
    "chapters": [
     {
      "from": 0,
@@ -940,13 +997,13 @@ window.ML15_COURSE = {
        ]
       ]
      },
-     "pitfall": "1:n 合并不是并到「1」端，而是并到 **n** 端。记不住就想想：一个班有多个学生，班号只能放在学生表里才不会重复。",
+     "pitfall": "1:n 合并不是并到「1」端，而是并到 **n** 端。记不住就想想：一个班有多个学生，每个学生只需记录一个班号。",
      "tip": "**1:1 随便并一端，1:n 并到多端（n 端），m:n 必须单飞。**"
     },
     {
      "h": "E-R 图转关系模式（m:n 与多元联系）",
      "lead": "**m:n 联系必须单独转成一个关系模式**，两端主码合起来作为主码；多元联系同理。",
-     "body": "**m:n 联系**：必须转换为一个独立的关系模式。它的属性包括两端实体的主码和联系本身的属性，主码由两端实体的主码共同组成。例如学生与课程之间是 m:n 的「选课」联系，联系本身有属性「成绩」，转换后得到选课（学号，课程号，成绩），主码是（学号，课程号）。\n\n**两个以上实体的多元联系**：同样转换为一个关系模式，属性是各实体主码加上联系本身的属性，主码为各实体主码的组合。例如「供应商—项目—零件」的供应联系，转换后是供应（供应商号，项目号，零件号，供应量），主码是三个属性合起来。\n\n转换完成后，还要根据规范化理论对关系模式进行优化，消除不合适的数据依赖。",
+     "body": "**m:n 联系**：必须转换为一个独立的关系模式。它的属性包括两端实体的主码和联系本身的属性，主码由两端实体的主码共同组成。例如学生与课程之间是 m:n 的「选课」联系，联系本身有属性「成绩」，转换后得到选课（学号，课程号，成绩），主码是（学号，课程号）。\n\n**两个以上实体的多元联系**：同样转换为一个关系模式，属性是各实体主码加上联系本身的属性，若各端均为多且不存在更小的决定集，可用各实体主码的组合作主码。例如「供应商—项目—零件」的供应联系，转换后是供应（供应商号，项目号，零件号，供应量），主码是三个属性合起来。\n\n转换完成后，还要根据规范化理论对关系模式进行优化，消除不合适的数据依赖。",
      "fig": "fig-er-convert",
      "figCap": "m:n 联系单独建表，选课表用（学号，课程号）作联合主码，并带上联系属性「成绩」。",
      "code": {
@@ -996,6 +1053,18 @@ window.ML15_COURSE = {
      ],
      "pitfall": "实施不是只有 CREATE TABLE：装数据、写程序、试运行都算实施；运行维护也不是「没事做」，而是长期持续的工作。",
      "tip": "**实施四件事：建库、装数、写程序、试运行；维护四件事：安全、性能、备份、重构。**"
+    },
+    {
+     "h": "从业务规则到表约束",
+     "body": "行为设计描述事务输入、处理、输出和异常。以选课为例，输入学号与课程号，校验资格及余量，登记并扣名额，失败时撤销本次修改。1:1 合并时给外键加 UNIQUE，必须参与的一端还要考虑 NOT NULL。1:n 合并时将联系属性一起放在 n 端。多元联系按函数依赖检查码的极小性。",
+     "pitfall": "若允许重修，单用学号和课程号作主键会挡住第二次选课。",
+     "lead": "李辉第 2 版 · 第 4、17–19 章"
+    },
+    {
+     "h": "扩展阅读 · 分布式、Web 与 NoSQL",
+     "body": "水平切分按行分区，垂直切分按列拆表并保留关联键。复制在不同节点保存副本，异步复制可能读到旧值。集群通过多个节点协作提供服务。Web 应用由服务端校验输入、绑定参数执行查询、返回结果。键值库适合按键取缓存，文档库适合字段可变的数据，图数据库适合多跳关系。",
+     "pitfall": "复制会传播误删，仍需要独立备份。",
+     "lead": "李辉第 2 版 · 第 4、17–19 章"
     }
    ],
    "quiz": [
@@ -1011,7 +1080,7 @@ window.ML15_COURSE = {
     },
     {
      "q": "1:n 联系与 n 端实体合并时，要把什么加到 n 端关系模式中？主码怎么定？",
-     "a": "把 1 端的主码作为外码加到 n 端关系模式中；n 端关系的主码仍由 n 端实体自己的主码决定。",
+     "a": "把 1 端的主码作为外码，连同联系属性加到 n 端关系模式中；n 端关系的主码仍由 n 端实体自己的主码决定。",
      "why": "例如班级 1:n 学生，把班号加入学生表，学生表的主码仍是学号。"
     },
     {
@@ -1023,6 +1092,16 @@ window.ML15_COURSE = {
      "q": "数据库物理结构设计主要做哪两件事？评价物理结构从哪两方面进行？",
      "a": "确定存取方法和存储结构；从时间效率和空间效率两方面评价。",
      "why": "物理设计面向具体 DBMS 和硬件，追求高效存取；评价不达标要返回调整。"
+    },
+    {
+     "q": "每学期同一门课最多选一次，怎样记录跨学期重修？",
+     "a": "把学期加入选课关系，以（学号，课程号，学期）作联合主键。",
+     "why": "若允许重修，单用学号和课程号作主键会挡住第二次选课。"
+    },
+    {
+     "q": "按校区拆学生表和把学生联系方式拆到另一表分别属于哪种切分？",
+     "a": "前者水平切分，后者垂直切分。",
+     "why": "复制会传播误删，仍需要独立备份。"
     }
    ]
   },
@@ -1039,9 +1118,12 @@ window.ML15_COURSE = {
    "publish": "2025-03-05",
    "tags": [
     "函数依赖",
-    "范式"
+    "范式",
+    "闭包",
+    "无损分解",
+    "依赖保持"
    ],
-   "oneLiner": "把函数依赖、部分/传递依赖、1NF 到 BCNF 串成一条线，学会判断范式并做模式分解。",
+   "oneLiner": "把函数依赖、部分/传递依赖、1NF 到 BCNF 串成一条线，学会判断范式并做模式分解。 教材补充涵盖闭包、无损分解、依赖保持。",
    "chapters": [
     {
      "from": 0,
@@ -1081,7 +1163,7 @@ window.ML15_COURSE = {
     {
      "h": "关系模式与数据依赖",
      "lead": "关系模式可写成五元组 **R(U, D, DOM, F)**；讨论规范化时只保留 **R(U, F)**。",
-     "body": "关系模式的形式化表示是 R(U, D, DOM, F)：R 是关系名，U 是属性组，D 是属性域的集合，DOM 是属性到域的映像，F 是属性组 U 上的一组数据依赖。由于 D 和 DOM 对模式设计影响不大，讨论关系结构时把它们省去，简化为 R(U, F)。\n\n数据依赖是关系内部属性之间的一种约束关系：属性之间要么取值相等，要么可以互相推出。常见类型有**函数依赖**和**多值依赖**，本课程主要讨论函数依赖。\n\n例如学生选课关系 SC(学号, 课程号, 成绩)：给定学号和课程号就能确定成绩；给定学号就能确定学生姓名。数据依赖反映的是现实世界的语义约束，不是某张具体表碰巧长什么样。",
+     "body": "关系模式的形式化表示是 R(U, D, DOM, F)：R 是关系名，U 是属性组，D 是属性域的集合，DOM 是属性到域的映像，F 是属性组 U 上的一组数据依赖。由于 D 和 DOM 对模式设计影响不大，讨论关系结构时把它们省去，简化为 R(U, F)。\n\n数据依赖是关系内部属性之间的一种约束关系：属性之间要么取值相等，要么可以互相推出。常见类型有**函数依赖**和**多值依赖**，本课程主要讨论函数依赖。\n\n例如学生选课关系 SC(学号, 课程号, 成绩)：给定学号和课程号就能确定成绩。在含姓名的学生表中，学号能确定姓名。数据依赖反映的是现实世界的语义约束，不是某张具体表碰巧长什么样。",
      "formula": {
       "f": "R(U, D, DOM, F)　→　R(U, F)",
       "n": "U 为属性组，F 为属性组 U 上的一组数据依赖"
@@ -1185,7 +1267,7 @@ window.ML15_COURSE = {
     {
      "h": "BCNF",
      "lead": "**BCNF：每个决定因素都包含候选码**，即任何非平凡函数依赖 X → Y 的 X 都是超码。",
-     "body": "BCNF（Boyce-Codd 范式）由 Boyce 和 Codd 提出，是对 3NF 的修正和加强。定义：关系模式 R ∈ 1NF，若对于每个非平凡函数依赖 X → Y，X 都包含候选码（X 是超码），则 R ∈ BCNF。\n\n注意 X 只要含有某个候选码即可，不要求 X 恰好等于主码。BCNF 的三条等价性质：所有非主属性对每个码完全函数依赖；所有主属性对每个不包含它的码完全函数依赖；没有任何属性完全函数依赖于非码的任何真子集。\n\nBCNF 与 3NF 的区别：3NF 允许「决定因素不是候选码，但被决定的是主属性」这种例外；BCNF 对主属性、非主属性一视同仁。比如某关系中有 系 → 系主任，如果「系」并不是候选码，那么这个关系就不满足 BCNF，即使系主任是主属性也一样。",
+     "body": "BCNF（Boyce-Codd 范式）由 Boyce 和 Codd 提出，是对 3NF 的修正和加强。定义：关系模式 R ∈ 1NF，若对于每个非平凡函数依赖 X → Y，X 都包含候选码（X 是超码），则 R ∈ BCNF。\n\n注意 X 只要含有某个候选码即可，不要求 X 恰好等于主码。计算左部闭包，能推出全部属性才是超码。\n\nBCNF 与 3NF 的区别：3NF 允许「决定因素不是超码，但被决定的是主属性」这种例外；BCNF 对主属性、非主属性一视同仁。比如某关系中有 系 → 系主任，如果「系」不是超码，那么这个关系就不满足 BCNF，即使系主任是主属性也一样。",
      "formula": {
       "f": "R ∈ BCNF ⇔ 对每个非平凡函数依赖 X → Y，都有 X 是超码（X 包含某个候选码）",
       "n": "决定因素必须包含候选码，不论被决定的是主属性还是非主属性"
@@ -1200,7 +1282,7 @@ window.ML15_COURSE = {
        [
         "3NF",
         "非主属性",
-        "决定因素不是候选码、但被决定属性是主属性时仍可"
+        "决定因素不是超码、但被决定属性是主属性时仍可"
        ],
        [
         "BCNF",
@@ -1209,7 +1291,7 @@ window.ML15_COURSE = {
        ]
       ]
      },
-     "pitfall": "BCNF 不是「必须有某个候选码」这种松要求，而是「每一个函数依赖的左边都必须含有候选码」。",
+     "pitfall": "BCNF 不是「必须有某个候选码」这种松要求，而是「每一个非平凡函数依赖的左边都必须含有候选码」。",
      "tip": "**BCNF：谁决定别人，谁就必须是（或含）候选码。**"
     },
     {
@@ -1238,6 +1320,30 @@ window.ML15_COURSE = {
      ],
      "pitfall": "候选码判断错，后面全错。确认方法：验证它能推出全部属性，再检查去掉任一属性后是否还推得全；不要只凭直觉。",
      "tip": "**先写 X→Y，再找码；有部分依赖就拆到 2NF，有传递依赖再拆到 3NF。**"
+    },
+    {
+     "h": "属性闭包与全部候选码",
+     "body": "设 R(A,B,C,D)，F={A→B, B→A, B→C}。从已有属性出发，反复加入左部已满足的依赖右部，直到不再变化。D 不出现在右部，必在每个候选码中。AD⁺ 从 AD 到 ABD 再到 ABCD，同理 BD⁺ 也是全集。两组都不能再删属性，且不选 A 或 B 就推不出它们，故全部候选码为 AD、BD。",
+     "pitfall": "能推出全集只说明是超码，还要验证极小性。",
+     "lead": "李辉第 2 版 · 第 3 章 · 分解与拓展练习"
+    },
+    {
+     "h": "3NF 与 BCNF 的分界",
+     "body": "对每个非平凡依赖 X→A（右部单属性），3NF 要求 X 是超码或 A 是主属性，BCNF 要求 X 是超码。例 R(A,B,C)，F={AB→C,C→B}。候选码 AB、AC，所有属性都是主属性，满足 3NF。C⁺=BC 缺 A，故 C→B 违反 BCNF。",
+     "pitfall": "超码可以含有多余属性。只检查左部是否恰好是候选码会误判。",
+     "lead": "李辉第 2 版 · 第 3 章 · 分解与拓展练习"
+    },
+    {
+     "h": "二元无损连接与依赖保持",
+     "body": "只考虑函数依赖时，R 拆成 R1、R2，若公共属性能决定其中一整张子表，则分解无损，反之有损。依赖保持要把原依赖在各子模式的投影合并，再验证能否推出原依赖。例 F={A→B,B→C}，拆 AB、BC，交集 B 决定 BC，两条依赖也能各自在表内检查。",
+     "pitfall": "无损保证投影后连接能精确还原，不会拼出伪元组。多表分解不能简单套一次二元判据。",
+     "lead": "李辉第 2 版 · 第 3 章 · 分解与拓展练习"
+    },
+    {
+     "h": "拓展 · 最小依赖集与分解步骤",
+     "body": "Armstrong 公理包括自反律（Y⊆X 则 X→Y）、增广律（两侧同加属性）和传递律。最小依赖集先拆右部，再用闭包去掉左部多余属性，最后逐条暂删依赖并检查能否推出。F={A→BC,B→C,AB→D} 中 A 能推出 B，故 AB→D 可化成 A→D。A→C 由传递律推出，最终为 A→B、B→C、A→D。",
+     "pitfall": "3NF 合成时按相同左部合并建表，去掉被包含的表，若没有表含原候选码需补一张码表。BCNF 按违规 X→Y 拆为 X∪Y 和 R−(Y−X)，递归检查。",
+     "lead": "李辉第 2 版 · 第 3 章 · 分解与拓展练习"
     }
    ],
    "quiz": [
@@ -1265,6 +1371,26 @@ window.ML15_COURSE = {
      "q": "把关系模式分解为高一级范式时，一般希望保持哪两个性质？",
      "a": "无损连接性和保持函数依赖。",
      "why": "无损连接保证分解后自然连接能还原原关系；保持函数依赖保证原来的约束不被拆丢。"
+    },
+    {
+     "q": "该例中哪些属性是主属性？最高范式是什么？",
+     "a": "A、B、D。B→C 使非主属性 C 部分依赖于 BD，若属性原子则最高 1NF。",
+     "why": "能推出全集只说明是超码，还要验证极小性。"
+    },
+    {
+     "q": "把该例拆为 CB、AC 后，能在各子表内保证 AB→C 吗？",
+     "a": "不能。局部只能保证 C→B，推不出 AB→C。两表可以无损连接，但没有保持全部依赖。",
+     "why": "超码可以含有多余属性。只检查左部是否恰好是候选码会误判。"
+    },
+    {
+     "q": "同一例拆 AB、AC 是否无损、保持依赖？",
+     "a": "A 决定 AB，因此无损。局部 A→B、A→C 推不出 B→C，不保持依赖。",
+     "why": "无损保证投影后连接能精确还原，不会拼出伪元组。多表分解不能简单套一次二元判据。"
+    },
+    {
+     "q": "本例 3NF 合成得到哪些表？",
+     "a": "ABD、BC。A 是原候选码，已包含在 ABD 中。",
+     "why": "3NF 合成时按相同左部合并建表，去掉被包含的表，若没有表含原候选码需补一张码表。BCNF 按违规 X→Y 拆为 X∪Y 和 R−(Y−X)，递归检查。"
     }
    ]
   },
@@ -1282,9 +1408,12 @@ window.ML15_COURSE = {
    "tags": [
     "SQL",
     "数据定义",
-    "查询"
+    "查询",
+    "MySQL 建表",
+    "联合索引",
+    "综合查询"
    ],
-   "oneLiner": "SQL 的五个特点、建表改表删表与索引，再到单表查询、排序、聚合、分组和连接查询。",
+   "oneLiner": "SQL 的五个特点、建表改表删表与索引，再到单表查询、排序、聚合、分组和连接查询。 教材补充涵盖MySQL 建表、联合索引、综合查询。",
    "chapters": [
     {
      "from": 0,
@@ -1364,11 +1493,11 @@ window.ML15_COURSE = {
     {
      "h": "数据定义：建立基本表",
      "lead": "**CREATE TABLE 表名（列名 数据类型 [列级约束]，…，[表级约束]）**，重点在数据类型与完整性约束。",
-     "body": "定义基本表的语句格式：CREATE TABLE 表名（列名 数据类型 [列级完整性约束]，…，[表级完整性约束]）。常见数据类型：字符型 CHAR(n)（定长）、VARCHAR(n)（变长）；数值型 SMALLINT、INT、NUMERIC(p,d) / DECIMAL；日期型 DATE；时间型 TIME 等。\n\n常见约束：NOT NULL、UNIQUE、PRIMARY KEY、FOREIGN KEY … REFERENCES …、CHECK。例如给学生表建表：学号是主码，姓名不能为空，性别只能取「男」或「女」，年龄有范围限制。\n\n表级约束和列级约束是对同一约束的两种写法。主码由多个属性组成时（如选课表的学号+课程号），必须用表级约束 PRIMARY KEY (学号, 课程号)。\n\n完整性约束如果涉及多个属性列，必须写在表级；只涉及单个属性时，列级或表级都可以。",
+     "body": "定义基本表的语句格式：CREATE TABLE 表名（列名 数据类型 [列级完整性约束]，…，[表级完整性约束]）。常见数据类型：字符型 CHAR(n)（定长）、VARCHAR(n)（变长）；数值型 SMALLINT、INT、NUMERIC(p,d) / DECIMAL；日期型 DATE；时间型 TIME 等。\n\n常见约束：NOT NULL、UNIQUE、PRIMARY KEY、FOREIGN KEY … REFERENCES …、CHECK。例如给学生表建表：学号是主码，姓名不能为空，性别只能取「男」或「女」，年龄有范围限制。\n\n表级约束和列级约束是对同一约束的两种写法。主码由多个属性组成时（如选课表的学号+课程号），必须用表级约束 PRIMARY KEY (学号, 课程号)。\n\n完整性约束如果涉及多个属性列，必须写在表级；单列约束依类型选择写法，例如 NOT NULL 写在列定义中。",
      "code": {
       "lang": "sql",
       "title": "建学生表：数据类型 + 三类完整性约束",
-      "src": "CREATE TABLE Student (\n  Sno   CHAR(10)  PRIMARY KEY,\n  Sname VARCHAR(20) NOT NULL UNIQUE,\n  Ssex  CHAR(2)   CHECK (Ssex IN ('男','女')),\n  Sage  SMALLINT  CHECK (Sage BETWEEN 15 AND 45),\n  Sdept VARCHAR(20) DEFAULT '计算机系'\n);\n\nCREATE TABLE SC (\n  Sno   CHAR(10),\n  Cno   CHAR(6),\n  Grade SMALLINT,\n  PRIMARY KEY (Sno, Cno),\n  FOREIGN KEY (Sno) REFERENCES Student(Sno),\n  FOREIGN KEY (Cno) REFERENCES Course(Cno)\n);"
+      "src": "CREATE TABLE Student (\n  Sno   CHAR(10)  PRIMARY KEY,\n  Sname VARCHAR(20) NOT NULL,\n  Ssex  CHAR(2)   CHECK (Ssex IN ('男','女')),\n  Sage  SMALLINT  CHECK (Sage BETWEEN 15 AND 45),\n  Sdept VARCHAR(20) DEFAULT '计算机系'\n);\n\nCREATE TABLE Course (\n  Cno CHAR(6) PRIMARY KEY, Cname VARCHAR(40),\n  Cpno CHAR(6), Ccredit INT\n);\n\nCREATE TABLE SC (\n  Sno   CHAR(10),\n  Cno   CHAR(6),\n  Grade SMALLINT,\n  PRIMARY KEY (Sno, Cno),\n  FOREIGN KEY (Sno) REFERENCES Student(Sno),\n  FOREIGN KEY (Cno) REFERENCES Course(Cno)\n);"
      },
      "pitfall": "定长 CHAR 与变长 VARCHAR 不要混：CHAR(n) 长度固定、不足补空格；VARCHAR(n) 按实际长度存，最长为 n。",
      "tip": "**建表先写列和类型，再写主码、外码、CHECK。**"
@@ -1376,19 +1505,19 @@ window.ML15_COURSE = {
     {
      "h": "修改与删除基本表",
      "lead": "**ALTER TABLE** 改结构（加列、删列、改列），**DROP TABLE** 删整张表。",
-     "body": "修改基本表的语句是 ALTER TABLE，常见操作有：**ADD** 增加列或表级约束；**DROP** 删除列或约束；**ALTER COLUMN** 修改列的数据类型或长度（SQL 标准是 ALTER COLUMN 列 SET DATA TYPE 类型；MySQL 常用 MODIFY COLUMN，SQL Server 用 ALTER COLUMN 列 类型）。\n\n删除基本表用 DROP TABLE 表名 [RESTRICT | CASCADE]。RESTRICT 表示如果有依赖对象（比如视图、外码引用）就拒绝删除；CASCADE 表示把依赖对象一并删除。\n\n注意：删除基本表不只是删数据，而是连表结构（定义）一起删掉。基本表被删后，由它导出的视图可能还在，但已经无法使用。\n\n删除列时同样可以带 RESTRICT / CASCADE：RESTRICT 在有依赖时拒绝删除，CASCADE 会连带删除依赖对象。",
+     "body": "MySQL 用 ALTER TABLE 修改表。ADD 添加列或约束，DROP COLUMN 删除列，MODIFY COLUMN 修改列类型。DROP TABLE 删除定义和数据。MySQL 的 DROP TABLE 中 RESTRICT、CASCADE 关键字不起级联作用，不能靠它们自动解除外键。",
      "code": {
       "lang": "sql",
       "title": "修改与删除基本表",
-      "src": "ALTER TABLE Student ADD Sclass CHAR(10);        -- 加一列\nALTER TABLE Student ADD UNIQUE(Sname);          -- 加唯一约束\nALTER TABLE Student DROP COLUMN Sclass;         -- 删一列\nALTER TABLE Student ALTER COLUMN Sage SET DATA TYPE INT;  -- 改类型（SQL 标准；MySQL 用 MODIFY COLUMN）\n\nDROP TABLE Student RESTRICT;                    -- 有依赖则拒绝\nDROP TABLE Student CASCADE;                     -- 连带依赖对象一起删"
+      "src": "ALTER TABLE Student ADD Sclass CHAR(10);\nALTER TABLE Student MODIFY COLUMN Sclass VARCHAR(20);\nALTER TABLE Student DROP COLUMN Sclass;\n-- 独立例子：DROP TABLE 临时练习表;"
      },
-     "pitfall": "DROP TABLE 会删掉表结构和数据，DELETE 只删数据不删表定义；两个都要慎用，尤其是 CASCADE。",
+     "pitfall": "先处理外键依赖。DELETE 删行，DROP TABLE 删表。",
      "tip": "**ALTER 只动结构，DROP 整表消失，DELETE 只清内容。**"
     },
     {
      "h": "索引与数据字典",
      "lead": "索引是**加速查找的辅助结构**，用 CREATE INDEX 建立；数据字典则是 DBMS 存放**所有定义信息**的系统表。",
-     "body": "索引可以建立在表的一个或多个列上，格式为 CREATE INDEX 索引名 ON 表名 (列名 [ASC | DESC], …)。删除索引用 DROP INDEX 索引名。修改索引名可用 ALTER INDEX。\n\n索引能加快查询和连接速度，但会占用存储空间，并且插入、删除、更新时要维护索引，会降低更新速度。因此不是索引越多越好，通常建在查询条件、连接属性和排序属性上。\n\n**数据字典**是关系数据库管理系统内部的一组系统表，存放数据库中的所有定义信息：模式、视图、索引的定义、完整性约束、用户权限等。DBMS 执行 SQL 数据定义语句时，实际上就是在更新数据字典中的相应信息。数据字典就像数据库的「新华字典」，记录每个对象是什么、由谁创建、有什么约束。\n\n索引只能由数据库管理员（DBA）或表的属主建立。常见类型有唯一索引（UNIQUE，索引列的值不能重复）和聚簇索引（CLUSTER，按索引键集中存放数据）；索引列可指定 ASC / DESC，默认 ASC。",
+     "body": "索引可以建立在表的一个或多个列上，格式为 CREATE INDEX 索引名 ON 表名 (列名 [ASC | DESC], …)。删除索引用 DROP INDEX 索引名 ON 表名。MySQL 修改索引名用 ALTER TABLE 表名 RENAME INDEX 旧名 TO 新名。\n\n索引能加快查询和连接速度，但会占用存储空间，并且插入、删除、更新时要维护索引，会降低更新速度。因此不是索引越多越好，通常建在查询条件、连接属性和排序属性上。\n\n**数据字典**是关系数据库管理系统内部的一组系统表，存放数据库中的所有定义信息：模式、视图、索引的定义、完整性约束、用户权限等。DBMS 执行 SQL 数据定义语句时，实际上就是在更新数据字典中的相应信息。数据字典就像数据库的「新华字典」，记录每个对象是什么、由谁创建、有什么约束。\n\n建索引需要相应权限。常见类型有唯一索引（UNIQUE，索引列的值不能重复）和聚簇索引（CLUSTER，按索引键集中存放数据）；索引列可指定 ASC / DESC，默认 ASC。",
      "table": {
       "head": [
        "操作",
@@ -1403,12 +1532,12 @@ window.ML15_COURSE = {
        ],
        [
         "删索引",
-        "DROP INDEX 索引名",
+        "DROP INDEX 索引名 ON 表名",
         "索引是独立对象，删除不影响表数据"
        ],
        [
         "改索引名",
-        "ALTER INDEX 旧名 RENAME TO 新名",
+        "ALTER TABLE 表名 RENAME INDEX 旧名 TO 新名",
         "不同 DBMS 语法略有差异"
        ],
        [
@@ -1440,7 +1569,7 @@ window.ML15_COURSE = {
      "code": {
       "lang": "sql",
       "title": "WHERE 的六类谓词",
-      "src": "SELECT Sname, Sage FROM Student WHERE Sage < 20;              -- 比较\nSELECT Sname FROM Student WHERE Sage BETWEEN 20 AND 23;       -- 范围\nSELECT Sname, Sdept FROM Student WHERE Sdept IN ('CS','IS');  -- 集合\nSELECT Sname FROM Student WHERE Sname LIKE '刘%';             -- 字符匹配\nSELECT Sname FROM Student WHERE Sname NOT LIKE '刘_';         -- 下划线是单个字符\nSELECT Sname FROM Student WHERE Grade IS NULL;                -- 空值\nSELECT Sname FROM Student WHERE Sdept = 'CS' AND Sage < 20;   -- 多重条件"
+      "src": "SELECT Sname, Sage FROM Student WHERE Sage < 20;              -- 比较\nSELECT Sname FROM Student WHERE Sage BETWEEN 20 AND 23;       -- 范围\nSELECT Sname, Sdept FROM Student WHERE Sdept IN ('CS','IS');  -- 集合\nSELECT Sname FROM Student WHERE Sname LIKE '刘%';             -- 字符匹配\nSELECT Sname FROM Student WHERE Sname NOT LIKE '刘_';         -- 下划线是单个字符\nSELECT DISTINCT S.Sno, S.Sname FROM Student S JOIN SC X ON S.Sno=X.Sno WHERE X.Grade IS NULL;                -- 空值\nSELECT Sname FROM Student WHERE Sdept = 'CS' AND Sage < 20;   -- 多重条件"
      },
      "pitfall": "判断 NULL 不能用 `= NULL` 或 `<> NULL`，必须用 IS NULL / IS NOT NULL。NULL 表示「未知」，参与比较时结果是 UNKNOWN。",
      "tip": "**范围 BETWEEN，集合 IN，模糊 LIKE，空值 IS NULL。**"
@@ -1510,16 +1639,93 @@ window.ML15_COURSE = {
     {
      "h": "连接查询",
      "lead": "**连接查询把多个表按连接条件拼起来**：等值连接、自然连接、自身连接、外连接、多表连接。",
-     "body": "连接查询用 JOIN … ON 指定连接条件（INNER JOIN 的 INNER 可省略；老教材也常把连接条件写在 WHERE 中）。最常用的是等值连接，例如 Student.Sno = SC.Sno；若两张表有同名属性，要在属性名前加表名区分。\n\n**自然连接**是在所有同名属性上做等值连接，并去掉重复的属性列。**自身连接**是同一张表与自身连接，必须给表起两个不同的别名。例如课程表 Course(Cno, Cname, Cpno, Ccredit) 中 Cpno 是先修课，查询每门课的间接先修课需要三张表分别代表「课程—直接先修—间接先修」。\n\n**外连接**用 LEFT/RIGHT [OUTER] JOIN … ON 保留左 / 右表中不满足连接条件的元组，另一侧填 NULL。OUTER 可以省略，最常用的是 `LEFT JOIN` / `RIGHT JOIN`（完整写法 `LEFT OUTER JOIN` / `RIGHT OUTER JOIN` 与之等价）。**多表连接**就是依次按连接条件把多个表拼起来，例如学生—选课—课程三表连接。",
+     "body": "连接查询用 JOIN … ON 指定连接条件（INNER JOIN 的 INNER 可省略；老教材也常把连接条件写在 WHERE 中）。最常用的是等值连接，例如 Student.Sno = SC.Sno；若两张表有同名属性，要在属性名前加表名区分。\n\n**自然连接**是在所有同名属性上做等值连接，并去掉重复的属性列。**自身连接**是同一张表与自身连接，必须给表起两个不同的别名。例如课程表 Course(Cno, Cname, Cpno, Ccredit) 中 Cpno 是先修课，若还要读取间接先修课的名称，可用三个别名分别代表「课程—直接先修—间接先修」。\n\n**外连接**用 LEFT/RIGHT [OUTER] JOIN … ON 保留左 / 右表中不满足连接条件的元组，另一侧填 NULL。OUTER 可以省略，最常用的是 `LEFT JOIN` / `RIGHT JOIN`（完整写法 `LEFT OUTER JOIN` / `RIGHT OUTER JOIN` 与之等价）。**多表连接**就是依次按连接条件把多个表拼起来，例如学生—选课—课程三表连接。",
      "code": {
       "lang": "sql",
       "title": "连接查询的四种常见写法",
-      "src": "-- 三表连接：学生、选课、课程（显式 JOIN，最常用）\nSELECT Student.Sno, Sname, Cname, Grade\nFROM Student\nJOIN SC ON Student.Sno = SC.Sno\nJOIN Course ON SC.Cno = Course.Cno;\n\n-- 自身连接：查询每门课程的间接先修课\nSELECT A.Cno AS 课程, C.Cno AS 间接先修课\nFROM Course AS A\nJOIN Course AS B ON A.Cpno = B.Cno\nJOIN Course AS C ON B.Cpno = C.Cno;\n\n-- 左外连接：保留所有学生，没有选课的也列出来\n-- LEFT JOIN 是最常用写法；LEFT OUTER JOIN 完整写法等价\nSELECT Student.Sno, Sname, Ssex, Sage, Sdept, Cno, Grade\nFROM Student LEFT JOIN SC ON (Student.Sno = SC.Sno);\n\n-- 自然连接：按同名属性自动匹配并去掉重复列（写法因 DBMS 而异）"
+      "src": "-- 三表连接：学生、选课、课程（显式 JOIN，最常用）\nSELECT Student.Sno, Sname, Cname, Grade\nFROM Student\nJOIN SC ON Student.Sno = SC.Sno\nJOIN Course ON SC.Cno = Course.Cno;\n\n-- 自身连接：查询每门课程的间接先修课\nSELECT A.Cno AS 课程, C.Cno AS 间接先修课\nFROM Course AS A\nJOIN Course AS B ON A.Cpno = B.Cno\nJOIN Course AS C ON B.Cpno = C.Cno;\n\n-- 左外连接：保留所有学生，没有选课的也列出来\n-- LEFT JOIN 是最常用写法；LEFT OUTER JOIN 完整写法等价\nSELECT Student.Sno, Sname, Ssex, Sage, Sdept, Cno, Grade\nFROM Student LEFT JOIN SC ON (Student.Sno = SC.Sno);\n\n-- 自然连接：按同名属性自动匹配并去掉重复列（写法因 DBMS 而异）\nSELECT Sno, Sname, Cno FROM Student NATURAL JOIN SC;"
      },
      "fig": "fig-sql-order",
      "figCap": "SQL 各子句的书写顺序与执行顺序不同；连接、筛选、分组、排序分别发生在不同阶段。",
      "pitfall": "自身连接忘记起别名，或别名起错导致条件指代不清；多表连接漏写连接条件会变成笛卡尔积。",
      "tip": "**有共同属性就写连接条件；自己连自己必须起两个别名。**"
+    },
+    {
+     "h": "索引的作用与增删查改",
+     "body": "索引帮助定位行，也可能减少连接、排序的工作量。代价是占空间，写入时还要维护。优先考虑常用过滤列、连接列和排序组合。唯一索引还限制非空键值重复。",
+     "code": {
+      "lang": "sql",
+      "title": "索引的作用与增删查改",
+      "src": "CREATE INDEX idx_name ON Student(Sname);\nCREATE INDEX idx_dept_age ON Student(Sdept, Sage);\nSHOW INDEX FROM Student;\nALTER TABLE Student RENAME INDEX idx_name TO idx_sname;\nDROP INDEX idx_sname ON Student;\n-- 假设另有唯一注册号 RegNo\n-- CREATE UNIQUE INDEX uq_reg ON Student(RegNo);"
+     },
+     "pitfall": "MySQL 删除索引要写 ON 表名。不能给允许重名的姓名列加 UNIQUE。",
+     "lead": "李辉第 2 版 · 第 9、10 章 · 老师强调"
+    },
+    {
+     "h": "联合索引与最左前缀",
+     "body": "B+ 树索引 (Sdept,Sage) 先按系排序，同系再按年龄排序。按系查、按系和年龄查都能利用左前缀。只按年龄查通常无法直接按左前缀定位。",
+     "code": {
+      "lang": "sql",
+      "title": "联合索引与最左前缀",
+      "src": "EXPLAIN SELECT Sno FROM Student\nWHERE Sdept = 'CS' AND Sage >= 18;"
+     },
+     "pitfall": "WHERE 条件书写顺序不决定索引列顺序。优化器可能选择扫描。",
+     "lead": "李辉第 2 版 · 第 9、10 章 · 老师强调"
+    },
+    {
+     "h": "建库、建表与约束",
+     "body": "MySQL 客户端连接服务器，常用 TCP 端口为 3306。字符集 utf8mb4 支持完整 Unicode。下面在独立空练习库建表，后续练习以此为准。先建被引用表，使用 MySQL 8.0.16 及以上。",
+     "code": {
+      "lang": "sql",
+      "title": "建库、建表与约束",
+      "src": "CREATE DATABASE db_revision CHARACTER SET utf8mb4;\nUSE db_revision;\nCREATE TABLE Student (\n  Sno CHAR(6) PRIMARY KEY,\n  Sname VARCHAR(30) NOT NULL,\n  Sdept VARCHAR(20) DEFAULT 'CS',\n  Sage SMALLINT CHECK (Sage BETWEEN 15 AND 60)\n) ENGINE=InnoDB;\nCREATE TABLE Course (\n  Cno CHAR(4) PRIMARY KEY,\n  Cname VARCHAR(40) NOT NULL\n) ENGINE=InnoDB;\nCREATE TABLE SC (\n  Sno CHAR(6), Cno CHAR(4), Grade DECIMAL(5,2),\n  PRIMARY KEY (Sno,Cno),\n  CONSTRAINT fk_stu FOREIGN KEY (Sno) REFERENCES Student(Sno),\n  FOREIGN KEY (Cno) REFERENCES Course(Cno),\n  CONSTRAINT ck_grade CHECK (Grade BETWEEN 0 AND 100)\n) ENGINE=InnoDB;"
+     },
+     "pitfall": "CHECK 结果为 UNKNOWN 时可以通过。要求成绩必填还需 NOT NULL。",
+     "lead": "李辉第 2 版 · 第 5–8 章"
+    },
+    {
+     "h": "查看、复制和修改表",
+     "body": "CHAR 适合定长编号，VARCHAR 适合变长姓名，DECIMAL(5,2) 共五位数字，其中两位小数。日期用 DATE，日期和时间可用 DATETIME。",
+     "code": {
+      "lang": "sql",
+      "title": "查看、复制和修改表",
+      "src": "SHOW TABLES;\nDESC Student;\nSHOW CREATE TABLE SC;\nALTER TABLE Student ADD Email VARCHAR(60);\nALTER TABLE Student MODIFY COLUMN Email VARCHAR(100);\nALTER TABLE Student DROP COLUMN Email;\nCREATE TABLE SC_copy LIKE SC;\nINSERT INTO SC_copy SELECT * FROM SC;\n-- 删除命名外键的独立示例\n-- ALTER TABLE SC DROP FOREIGN KEY fk_stu;"
+     },
+     "pitfall": "CREATE TABLE ... LIKE 不复制数据或外键。MODIFY 时保留需要的列属性。",
+     "lead": "李辉第 2 版 · 第 5–8 章"
+    },
+    {
+     "h": "插入、更新、删除与回滚",
+     "body": "INSERT 可一次写多行。REPLACE 遇到主键或唯一键冲突时采用删除冲突行再插入的语义，未提供的字段取默认值，不能当作局部更新。",
+     "code": {
+      "lang": "sql",
+      "title": "插入、更新、删除与回滚",
+      "src": "INSERT INTO Student(Sno,Sname,Sdept,Sage) VALUES\n('S1','小林','CS',19),('S2','小何','IS',20),('S3','小周','CS',18);\nINSERT INTO Course VALUES ('C1','数据库'),('C2','高数');\nINSERT INTO SC VALUES\n('S1','C1',90),('S1','C2',70),('S2','C1',NULL);\nSTART TRANSACTION;\nUPDATE SC SET Grade=85 WHERE Sno='S1' AND Cno='C2';\nDELETE FROM SC WHERE Sno='S2' AND Cno='C1';\nROLLBACK;"
+     },
+     "pitfall": "InnoDB 未提交的 DELETE 可回滚。TRUNCATE TABLE SC 清空全表并重置自增计数器，DROP TABLE SC 删除表定义和数据。后两者对普通表隐式提交。",
+     "lead": "李辉第 2 版 · 第 5–8 章"
+    },
+    {
+     "h": "过滤、分组和排序",
+     "body": "逻辑顺序为 FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT。LIKE 中 % 匹配任意长度，_ 匹配单个字符。BETWEEN 含两端。",
+     "code": {
+      "lang": "sql",
+      "title": "过滤、分组和排序",
+      "src": "SELECT DISTINCT Sname FROM Student\nWHERE Sname LIKE '小%' AND Sage BETWEEN 18 AND 20;\nSELECT Sno, AVG(Grade) AS AvgGrade\nFROM SC WHERE Grade IS NOT NULL\nGROUP BY Sno HAVING AVG(Grade) >= 80\nORDER BY AvgGrade DESC, Sno ASC LIMIT 5;"
+     },
+     "pitfall": "NULL 与普通值比较得到 UNKNOWN。WHERE 只保留 TRUE。NOT IN 的子查询含 NULL 时可能漏行，可改用相关 NOT EXISTS。",
+     "lead": "李辉第 2 版 · 第 5–8 章"
+    },
+    {
+     "h": "左连接保留零选课学生",
+     "body": "要求列出所有学生，就以 Student 为左表。统计选课数要数右表中非空的课程号。",
+     "code": {
+      "lang": "sql",
+      "title": "左连接保留零选课学生",
+      "src": "SELECT S.Sno,S.Sname,COUNT(X.Cno) AS Courses,\n       COUNT(X.Grade) AS Marks\nFROM Student S LEFT JOIN SC X ON S.Sno=X.Sno\nGROUP BY S.Sno,S.Sname ORDER BY S.Sno;"
+     },
+     "pitfall": "若要保留所有学生，右表的课程筛选写入 ON。在 WHERE 限定右表课程号会过滤掉补 NULL 的行。",
+     "lead": "李辉第 2 版 · 第 5–8 章"
     }
    ],
    "quiz": [
@@ -1545,8 +1751,48 @@ window.ML15_COURSE = {
     },
     {
      "q": "查询每门课的间接先修课需要几张 Course 表参与连接？需要什么条件？",
-     "a": "三张，分别起别名代表「课程本身—直接先修课—间接先修课」；条件为 A.Cpno = B.Cno 且 B.Cpno = C.Cno。",
+     "a": "只查二级先修课号用两个别名即可。SELECT A.Cno, B.Cpno FROM Course A JOIN Course B ON A.Cpno=B.Cno WHERE B.Cpno IS NOT NULL；查名称时再连接 C，条件 B.Cpno=C.Cno。",
      "why": "自身连接的本质是把同一张表当多张表用，别名用来区分不同角色。"
+    },
+    {
+     "q": "已有主键 (Sno,Cno)，还需要同顺序的普通索引吗？",
+     "a": "通常不需要，主键已提供该索引。",
+     "why": "MySQL 删除索引要写 ON 表名。不能给允许重名的姓名列加 UNIQUE。"
+    },
+    {
+     "q": "查询某门课成绩大于 80 的学生，建什么索引？",
+     "a": "CREATE INDEX idx_course_grade ON SC(Cno, Grade)；课程号等值在前，成绩范围在后。",
+     "why": "WHERE 条件书写顺序不决定索引列顺序。优化器可能选择扫描。"
+    },
+    {
+     "q": "为什么 SC 不能只用 Sno 作主键？",
+     "a": "一个学生可选多门课。这里假设每人每门课只记一条成绩。",
+     "why": "CHECK 结果为 UNKNOWN 时可以通过。要求成绩必填还需 NOT NULL。"
+    },
+    {
+     "q": "如何只复制查询结果？",
+     "a": "CREATE TABLE CS_copy AS SELECT * FROM Student WHERE Sdept = 'CS'；不会完整复制主键、索引等约束。",
+     "why": "CREATE TABLE ... LIKE 不复制数据或外键。MODIFY 时保留需要的列属性。"
+    },
+    {
+     "q": "撤销后 S1 的平均分是多少？",
+     "a": "(90+70)/2 = 80。",
+     "why": "InnoDB 未提交的 DELETE 可回滚。TRUNCATE TABLE SC 清空全表并重置自增计数器，DROP TABLE SC 删除表定义和数据。后两者对普通表隐式提交。"
+    },
+    {
+     "q": "先过滤低于 80 的成绩再求平均，结果相同吗？",
+     "a": "不同。S1 会从 80 变为 90，统计对象变了。",
+     "why": "NULL 与普通值比较得到 UNKNOWN。WHERE 只保留 TRUE。NOT IN 的子查询含 NULL 时可能漏行，可改用相关 NOT EXISTS。"
+    },
+    {
+     "q": "第 5 讲样例中 S1 有两门已评分，S2 一门未评分，S3 没选课。COUNT(X.Cno)、COUNT(X.Grade) 各是多少？",
+     "a": "S1 为 2、2，S2 为 1、0，S3 为 0、0。COUNT(*) 会把 S3 的占位行也计入。",
+     "why": "若要保留所有学生，右表的课程筛选写入 ON。在 WHERE 限定右表课程号会过滤掉补 NULL 的行。"
+    },
+    {
+     "q": "写 SQL，在 Student 的 Sdept 和 Sage 上按此顺序建联合索引 idx_ds，再删除它。",
+     "a": "CREATE INDEX idx_ds ON Student(Sdept,Sage); DROP INDEX idx_ds ON Student;",
+     "why": "索引指定所属表。"
     }
    ]
   },
@@ -1564,9 +1810,16 @@ window.ML15_COURSE = {
    "tags": [
     "子查询",
     "数据更新",
-    "视图"
+    "视图",
+    "视图",
+    "触发器",
+    "权限",
+    "事务",
+    "并发",
+    "备份",
+    "日志"
    ],
-   "oneLiner": "嵌套查询与集合查询收尾，再讲 INSERT / UPDATE / DELETE 和视图的定义、消解与更新限制。",
+   "oneLiner": "嵌套查询与集合查询收尾，再讲 INSERT / UPDATE / DELETE 和视图的定义、消解与更新限制。 教材补充涵盖视图、触发器、权限、事务、并发、备份、日志。",
    "chapters": [
     {
      "from": 0,
@@ -1605,20 +1858,20 @@ window.ML15_COURSE = {
    "concepts": [
     {
      "h": "嵌套查询基础",
-     "lead": "**一个 SELECT 里再套一个 SELECT**；内层查询（子查询）的结果作为外层查询的条件，不能使用 ORDER BY。",
-     "body": "嵌套查询是指在 SELECT 语句中把一个查询块嵌套在另一个查询块的 WHERE 或 HAVING 子句中（教材里还可以出现在 FROM 子句中，当作派生表）。外层查询称为父查询，内层查询称为子查询。子查询通常用来做「分步求解」：先查出子结果，再拿子结果去筛选外层。\n\n例如：查询与「刘晨」在同一个系的学生。先查出刘晨所在的系，再查该系的其他学生。写成嵌套就是：SELECT Sname FROM Student WHERE Sdept IN (SELECT Sdept FROM Student WHERE Sname='刘晨')。这里的子查询不依赖外层元组，称为**不相关子查询**，只执行一次。\n\n子查询的 SELECT 列表通常只有一列（除非用 EXISTS 或允许比较的场合）；子查询中不能直接使用 ORDER BY，因为结果是一个集合，没有顺序。",
+     "lead": "**一个 SELECT 里再套一个 SELECT**；内层查询（子查询）的结果作为外层查询的条件，最终显示顺序由外层 ORDER BY 决定。",
+     "body": "嵌套查询是指在 SELECT 语句中把一个查询块嵌套在另一个查询块的 WHERE 或 HAVING 子句中（教材里还可以出现在 FROM 子句中，当作派生表）。外层查询称为父查询，内层查询称为子查询。子查询通常用来做「分步求解」：先查出子结果，再拿子结果去筛选外层。\n\n例如：查询与「刘晨」在同一个系的学生。先查出刘晨所在的系，再查该系的学生（包括刘晨本人）。写成嵌套就是：SELECT Sname FROM Student WHERE Sdept IN (SELECT Sdept FROM Student WHERE Sname='刘晨')。这里的子查询不依赖外层元组，称为**不相关子查询**，逻辑上可独立计算，实际执行次数由优化器决定。\n\n子查询的 SELECT 列表通常只有一列（除非用 EXISTS 或允许比较的场合）；子查询可在支持的场景中排序，如派生表配合 LIMIT 取前几行。",
      "code": {
       "lang": "sql",
       "title": "嵌套查询：与「刘晨」同系的学生",
       "src": "SELECT Sname, Sdept\nFROM Student\nWHERE Sdept IN (\n  SELECT Sdept FROM Student WHERE Sname = '刘晨'\n);"
      },
-     "pitfall": "把嵌套查询和连接查询混为一谈。嵌套查询是「先算子查询，再拿去筛外层」，不相关子查询只执行一次；连接查询是把两张表拼在一起再筛选。",
+     "pitfall": "把嵌套查询和连接查询混为一谈。嵌套查询是「先算子查询，再拿去筛外层」，不相关子查询逻辑上可独立计算，实际执行次数由优化器决定；连接查询是把两张表拼在一起再筛选。",
      "tip": "**先写内层「查出什么」，再在外层用 IN / 比较运算符接上。**"
     },
     {
      "h": "比较运算符与 ANY / ALL",
      "lead": "**比较运算符配子查询要求子查询返回单值；ANY / ALL 允许子查询返回一列多行。**",
-     "body": "当子查询的结果是单个值时，可以直接用比较运算符：>、<、>=、<=、=、<>。例如：查询与「刘晨」同系的学生，子查询返回单个系名，外层可用 = 比较。若子查询可能返回多个值，必须用 IN 或 ANY / ALL。\n\n**ANY**：与子查询结果中的某个值比较成立即可，相当于「存在一个」。例如 Sage > ANY (SELECT Sage FROM Student WHERE Sdept='CS') 表示比计算机系任意一个学生的年龄大，也就是比计算机系最小的年龄大。**ALL**：与子查询结果中的所有值比较都成立，例如 Sage > ALL (...) 表示比计算机系所有学生都大，也就是比最大的还大。\n\n等价关系要会转：> ANY ⇔ > MIN(...)，> ALL ⇔ > MAX(...)；< ANY ⇔ < MAX(...)，< ALL ⇔ < MIN(...)。当子查询结果为空时，ANY 与比较的结果为假，而 ALL 为真（空集上全称命题为真）。\n\n另外，SQL 标准中的 SOME 与 ANY 同义，写 SOME 或 ANY 效果相同。",
+     "body": "当子查询的结果是单个值时，可以直接用比较运算符：>、<、>=、<=、=、<>。例如：查询与「刘晨」同系的学生，子查询返回单个系名，外层可用 = 比较。若子查询可能返回多个值，必须用 IN 或 ANY / ALL。\n\n**ANY**：与子查询结果中的某个值比较成立即可，相当于「存在一个」。例如 Sage > ANY (SELECT Sage FROM Student WHERE Sdept='CS') 表示比计算机系任意一个学生的年龄大，也就是比计算机系最小的年龄大。**ALL**：与子查询结果中的所有值比较都成立，例如 Sage > ALL (...) 表示比计算机系所有学生都大，也就是比最大的还大。\n\n当子查询非空且不含 NULL 时可以转换：> ANY ⇔ > MIN(...)，> ALL ⇔ > MAX(...)；< ANY ⇔ < MAX(...)，< ALL ⇔ < MIN(...)。当子查询结果为空时，ANY 与比较的结果为假，而 ALL 为真（空集上全称命题为真）。\n\n另外，SQL 标准中的 SOME 与 ANY 同义，写 SOME 或 ANY 效果相同。",
      "table": {
       "head": [
        "写法",
@@ -1653,25 +1906,25 @@ window.ML15_COURSE = {
        ]
       ]
      },
-     "pitfall": "ANY 不是「全部」，ALL 才是「全部」。ANY 等价于存在一个满足即可，和 MAX/MIN 的对应关系别记反。",
+     "pitfall": "下表最值换算要求子查询非空且不含 NULL。空集时 ANY 为假、ALL 为真，MIN 和 MAX 则返回 NULL。",
      "tip": "**ANY 门槛取最宽松（MIN/MAX 反着看），ALL 取最严格。**"
     },
     {
      "h": "EXISTS 与相关子查询",
      "lead": "**EXISTS 只判断子查询是否为空**；子查询引用外层属性时称为**相关子查询**，外层每取一行就执行一次。",
-     "body": "EXISTS（子查询）不返回具体值，只返回真 / 假：子查询结果非空为真，为空为假。NOT EXISTS 则相反。EXISTS 的子查询 SELECT 后面写什么列都一样，因为只看有没有行。\n\n如果子查询的条件依赖外层查询的属性（例如子查询里出现 Student.Sno），它就是**相关子查询**：外层每取一个元组，子查询就执行一次。典型例子：查询没有选任何课的学生：SELECT Sname FROM Student WHERE NOT EXISTS (SELECT * FROM SC WHERE SC.Sno = Student.Sno)。\n\nNOT EXISTS 是表达「所有」的强大工具。查询选修了全部课程的学生，可以等价写成「不存在一门该学生没有选的课」：外层遍历学生，子查询检查「存在没选的课」，外面再套 NOT EXISTS，这就是双重 NOT EXISTS。",
+     "body": "EXISTS（子查询）不返回具体值，只返回真 / 假：子查询结果非空为真，为空为假。NOT EXISTS 则相反。EXISTS 的子查询 SELECT 后面写什么列都一样，因为只看有没有行。\n\n如果子查询的条件依赖外层查询的属性（例如子查询里出现 Student.Sno），它就是**相关子查询**：逻辑上按外层行求值，实际执行计划可能被优化。典型例子：查询没有选任何课的学生：SELECT Sname FROM Student WHERE NOT EXISTS (SELECT * FROM SC WHERE SC.Sno = Student.Sno)。\n\nNOT EXISTS 是表达「所有」的强大工具。查询选修了全部课程的学生，可以等价写成「不存在一门该学生没有选的课」：外层遍历学生，子查询检查「存在没选的课」，外面再套 NOT EXISTS，这就是双重 NOT EXISTS。",
      "code": {
       "lang": "sql",
       "title": "EXISTS / NOT EXISTS：没有选课的学生",
       "src": "SELECT Sname\nFROM Student\nWHERE NOT EXISTS (\n  SELECT *\n  FROM SC\n  WHERE SC.Sno = Student.Sno\n);\n\n-- 选修了全部课程的学生（双重 NOT EXISTS）\nSELECT Sname FROM Student S WHERE NOT EXISTS (\n  SELECT * FROM Course C WHERE NOT EXISTS (\n    SELECT * FROM SC WHERE SC.Sno = S.Sno AND SC.Cno = C.Cno\n  )\n);"
      },
-     "pitfall": "相关子查询和普通子查询的执行次数不同：相关子查询外层每行执行一次，性能开销大；把能改写成连接 / EXISTS 的 IN 子查询改写，有时能显著提速。",
+     "pitfall": "相关子查询和普通子查询的执行次数不同：相关子查询逻辑上逐行求值，实际执行次数由优化器决定，性能开销大；把能改写成连接 / EXISTS 的 IN 子查询改写，有时能显著提速。",
      "tip": "**EXISTS 看有没有；NOT EXISTS 表达「没有一门 / 一个都不」；相关子查询用外层别名。**"
     },
     {
      "h": "集合查询与派生表",
      "lead": "**UNION / INTERSECT / EXCEPT** 把多个查询结果做集合运算；**FROM 子查询**就是派生表。",
-     "body": "集合查询是把两个或多个 SELECT 的结果合并 / 求交 / 求差。**UNION** 是并集并去掉重复行；**UNION ALL** 是并集但保留重复行。**INTERSECT** 是交集，**EXCEPT**（Oracle 用 MINUS）是差集。\n\n参与集合运算的各 SELECT 必须具有相同的列数，对应列的数据类型相同或相容；结果列名以第一个查询为准。集合运算通常放在查询的最后，对整个结果做合并。\n\n**派生表**：子查询出现在 FROM 子句中，作为一张「临时表」供外层查询使用，必须给它起别名。例如先按学号分组求平均成绩，再从结果里筛出超过 90 分的：SELECT Sno, avg_g FROM (SELECT Sno, AVG(Grade) AS avg_g FROM SC GROUP BY Sno) AS T WHERE avg_g > 90。",
+     "body": "集合查询是把两个或多个 SELECT 的结果合并 / 求交 / 求差。**UNION** 是并集并去掉重复行；**UNION ALL** 是并集但保留重复行。MySQL 8.0.31 起支持以下两种运算。**INTERSECT** 是交集，**EXCEPT**（Oracle 用 MINUS）是差集。\n\n参与集合运算的各 SELECT 必须具有相同的列数，对应列的数据类型相同或相容；结果列名以第一个查询为准。集合运算通常放在查询的最后，对整个结果做合并。\n\n**派生表**：子查询出现在 FROM 子句中，作为一张「临时表」供外层查询使用，必须给它起别名。例如先按学号分组求平均成绩，再从结果里筛出超过 90 分的：SELECT Sno, avg_g FROM (SELECT Sno, AVG(Grade) AS avg_g FROM SC GROUP BY Sno) AS T WHERE avg_g > 90。",
      "code": {
       "lang": "sql",
       "title": "集合运算与派生表",
@@ -1713,13 +1966,13 @@ window.ML15_COURSE = {
       "title": "DELETE：单行、多行、带子查询",
       "src": "DELETE FROM Student WHERE Sno = '2024001';\nDELETE FROM Student WHERE Sdept = 'CS';\n\nDELETE FROM SC\nWHERE Sno IN (SELECT Sno FROM Student WHERE Sdept = 'CS');"
      },
-     "pitfall": "DELETE FROM 表（没有 WHERE）是清空数据，不是删表；删除表要用 DROP TABLE。两个都不可逆，先备份。",
+     "pitfall": "DELETE FROM 表（没有 WHERE）是清空数据，不是删表；删除表要用 DROP TABLE。InnoDB 事务中未提交的 DELETE 可回滚，普通表 DROP TABLE 会隐式提交。",
      "tip": "**DELETE 删行、不删表；UPDATE 改值、不删行。**"
     },
     {
      "h": "视图：定义、删除与消解",
      "lead": "视图是**虚表**，数据库只存它的定义；查询视图时用**视图消解**改写成对基本表的查询。",
-     "body": "视图是从一个或几个基本表（或其他视图）导出的表。它和基本表不同：数据库中只存放视图的**定义**，不存放对应的数据；数据仍存放在基本表中。基本表数据变化时，视图查询出来的数据也随之变化。\n\n定义视图：CREATE VIEW 视图名 [(列名…)] AS 子查询 [WITH CHECK OPTION]。WITH CHECK OPTION 表示以后对视图做更新时，必须满足视图定义中的条件。删除视图用 DROP VIEW 视图名 [CASCADE]。\n\n**视图消解**：查询视图时，DBMS 先做有效性检查，然后把对视图的查询转换成等价的、对基本表的查询，最后执行。例如「信息系学生视图」的查询，转换后会在基本表上自动加上「所在系 = 'IS'」的条件。\n\nDROP VIEW 带 CASCADE 时，会连同由该视图导出的其他视图一起删除；基本表被删除后，由它导出的视图定义还在，但已经无法使用。定义视图时列名列表可以省略，此时使用子查询的列名；若子查询中有表达式、函数或聚合列，必须显式指定列名。",
+     "body": "视图是从一个或几个基本表（或其他视图）导出的表。它和基本表不同：数据库中只存放视图的**定义**，不存放对应的数据；数据仍存放在基本表中。基本表数据变化时，视图查询出来的数据也随之变化。\n\n定义视图：CREATE VIEW 视图名 [(列名…)] AS 子查询 [WITH CHECK OPTION]。WITH CHECK OPTION 表示以后对视图做更新时，必须满足视图定义中的条件。删除视图用 DROP VIEW 视图名 [CASCADE]。\n\n**视图消解**：查询视图时，DBMS 先做有效性检查，然后把对视图的查询转换成等价的、对基本表的查询，最后执行。例如「信息系学生视图」的查询，转换后会在基本表上自动加上「所在系 = 'IS'」的条件。\n\nMySQL 中 DROP VIEW 的 CASCADE 不会自动清理依赖视图；基本表被删除后，由它导出的视图定义还在，但已经无法使用。定义视图时列名列表可以省略，此时使用子查询的列名；若子查询中有表达式、函数或聚合列，必须显式指定列名。",
      "code": {
       "lang": "sql",
       "title": "定义、使用、删除视图",
@@ -1740,17 +1993,116 @@ window.ML15_COURSE = {
      ],
      "pitfall": "视图是由聚合、分组、连接或 DISTINCT 导出的，一般不能直接更新；即使视图可更新，更新也要满足基本表的完整性约束。",
      "tip": "**视图三件事：定义（AS 子查询）、消解（转基本表）、更新（能转才可更）。**"
+    },
+    {
+     "h": "视图的作用与基本语法",
+     "body": "普通视图保存查询定义。封装常用连接能简化查询，给不同角色展示不同列能限制信息暴露。基本表重构后，调整视图定义还可以维持原有查询接口。要限制访问，还须控制底表权限。 示例沿用第 5 讲练习库的 Student(Sno,Sname,Sdept,Sage) 与 SC(Sno,Cno,Grade)。",
+     "code": {
+      "lang": "sql",
+      "title": "视图的作用与基本语法",
+      "src": "CREATE VIEW IS_Student AS\nSELECT Sno, Sname, Sage, Sdept\nFROM Student WHERE Sdept = 'IS'\nWITH CHECK OPTION;\n\nSELECT * FROM IS_Student WHERE Sage < 20;\nSHOW CREATE VIEW IS_Student;\nALTER VIEW IS_Student AS\nSELECT Sno, Sname FROM Student WHERE Sdept = 'IS';\nDROP VIEW IS_Student;"
+     },
+     "pitfall": "WITH CHECK OPTION 要求通过可更新视图插入或修改后的行仍满足条件。ALTER VIEW 重写定义时想保留检查就再写一次。",
+     "lead": "李辉第 2 版 · 第 9、10 章 · 老师强调"
+    },
+    {
+     "h": "按学号建立平均成绩视图",
+     "body": "先写能独立执行的查询，再在前面加 CREATE VIEW。用 AS 给聚合结果取列名。",
+     "code": {
+      "lang": "sql",
+      "title": "按学号建立平均成绩视图",
+      "src": "CREATE VIEW Student_Avg AS\nSELECT Sno, AVG(Grade) AS AvgGrade\nFROM SC GROUP BY Sno;\n\nSELECT Sno, AvgGrade FROM Student_Avg\nWHERE AvgGrade >= 80;"
+     },
+     "pitfall": "分组视图不能直接更新平均分。没有选课记录的学生不会出现在此视图中。",
+     "lead": "李辉第 2 版 · 第 9、10 章 · 老师强调"
+    },
+    {
+     "h": "常用函数与相关子查询",
+     "body": "COUNT、AVG 等对组计算。ROUND 保留小数位，CONCAT 拼接字符串，CHAR_LENGTH 数字符，CURDATE 取当前日期，COALESCE 返回首个非 NULL 参数。查高于本门课平均分的记录，要在子查询中关联课程号。",
+     "code": {
+      "lang": "sql",
+      "title": "常用函数与相关子查询",
+      "src": "SELECT X.Sno,X.Cno,X.Grade FROM SC X\nWHERE X.Grade > (SELECT AVG(Y.Grade) FROM SC Y\n                 WHERE Y.Cno=X.Cno);"
+     },
+     "pitfall": "AVG(COALESCE(Grade,0)) 把缺考当零分，AVG(Grade) 忽略空值。",
+     "lead": "李辉第 2 版 · 第 8、11–16 章"
+    },
+    {
+     "h": "触发器与事件",
+     "body": "触发器由表上的 INSERT、UPDATE 或 DELETE 激活。BEFORE 可校验或调整 NEW，AFTER 可记录变化。事件由调度器按时间执行，需要开启事件调度器。",
+     "code": {
+      "lang": "sql",
+      "title": "触发器与事件",
+      "src": "CREATE TABLE GradeLog (\n  Sno CHAR(6), Cno CHAR(4),\n  old_grade DECIMAL(5,2), new_grade DECIMAL(5,2)\n);\nCREATE TRIGGER log_grade AFTER UPDATE ON SC\nFOR EACH ROW INSERT INTO GradeLog\nVALUES (OLD.Sno, OLD.Cno, OLD.Grade, NEW.Grade);\nSHOW TRIGGERS;\n-- DROP TRIGGER log_grade;\n-- 每天统计选课数，假设已建 DailyCount(d,n)\n-- CREATE EVENT count_sc ON SCHEDULE EVERY 1 DAY\n-- DO INSERT INTO DailyCount SELECT CURDATE(), COUNT(*) FROM SC;"
+     },
+     "pitfall": "该示例记录每次行更新，包括成绩未改变的更新。",
+     "lead": "李辉第 2 版 · 第 8、11–16 章"
+    },
+    {
+     "h": "用户与权限",
+     "body": "MySQL 账号由用户名和主机共同标识。GRANT 授权，REVOKE 收回权限，WITH GRANT OPTION 允许转授相应权限。以下假设账号已存在。",
+     "code": {
+      "lang": "sql",
+      "title": "用户与权限",
+      "src": "GRANT SELECT ON db_revision.Student_Avg TO 'reader'@'localhost';\nSHOW GRANTS FOR 'reader'@'localhost';\nREVOKE SELECT ON db_revision.Student_Avg FROM 'reader'@'localhost';"
+     },
+     "pitfall": "授权范围可写 库名.* 或 库名.对象名。按需要授予最小范围。",
+     "lead": "李辉第 2 版 · 第 8、11–16 章"
+    },
+    {
+     "h": "事务 ACID 与控制语句",
+     "body": "原子性保证一组操作全做或全撤销。一致性要求事务从一个合法状态到另一个合法状态。隔离性约束并发干扰。持久性保证已提交的结果在故障恢复后仍保留。",
+     "code": {
+      "lang": "sql",
+      "title": "事务 ACID 与控制语句",
+      "src": "START TRANSACTION;\nUPDATE SC SET Grade=88 WHERE Sno='S1' AND Cno='C1';\nSAVEPOINT p;\nUPDATE SC SET Grade=60 WHERE Sno='S1' AND Cno='C1';\nROLLBACK TO p;\nCOMMIT;"
+     },
+     "pitfall": "ROLLBACK TO 只撤销保存点之后的修改，事务还在继续。",
+     "lead": "李辉第 2 版 · 第 8、11–16 章"
+    },
+    {
+     "h": "隔离级别与并发异常",
+     "body": "脏读是读到未提交后又回滚的值。不可重复读是重读同一行发现值变化。幻读是按同一条件重查发现行集合变化。丢失更新常见于两个事务都按旧值计算后覆盖写入。按标准最低保证，读未提交可能出现前三种，读已提交防脏读，可重复读再防不可重复读，串行化防三种。",
+     "code": {
+      "lang": "sql",
+      "title": "隔离级别与并发异常",
+      "src": "SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;"
+     },
+     "pitfall": "InnoDB 默认可重复读。普通一致性读使用快照，范围锁定读可使用临键锁，实际幻读表现不能只套标准表。",
+     "lead": "李辉第 2 版 · 第 8、11–16 章"
+    },
+    {
+     "h": "共享锁、排他锁与死锁",
+     "body": "不同事务对同一记录加锁时，S 与 S 兼容，X 与 S、X 都冲突。InnoDB 可以按索引记录加锁，MyISAM 常用表锁。若事务甲先锁 A 再等 B，乙先锁 B 再等 A，就形成死锁。固定访问顺序、缩短事务可降低风险。",
+     "code": {
+      "lang": "sql",
+      "title": "共享锁、排他锁与死锁",
+      "src": "START TRANSACTION;\nSELECT Grade FROM SC WHERE Sno='S1' AND Cno='C1' FOR UPDATE;\nROLLBACK;"
+     },
+     "pitfall": "发生死锁时数据库可能回滚其中一个事务，应用需要准备重试完整事务。",
+     "lead": "李辉第 2 版 · 第 8、11–16 章"
+    },
+    {
+     "h": "备份、还原与四类日志",
+     "body": "完整备份提供恢复起点，增量备份保存自上次备份以来的变化。错误日志查启动与运行故障，通用查询日志查收到的语句，慢查询日志定位耗时查询，二进制日志支持复制和按时间点恢复。误删后先将备份还原到独立库，再按备份位置重放 binlog 至误删之前，校验后再切换。",
+     "code": {
+      "lang": "sql",
+      "title": "备份、还原与四类日志",
+      "src": "-- 以下为系统终端命令，恢复目标应为独立空库\n-- mysqldump -u user -p --single-transaction db_revision > backup.sql\n-- mysql -u user -p db_restore < backup.sql"
+     },
+     "pitfall": "--single-transaction 适合 InnoDB 等事务表。备份后还要试恢复。",
+     "lead": "李辉第 2 版 · 第 8、11–16 章"
     }
    ],
    "quiz": [
     {
      "q": "嵌套查询中，IN 与 EXISTS 分别适合什么场景？子查询里出现外层属性叫什么查询？",
      "a": "IN 适合子查询返回一列值、外层做集合成员判断；EXISTS 只判断子查询结果是否非空，常和 NOT EXISTS 一起表达「所有 / 没有」。子查询引用外层属性时称为相关子查询。",
-     "why": "相关子查询外层每行执行一次；EXISTS 不关心 SELECT 列表写什么，只看有没有行。"
+     "why": "相关子查询逻辑上逐行求值，实际执行次数由优化器决定；EXISTS 不关心 SELECT 列表写什么，只看有没有行。"
     },
     {
      "q": "X > ANY (S) 和 X > ALL (S) 分别等价于什么？",
-     "a": "X > ANY (S) 等价于 X > MIN(S)（大于最小值即可）；X > ALL (S) 等价于 X > MAX(S)（必须大于最大值）。",
+     "a": "当 S 非空且不含 NULL 时，X > ANY (S) 等价于 X > MIN(S)（大于最小值即可）；X > ALL (S) 等价于 X > MAX(S)（必须大于最大值）。",
      "why": "ANY 是「存在一个」，ALL 是「对所有」；对应到最值时要反着看大小关系。"
     },
     {
@@ -1767,11 +2119,107 @@ window.ML15_COURSE = {
      "q": "视图的数据存在哪里？查询视图时 DBMS 做了什么？",
      "a": "数据仍存在基本表中，视图只存定义；查询视图时 DBMS 先检查有效性，再通过视图消解把对视图的查询转换为对基本表的等价查询，然后执行。",
      "why": "视图是虚表；基本表数据变化，视图查询结果自动跟着变化。"
+    },
+    {
+     "q": "删除视图后学生记录还在吗？",
+     "a": "在。DROP VIEW 只删除视图定义。",
+     "why": "WITH CHECK OPTION 要求通过可更新视图插入或修改后的行仍满足条件。ALTER VIEW 重写定义时想保留检查就再写一次。"
+    },
+    {
+     "q": "外层为什么能用 WHERE 筛平均分？",
+     "a": "AvgGrade 已是视图的列。在原分组查询里筛 AVG(Grade) 才用 HAVING。",
+     "why": "分组视图不能直接更新平均分。没有选课记录的学生不会出现在此视图中。"
+    },
+    {
+     "q": "90、70、NULL 的平均分是多少？",
+     "a": "AVG 得 80，先把空值换成零再 AVG 约为 53.33。",
+     "why": "AVG(COALESCE(Grade,0)) 把缺考当零分，AVG(Grade) 忽略空值。"
+    },
+    {
+     "q": "INSERT、DELETE、UPDATE 分别能引用哪些行值？",
+     "a": "INSERT 只有 NEW，DELETE 只有 OLD，UPDATE 两者都有。",
+     "why": "该示例记录每次行更新，包括成绩未改变的更新。"
+    },
+    {
+     "q": "只允许查均分，怎样避免读到每门成绩？",
+     "a": "授予均分视图 SELECT，确保账号未从其他授权或角色获得 SC 的读取权限。",
+     "why": "授权范围可写 库名.* 或 库名.对象名。按需要授予最小范围。"
+    },
+    {
+     "q": "若两次更新命中同一行，最终成绩是多少？",
+     "a": "88。第二次更新被撤销，第一次在 COMMIT 时提交。",
+     "why": "ROLLBACK TO 只撤销保存点之后的修改，事务还在继续。"
+    },
+    {
+     "q": "两次查询同一学号，成绩由 80 变成已提交的 90，叫什么？",
+     "a": "不可重复读。若变化是条件命中的行集合，则关注幻读。",
+     "why": "InnoDB 默认可重复读。普通一致性读使用快照，范围锁定读可使用临键锁，实际幻读表现不能只套标准表。"
+    },
+    {
+     "q": "一个事务已持有排他锁，另一个事务还能立即申请同一行的共享锁吗？",
+     "a": "不能。普通快照读与请求共享锁的锁定读要分开考虑。",
+     "why": "发生死锁时数据库可能回滚其中一个事务，应用需要准备重试完整事务。"
+    },
+    {
+     "q": "定位耗时 SQL 和恢复误删前的数据分别看什么？",
+     "a": "前者看慢查询日志，后者用可恢复的备份和连续的二进制日志。",
+     "why": "--single-transaction 适合 InnoDB 等事务表。备份后还要试恢复。"
+    },
+    {
+     "q": "用 SC(Sno,Cno,Grade) 建视图 V_Avg，显示学号和平均分 AvgGrade，再删除视图。",
+     "a": "CREATE VIEW V_Avg AS SELECT Sno, AVG(Grade) AS AvgGrade FROM SC GROUP BY Sno; DROP VIEW V_Avg;",
+     "why": "必须按学号分组，给平均分指定列名。"
     }
    ]
   }
  ],
  "cheatsheet": [
+  {
+   "h": "视图与索引 · MySQL 默写",
+   "table": {
+    "head": [
+     "题意",
+     "语句"
+    ],
+    "rows": [
+     [
+      "简化查询、限制可见列",
+      "CREATE VIEW V AS SELECT Sno, AVG(Grade) AS G FROM SC GROUP BY Sno;"
+     ],
+     [
+      "查看与删除视图",
+      "SHOW CREATE VIEW V; DROP VIEW V;"
+     ],
+     [
+      "加速按课程查成绩",
+      "CREATE INDEX ix ON SC(Cno,Grade);"
+     ],
+     [
+      "查看与删除索引",
+      "SHOW INDEX FROM SC; DROP INDEX ix ON SC;"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "基本语法 · MySQL",
+   "bullets": [
+    "增 INSERT INTO SC(Sno,Cno,Grade) VALUES ('S1','C1',90);",
+    "改 UPDATE SC SET Grade=85 WHERE Sno='S1' AND Cno='C1';",
+    "删 DELETE FROM SC WHERE Sno='S1' AND Cno='C1';",
+    "查 SELECT Sno,AVG(Grade) FROM SC GROUP BY Sno HAVING AVG(Grade)>=80;",
+    "TRUNCATE TABLE SC 清表保结构，DROP TABLE SC 连表一起删。"
+   ]
+  },
+  {
+   "h": "事务与并发",
+   "bullets": [
+    "ACID 为原子性、一致性、隔离性、持久性。",
+    "START TRANSACTION 开始，COMMIT 提交，ROLLBACK 回滚。",
+    "脏读看未提交，不可重复读看同一行，幻读看符合条件的集合。",
+    "InnoDB 默认可重复读，S 与 S 相容，X 与其他事务的 S、X 冲突。"
+   ]
+  },
   {
    "h": "核心公式与结论",
    "formulas": [
@@ -1797,7 +2245,7 @@ window.ML15_COURSE = {
      ],
      [
       "候选码 vs 主码",
-      "所有能唯一标识元组的属性组 vs 从中选定的一个"
+      "能唯一标识元组的极小属性组 vs 从中选定的一个"
      ],
      [
       "主属性 vs 非主属性",
@@ -1875,12 +2323,12 @@ window.ML15_COURSE = {
      [
       "1:1",
       "可单独建表，也可并入任一端",
-      "单独建表时任选一端主码；并入时加另一端主码"
+      "单独建表时任选一端主码；并入时加另一端主码及唯一约束"
      ],
      [
       "1:n",
       "可单独建表，或并入 n 端",
-      "单独建表时主码为 n 端主码；并入时 1 端主码作外码"
+      "单独建表时主码为 n 端主码；并入时加入联系属性及 1 端主码作外码"
      ],
      [
       "m:n",
@@ -1890,7 +2338,7 @@ window.ML15_COURSE = {
      [
       "多元联系",
       "单独建表",
-      "各实体主码的组合作主码"
+      "按基数约束求极小键，全多联系通常组合各端主码"
      ]
     ]
    },
@@ -1965,15 +2413,15 @@ window.ML15_COURSE = {
     "rows": [
      [
       "建表 / 删表",
-      "CREATE TABLE … / DROP TABLE … [CASCADE]"
+      "CREATE TABLE … / DROP TABLE …"
      ],
      [
       "改表结构",
-      "ALTER TABLE … ADD / DROP / ALTER COLUMN"
+      "ALTER TABLE … ADD / DROP / MODIFY COLUMN"
      ],
      [
       "索引",
-      "CREATE INDEX … ON 表(列) / DROP INDEX …"
+      "CREATE INDEX … ON 表(列) / DROP INDEX 索引名 ON 表名"
      ],
      [
       "查询",
