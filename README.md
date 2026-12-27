@@ -10,6 +10,7 @@
 - 机器学习导图：<https://grytg7yfy4-dotcom.github.io/LHHHHHH/ml/>
 - 机器学习 15 讲（图解笔记）：<https://grytg7yfy4-dotcom.github.io/LHHHHHH/ml15/>
 - 数据库速成（图解笔记）：<https://grytg7yfy4-dotcom.github.io/LHHHHHH/db-cram/>
+- 高数速成（图解笔记）：<https://grytg7yfy4-dotcom.github.io/LHHHHHH/math-cram/>
 - 前端基础导图：<https://grytg7yfy4-dotcom.github.io/LHHHHHH/mindmap/web/>
 - Vue3 导图：<https://grytg7yfy4-dotcom.github.io/LHHHHHH/mindmap/vue3/>
 - 案例库：<https://grytg7yfy4-dotcom.github.io/LHHHHHH/mindmap/cases.html>
@@ -32,6 +33,7 @@
 | 数据库导图 | `/mindmap/database/` | 黑马 MySQL 按学习计划收窄到 46 集（建表/增删改查/连接/约束/事务 + SQLAlchemy）：三视图 + 26 集 SQL 代码图 + 执行顺序流程图 | `mindmap/database/index.html` 内嵌数据 |
 | 论文精读 | `/papers/` | 论文逐段拆解，一段只讲一件事：一句话结论 + 最多两段大白话 + 一张图/公式/表 + 一条提醒；当前是 Transformer（8 段 / 4 图 / 3 题），另有公式速查表 | `papers/data/papers.js`、`papers/data/paper-*.js` |
 | 数据库速成 | `/db-cram/` | B 站「小绩老师计算机」6 讲：54 个知识卡、30 道自测、9 张图解、10 组速查表（三级模式 / E-R 图 / 范式 / SQL） | `db-cram/content/*.json`、`db-cram/assets/figures.js` |
+| 高数速成 | `/math-cram/` | B 站「框框老师」P7–P10（不定积分→定积分应用）：36 个知识卡、20 道自测、2 张图解、10 组速查表（基本积分表 / 三角六边形 / 换元决策 / 分部积分 / 定积分技巧 / 反常积分 / 应用公式） | `math-cram/content/*.json`、`math-cram/assets/figures.js` |
 
 博客和主页用的是**同一份笔记数据**，不会出现「主页有、博客没有」。加一篇笔记，两边同时多一篇。
 

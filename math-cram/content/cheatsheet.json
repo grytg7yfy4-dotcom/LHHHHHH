@@ -1,0 +1,270 @@
+[
+ {
+  "h": "基本积分表（18 条）",
+  "formulas": [
+   "∫x<sup>a</sup>dx = x<sup>a+1</sup>/(a+1) + C（a ≠ −1）",
+   "∫dx/x = ln|x| + C",
+   "∫a<sup>x</sup>dx = a<sup>x</sup>/ln a + C",
+   "∫sin x dx = −cos x + C",
+   "∫cos x dx = sin x + C",
+   "∫tan x dx = −ln|cos x| + C",
+   "∫cot x dx = ln|sin x| + C",
+   "∫sec x dx = ln|sec x + tan x| + C",
+   "∫csc x dx = ln|csc x − cot x| + C",
+   "∫sec<sup>2</sup>x dx = tan x + C",
+   "∫csc<sup>2</sup>x dx = −cot x + C",
+   "∫dx/(1+x<sup>2</sup>) = arctan x + C",
+   "∫dx/(x<sup>2</sup>+a<sup>2</sup>) = (1/a)arctan(x/a) + C",
+   "∫dx/(x<sup>2</sup>−a<sup>2</sup>) = (1/2a)ln|(x−a)/(x+a)| + C",
+   "∫dx/(a<sup>2</sup>−x<sup>2</sup>) = (1/2a)ln|(a+x)/(a−x)| + C",
+   "∫dx/√(1−x<sup>2</sup>) = arcsin x + C",
+   "∫dx/√(a<sup>2</sup>−x<sup>2</sup>) = arcsin(x/a) + C",
+   "∫dx/√(x<sup>2</sup>±a<sup>2</sup>) = ln|x + √(x<sup>2</sup>±a<sup>2</sup>)| + C"
+  ]
+ },
+ {
+  "h": "三角函数六边形 · 16 条公式",
+  "formulas": [
+   "(sin x)′ = cos x；(cos x)′ = −sin x",
+   "(tan x)′ = sec<sup>2</sup>x；(cot x)′ = −csc<sup>2</sup>x",
+   "(sec x)′ = sec x·tan x；(csc x)′ = −csc x·cot x",
+   "∫cos x dx = sin x + C；∫sin x dx = −cos x + C",
+   "∫sec<sup>2</sup>x dx = tan x + C；∫csc<sup>2</sup>x dx = −cot x + C",
+   "∫sec x·tan x dx = sec x + C；∫csc x·cot x dx = −csc x + C",
+   "∫tan x dx = ln|sec x| + C；∫cot x dx = −ln|csc x| + C",
+   "∫sec x dx = ln|sec x + tan x| + C；∫csc x dx = −ln|csc x + cot x| + C"
+  ],
+  "bullets": [
+   "排布：左上 sin、右上 cos、右 cot、右下 csc、左下 sec、左 tan，中心 1。",
+   "左正右负：sin、tan、sec 一侧取正；cos、cot、csc 一侧取负。",
+   "口诀：① 左右互换 ② 往下平方 ③ 自己乘以上面 ④ 自己加上面再取 ln。"
+  ]
+ },
+ {
+  "h": "第一换元（凑微分）五模式",
+  "formulas": [
+   "∫f(ln x)·(1/x)dx = ∫f(ln x)d(ln x)",
+   "∫f(1/x)·(1/x<sup>2</sup>)dx = −∫f(1/x)d(1/x)",
+   "∫f(sin x)·cos x dx = ∫f(sin x)d(sin x)",
+   "∫f(√x)·1/(2√x)dx = ∫f(√x)d(√x)",
+   "∫f(tan x)·sec<sup>2</sup>x dx = ∫f(tan x)d(tan x)"
+  ],
+  "bullets": [
+   "口诀「提谁视谁」：把因子提进 d，看里面剩下的是谁的函数。",
+   "常用微分：d(1/x) = −dx/x²、d(√x) = dx/(2√x)、d(eˣ) = eˣdx、d(ln x) = dx/x。"
+  ]
+ },
+ {
+  "h": "根式代换决策表",
+  "table": {
+   "head": [
+    "看到什么",
+    "代换",
+    "化简后"
+   ],
+   "rows": [
+    [
+     "√(a²−x²)",
+     "x = a sin t",
+     "a cos t"
+    ],
+    [
+     "√(a²+x²)",
+     "x = a tan t",
+     "a sec t"
+    ],
+    [
+     "√(x²−a²)",
+     "x = a sec t",
+     "a tan t"
+    ],
+    [
+     "√(ax+b)",
+     "√(ax+b) = t",
+     "x = (t²−b)/a"
+    ],
+    [
+     "ᵐ√x 与 ⁿ√x 同时出现",
+     "ˡ√x = t，l = lcm(m,n)",
+     "x = tˡ"
+    ]
+   ]
+  },
+  "bullets": [
+   "第二类换元的唯一目标：去根号；最后必须回代（常用直角三角形法）。",
+   "三角代换「减 sin、加 tan、平方差 sec」。"
+  ]
+ },
+ {
+  "h": "分部积分与快速积分法",
+  "formulas": [
+   "∫u dv = uv − ∫v du",
+   "速记表：∫x<sup>n</sup>e<sup>x</sup>dx = e<sup>x</sup>(x<sup>n</sup> − n x<sup>n−1</sup> + n(n−1)x<sup>n−2</sup> − …) + C",
+   "∫x<sup>2</sup>e<sup>x</sup>dx = e<sup>x</sup>(x<sup>2</sup> − 2x + 2) + C",
+   "∫x<sup>2</sup>cos x dx = x<sup>2</sup>sin x + 2x cos x − 2sin x + C",
+   "∫e<sup>2x</sup>cos x dx = e<sup>2x</sup>(2cos x + sin x)/5 + C"
+  ],
+  "bullets": [
+   "「反对幂三指」：反三角 → 对数 → 幂 → 三角 → 指数，排在前面的取作 u。",
+   "表格法：左列逐次求导到 0，右列逐次积分；对角相乘，符号 + − + −。",
+   "指数 × 三角循环型：两次分部后移项（如 5I = e²ˣ(sin x + 2cos x)）。"
+  ]
+ },
+ {
+  "h": "有理分式与万能公式",
+  "formulas": [
+   "Δ > 0（可因式分解）→ 裂项：A/(x−a) + B/(x−b)",
+   "Δ < 0（不可分解）→ 配方 + ∫dx/(a<sup>2</sup>+x<sup>2</sup>) = (1/a)arctan(x/a) + C",
+   "∫dx/(1+sin x) = tan x − sec x + C（同乘 1−sin x，优先）",
+   "t = tan(x/2)：sin x = 2t/(1+t<sup>2</sup>)，cos x = (1−t<sup>2</sup>)/(1+t<sup>2</sup>)，dx = 2dt/(1+t<sup>2</sup>)"
+  ],
+  "bullets": [
+   "假分式（分子次数 ≥ 分母）先做多项式除法再裂项。",
+   "快速待定系数：去分母后「求谁遮谁」，把根代进去直接得系数。",
+   "分母 1±sin x、1±cos x 先同乘共轭；万能公式只作保底。"
+  ]
+ },
+ {
+  "h": "定积分计算技巧",
+  "formulas": [
+   "∫<sub>a</sub><sup>b</sup> f(x)dx = F(b) − F(a)（牛顿-莱布尼茨公式）",
+   "∫<sub>a</sub><sup>b</sup> f(x)dx = ∫<sub>α</sub><sup>β</sup> f(φ(t))φ′(t)dt（换元必换限）",
+   "∫<sub>a</sub><sup>b</sup> u dv = [uv]<sub>a</sub><sup>b</sup> − ∫<sub>a</sub><sup>b</sup> v du",
+   "∫<sub>−a</sub><sup>a</sup> 奇函数 dx = 0；∫<sub>−a</sub><sup>a</sup> 偶函数 dx = 2∫₀<sup>a</sup> 偶函数 dx",
+   "sin<sup>2</sup>x = (1−cos2x)/2；cos<sup>2</sup>x = (1+cos2x)/2（优先降幂）",
+   "∫₀<sup>π/2</sup> sin<sup>n</sup>x dx = ∫₀<sup>π/2</sup> cos<sup>n</sup>x dx（偶次 ×π/2，奇次 ×1）",
+   "∫₀<sup>π</sup> f(sin x)dx = 2∫₀<sup>π/2</sup> f(sin x)dx"
+  ],
+  "bullets": [
+   "lim (1/n)Σf(i/n) = ∫₀¹f(x)dx：n 项和加 1/n 的极限 → 定积分定义。",
+   "总结排序：降幂公式优先，华里士公式排在后面；用 Wallis 必须区间 [0, π/2]。"
+  ]
+ },
+ {
+  "h": "反常积分判敛",
+  "formulas": [
+   "∫₁<sup>+∞</sup> dx/x<sup>p</sup> 收敛 ⇔ p > 1",
+   "∫₀<sup>1</sup> dx/x<sup>p</sup> 收敛 ⇔ p < 1",
+   "x→0：x − sin x ~ x<sup>3</sup>/6",
+   "x→0：sin x ~ x，tan x ~ x，1 − cos x ~ x<sup>2</sup>/2，ln(1+x) ~ x"
+  ],
+  "bullets": [
+   "「无穷要大于 1，瑕点要小于 1」；p=1 两侧都发散。",
+   "先找问题点（∞ 还是瑕点），再用等价无穷小找阶数当 p。",
+   "∫₀¹ dx/(x−sin x) ~ ∫₀¹ 6dx/x³，p=3 → 发散。"
+  ]
+ },
+ {
+  "h": "定积分应用公式",
+  "formulas": [
+   "X 型面积：S = ∫<sub>a</sub><sup>b</sup> [f<sub>上</sub>(x) − f<sub>下</sub>(x)]dx",
+   "Y 型面积：S = ∫<sub>c</sub><sup>d</sup> [x<sub>右</sub>(y) − x<sub>左</sub>(y)]dy",
+   "极坐标面积：S = ∫<sub>α</sub><sup>β</sup> ½(r₂<sup>2</sup> − r₁<sup>2</sup>)dθ",
+   "绕 x 轴体积：V<sub>x</sub> = ∫<sub>a</sub><sup>b</sup> π y<sup>2</sup>(x)dx",
+   "绕 y 轴体积：V<sub>y</sub> = ∫<sub>a</sub><sup>b</sup> 2πx·f(x)dx（柱壳法）",
+   "弧长：l = ∫<sub>a</sub><sup>b</sup> √(1+y′<sup>2</sup>)dx",
+   "侧面积（绕 x 轴）：S<sub>侧</sub> = ∫<sub>a</sub><sup>b</sup> 2πy√(1+y′<sup>2</sup>)dx"
+  ],
+  "table": {
+   "head": [
+    "对象",
+    "参数方程",
+    "极坐标"
+   ],
+   "rows": [
+    [
+     "弧长",
+     "∫√(x′²+y′²)dt",
+     "∫√(r²+r′²)dθ"
+    ],
+    [
+     "侧面积（绕 x 轴）",
+     "∫2πy√(x′²+y′²)dt",
+     "∫2πr sinθ√(r²+r′²)dθ"
+    ]
+   ]
+  }
+ },
+ {
+  "h": "方法选择决策表",
+  "table": {
+   "head": [
+    "看到什么",
+    "首选方法",
+    "提醒"
+   ],
+   "rows": [
+    [
+     "被积函数能直接对照公式",
+     "直接积分表",
+     "别漏 + C"
+    ],
+    [
+     "复合函数，外面因子是里面导数",
+     "凑微分（第一换元）",
+     "提谁视谁，注意系数与符号"
+    ],
+    [
+     "含 √(a²−x²)、√(a²+x²)、√(x²−a²)",
+     "三角代换（第二换元）",
+     "减 sin、加 tan、平方差 sec；最后回代"
+    ],
+    [
+     "含 √(ax+b) 或同时含 ᵐ√x、ⁿ√x",
+     "一次根式 / lcm 根式代换",
+     "取最小公倍数一次换干净"
+    ],
+    [
+     "多项式 × eˣ / sin x / cos x",
+     "快速积分法（表格法）",
+     "求导列到 0，符号 + − +"
+    ],
+    [
+     "幂 × ln x / 反三角函数",
+     "分部积分（反对幂三指）",
+     "ln、反三角排前，取作 u"
+    ],
+    [
+     "e<sup>ax</sup> × sin bx / cos bx",
+     "两次分部循环移项",
+     "两次的 u 选同一类函数"
+    ],
+    [
+     "有理分式，分母 Δ>0",
+     "裂项（快速待定系数）",
+     "求谁遮谁，代根求系数"
+    ],
+    [
+     "有理分式，分母 Δ<0",
+     "配方 + arctan / 凑 Q′/Q",
+     "假分式先做多项式除法"
+    ],
+    [
+     "分母 1±sin x、1±cos x",
+     "同乘共轭（优先）",
+     "万能公式只作保底"
+    ],
+    [
+     "对称区间 [−a,a]",
+     "偶倍奇零",
+     "区间不对称不能套"
+    ],
+    [
+     "sin²/cos² 或 [0,π/2] 上的 sinⁿ/cosⁿ",
+     "降幂（优先）/ 华里士（排后）",
+     "Wallis 区间必须是 [0,π/2]"
+    ],
+    [
+     "无穷限或瑕积分",
+     "p-积分 + 等价无穷小",
+     "∞ 要 p>1，瑕点要 p<1"
+    ],
+    [
+     "求面积 / 体积 / 弧长 / 侧面积",
+     "微元法 + 对应公式",
+     "先画图，选 X 型 / Y 型 / 极坐标"
+    ]
+   ]
+  }
+ }
+]
