@@ -1,5 +1,80 @@
 [
  {
+  "h": "极限计算 · 等价无穷小与重要极限",
+  "formulas": [
+   "x→0：sin x ~ x，tan x ~ x，arcsin x ~ x，arctan x ~ x",
+   "x→0：1−cos x ~ x<sup>2</sup>/2，ln(1+x) ~ x，e<sup>x</sup>−1 ~ x",
+   "x→0：a<sup>x</sup>−1 ~ x ln a，(1+x)<sup>α</sup>−1 ~ αx",
+   "乘除可换、加减不可；加减先化成乘除",
+   "lim<sub>x→0</sub> sin x/x = 1",
+   "lim<sub>x→∞</sub> (1+1/x)<sup>x</sup> = lim<sub>x→0</sub> (1+x)<sup>1/x</sup> = e",
+   "0/0 或 ∞/∞：lim f/F = lim f′/F′（洛必达）",
+   "夹逼：y<sub>n</sub> ≤ x<sub>n</sub> ≤ z<sub>n</sub>，两端→a ⇒ x<sub>n</sub>→a",
+   "单调有界数列必有极限"
+  ],
+  "bullets": [
+   "tan x − sin x = tan x(1−cos x) ~ x<sup>3</sup>/2。",
+   "(e<sup>x</sup> − x<sup>2</sup>/2 − x − 1)/x<sup>3</sup> → 1/6（洛必达 3 次）。",
+   "((1+x)/(1−x))<sup>1/x</sup> → e<sup>2</sup>。",
+   "x<sub>n+1</sub> = √(2+x<sub>n</sub>) 的极限为 2。"
+  ]
+ },
+ {
+  "h": "求导公式与法则",
+  "formulas": [
+   "(C)′ = 0，(x<sup>α</sup>)′ = αx<sup>α−1</sup>",
+   "(sin x)′ = cos x，(cos x)′ = −sin x",
+   "(tan x)′ = sec<sup>2</sup>x，(cot x)′ = −csc<sup>2</sup>x",
+   "(sec x)′ = sec x·tan x，(csc x)′ = −csc x·cot x",
+   "(e<sup>x</sup>)′ = e<sup>x</sup>，(a<sup>x</sup>)′ = a<sup>x</sup> ln a，(ln x)′ = 1/x",
+   "(arcsin x)′ = 1/√(1−x<sup>2</sup>)，(arctan x)′ = 1/(1+x<sup>2</sup>)",
+   "复合：dy/dx = f′(u)·φ′(x)",
+   "反函数：(f<sup>−1</sup>(y))′ = 1/f′(x)",
+   "隐函数：两边对 x 求导，含 y 项乘 y′",
+   "参数方程：dy/dx = ψ′(t)/φ′(t)",
+   "微分：dy = f′(x)dx"
+  ],
+  "bullets": [
+   "高阶导数逐阶求导；每阶先化简再求下一阶。",
+   "y = x<sup>2</sup>e<sup>2x</sup>：y′ = 2x e<sup>2x</sup>(1+x)，dy = 2x e<sup>2x</sup>(1+x)dx。",
+   "综合题 y = arctan e<sup>x</sup> − ln√(e<sup>2x</sup>/(e<sup>2x</sup>+1))：dy/dx = (e<sup>x</sup>−1)/(e<sup>2x</sup>+1)。"
+  ]
+ },
+ {
+  "h": "中值定理与辅助函数构造",
+  "formulas": [
+   "罗尔：f∈C[a,b]，(a,b) 可导，f(a)=f(b) ⇒ ∃ξ∈(a,b)，f′(ξ)=0",
+   "拉格朗日：f(b)−f(a) = f′(ξ)(b−a)",
+   "f′(ξ)=Aξ+B → F(x)=f(x) − (A/2)x<sup>2</sup> − Bx",
+   "f′(ξ)g(ξ)+g′(ξ)f(ξ)=0 → F(x)=f(x)g(x)",
+   "f′(ξ)+g′(ξ)f(ξ)=0 → F(x)=e<sup>g(x)</sup>f(x)",
+   "f′(ξ)+g(ξ)f(ξ)=0 → F(x)=e<sup>∫g(x)dx</sup>f(x)",
+   "f′(ξ)+λf(ξ)=0 → F(x)=e<sup>λx</sup>f(x)"
+  ],
+  "bullets": [
+   "只含 ξ 的等式 → 构造 F 用罗尔；含 f(b)−f(a) → 拉格朗日。",
+   "f′(ξ)=2ξf(ξ) ⇒ F(x)=e<sup>−x²</sup>f(x)；ξf′(ξ)+f(ξ) ⇒ F(x)=xf(x)。"
+  ]
+ },
+ {
+  "h": "导数应用：不等式与函数性态",
+  "formulas": [
+   "单调性：f′ > 0 增，f′ < 0 减",
+   "极值第一条件：f′ 由 + 变 − 极大；由 − 变 + 极小",
+   "第二条件：f′(x<sub>0</sub>)=0，f″(x<sub>0</sub>) > 0 极小；f″(x<sub>0</sub>) < 0 极大",
+   "凹凸：f″ > 0 凹，f″ < 0 凸（小凸大凹）",
+   "拐点：f″=0（或不存在）且两侧异号 ⇒ (x<sub>0</sub>, f(x<sub>0</sub>))",
+   "铅直渐近线：lim<sub>x→x₀</sub> f = ∞ ⇒ x = x₀",
+   "水平渐近线：lim<sub>x→±∞</sub> f = C ⇒ y = C",
+   "斜渐近线：a = lim f/x ≠ 0，b = lim(f − ax) ⇒ y = ax + b"
+  ],
+  "bullets": [
+   "证明不等式两条路：单调性（f(0)=0 看 f′）或拉格朗日。",
+   "x/(1+x) < ln(1+x) < x（x > 0）。",
+   "三点两性一线：极值点/最值点/拐点，单调性/凹凸性，渐近线。"
+  ]
+ },
+ {
   "h": "基本积分表（18 条）",
   "formulas": [
    "∫x<sup>a</sup>dx = x<sup>a+1</sup>/(a+1) + C（a ≠ −1）",
@@ -194,6 +269,46 @@
     "提醒"
    ],
    "rows": [
+    [
+     "极限是 0/0 或 ∞/∞",
+     "等价无穷小先化简，再用洛必达",
+     "每次求导后重新判型"
+    ],
+    [
+     "极限是 1<sup>∞</sup>",
+     "凑两个重要极限",
+     "((1+x)/(1−x))<sup>1/x</sup> → e<sup>2</sup>"
+    ],
+    [
+     "n 项和求极限",
+     "夹逼定理",
+     "统一放大/缩小到最大/最小项"
+    ],
+    [
+     "递推数列求极限",
+     "单调有界 + 两边取极限",
+     "先证有界、单调，再解方程取舍"
+    ],
+    [
+     "复合/隐/参数/反函数求导",
+     "对应求导法则",
+     "隐函数含 y 项乘 y′；参数方程 dy/dt ÷ dx/dt"
+    ],
+    [
+     "证明含 ξ 的等式",
+     "构造辅助函数 + 罗尔",
+     "只含导数用罗尔；含函数值差用拉格朗日"
+    ],
+    [
+     "证明不等式",
+     "单调性 / 拉格朗日",
+     "含 ln(1+x) 常用拉格朗日"
+    ],
+    [
+     "求单调、极值、凹凸、拐点、渐近线",
+     "列表法（f′、f″）",
+     "三点两性一线；别忘无定义点"
+    ],
     [
      "被积函数能直接对照公式",
      "直接积分表",

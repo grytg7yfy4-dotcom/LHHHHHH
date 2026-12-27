@@ -20,7 +20,7 @@
   const fmtMin = s => (Math.round(s / 60) + ' 分钟');
   const fmtDate = ts => { const d = new Date(ts); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const fmtDT = ts => { const d = new Date(ts); return `${fmtDate(ts)} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
-  const COLORS = { m1: '#0ea5e9', m2: '#16a34a', m3: '#d97706' };
+  const COLORS = { intro: '#0ea5e9', m0: '#2563eb', m1: '#7c3aed', m2: '#0ea5e9', m3: '#16a34a', m4: '#d97706' };
   const colOf = no => { const e = epOf(no); return COLORS[(e && e.module) || 'intro'] || '#2563eb'; };
   const epOf = no => C.episodes.find(e => +e.no === +no);
 

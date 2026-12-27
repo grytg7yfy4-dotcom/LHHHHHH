@@ -140,7 +140,7 @@
     const C0 = window.ML15_COURSE || { modules: [], episodes: [] };
     const eps = C0.episodes || [];
     const mods = C0.modules || [];
-    const PAL = { m1: '#0ea5e9', m2: '#16a34a', m3: '#d97706' };
+    const PAL = { m0: '#2563eb', m1: '#7c3aed', m2: '#0ea5e9', m3: '#16a34a', m4: '#d97706' };
     const DEF = ['#2563eb', '#0ea66b', '#f59e0b', '#ef4444', '#8b5cf6', '#0d9488'];
     const groups = [];
     mods.forEach((m, i) => {
@@ -149,8 +149,8 @@
     });
     if (!groups.length && eps.length) groups.push({ name: '全部', col: DEF[0], list: eps });
     const n = Math.max(1, eps.length);
-    const x0 = 120, y = 166;
-    const step = n <= 20 ? 150 : Math.max(12, Math.min(30, 560 / n));
+    const x0 = n === 1 ? 320 : 40, y = 166;
+    const step = n <= 1 ? 0 : Math.min(150, Math.floor(560 / (n - 1)));
     const pos = {};
     eps.forEach((e, i) => { pos[e.no] = i; });
     let s = '';
@@ -181,7 +181,7 @@
     const totalMin = Math.floor(eps.reduce((a, e) => a + (e.duration || 0), 0) / 60);
     const h = Math.floor(totalMin / 60), m = totalMin % 60;
     s += T(320, 58, `${eps.length} 讲 · ${groups.length} 个模块 · ${h ? h + ' 小时 ' + m + ' 分' : m + ' 分钟'}`, { size: 13, fill: INK, weight: 700, anchor: 'middle' });
-    s += T(320, 80, '按讲解顺序排列：不定积分 → 定积分 → 定积分的应用', { size: 10.5, fill: MUT, anchor: 'middle' });
+    s += T(320, 80, '按讲解顺序排列：极限 → 求导 → 中值定理 → 积分', { size: 10.5, fill: MUT, anchor: 'middle' });
     s += T(320, 268, '圆圈里的数字是分集编号，颜色对应所属模块', { size: 9.5, fill: MUT, anchor: 'middle' });
     return S(s, 284);
   };
@@ -189,20 +189,20 @@
   /* 学习记录时间轴 */
   F['fig-log-timeline'] = (el) => {
     const eps = (el && el.__eps) || [];
-    const mods = ['#0ea5e9', '#0ea5e9', '#0ea5e9', '#0ea5e9', '#0ea5e9', '#16a34a', '#16a34a', '#16a34a', '#d97706', '#d97706', '#d97706'];
+    const mods = ['#2563eb', '#2563eb', '#7c3aed', '#7c3aed', '#0ea5e9', '#0ea5e9', '#16a34a', '#d97706'];
     let s = '';
     if (!eps.length) { s = T(20, 40, '暂无数据', { size: 11, fill: MUT }); return S(s, 80); }
     const max = Math.max(...eps.map(e => e.duration));
     s += L(40, 210, 616, 210, { stroke: LINE });
     eps.forEach((e, i) => {
-      const x = 70 + i * 140, h = (e.duration / max) * 140;
+      const x = 64 + i * 74, h = (e.duration / max) * 140;
       const c = mods[i] || C1;
-      s += R(x - 22, 210 - h, 44, h, { rx: 5, fill: c, opacity: .55 });
+      s += R(x - 19, 210 - h, 38, h, { rx: 5, fill: c, opacity: .55 });
       s += T(x, 210 - h - 6, Math.round(e.duration / 60) + ' 分', { size: 9, fill: MUT, anchor: 'middle' });
       s += T(x, 230, 'EP' + String(e.no).padStart(2, '0'), { size: 9.5, fill: SUB, anchor: 'middle', weight: 700 });
     });
     const totalMin = Math.round(eps.reduce((a, e) => a + (e.duration || 0), 0) / 60);
-    s += T(40, 258, `每集时长（分钟）；4 个分 P 合计约 ${totalMin} 分钟。柱越高，这一讲越「重」。`, { size: 10, fill: MUT });
+    s += T(40, 258, `每讲时长（分钟）；8 讲合计约 ${totalMin} 分钟。柱越高，这一讲越「重」。`, { size: 10, fill: MUT });
     return S(s, 276);
   };
 
