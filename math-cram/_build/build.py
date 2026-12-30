@@ -141,7 +141,7 @@ def main():
         pages.append(('ep%02d.html' % e['no'], 'episode',
                       'EP%02d %s · %s' % (e['no'], e.get('title', ''), meta['meta'].get('short', '')),
                       e.get('oneLiner', ''), ' data-ep="%d"' % e['no']))
-    pages.append(('cheatsheet.html', 'cheat', '一页速查 · ' + meta['meta'].get('short', ''), '公式 / 指标 / 选型速查表。', ''))
+    pages.append(('cheatsheet.html', 'cheat', '必背知识点 · ' + meta['meta'].get('short', ''), '按框框老师 6 小时速成课整理的必背知识点一页速查。', ''))
     pages.append(('learn-log.html', 'log', '学习记录 · ' + meta['meta'].get('short', ''), '课程观看时间与学习进度记录。', ''))
     if has_cmp:
         pages.append(('compare.html', 'compare', '对比参考课程 · ' + meta['meta'].get('short', ''),

@@ -30,7 +30,9 @@
     "#d97706"
    ],
    "searchPlaceholder": "搜分集：等价无穷小 / 洛必达 / 隐函数 / 中值定理 / 凑微分 / 降幂 …",
-   "cheatPlaceholder": "搜：基本积分表 / 万能公式 / 洛必达 / 渐近线 / Wallis …",
+   "cheatTitle": "必背知识点 · 高数（上）一页速查",
+   "cheatSub": "按框框老师《高等数学（上）》6 小时速成课全 11 讲整理：常考公式、定理、方法选择与易错点一页背完；微分方程（第 8 讲）用「选看」标出。",
+   "cheatPlaceholder": "搜：等价无穷小 / 洛必达 / 导数公式 / 积分表 / 微分方程 …",
    "finishedAt": "",
    "heroFigure": "fig-hero-math",
    "mapFigure": "fig-course-map"

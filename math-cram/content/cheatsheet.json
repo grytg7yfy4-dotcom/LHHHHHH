@@ -1,134 +1,257 @@
 [
  {
   "h": "考试范围与分集对照（按老师通知）",
+  "wide": true,
   "table": {
    "head": [
     "章节",
     "内容",
-    "对应分集",
+    "对应课程",
     "备注"
    ],
    "rows": [
     [
      "第 1 章",
-     "函数与极限（求极限）",
-     "EP01",
-     "等价无穷小、两个重要极限、洛必达、夹逼、单调有界"
+     "函数与极限",
+     "P1–P2 + 期中求极限",
+     "等价无穷小、重要极限、洛必达、夹逼、单调有界、连续与间断点"
     ],
     [
      "第 2 章",
-     "导数与微分（求导）",
-     "EP02",
-     "复合/反函数/隐函数/参数方程/高阶导数/微分"
+     "导数与微分",
+     "P4 + 期中求导",
+     "导数定义、基本公式、复合/隐/参数/对数求导、高阶导数、微分"
     ],
     [
      "第 3 章",
-     "微分中值定理及导数的应用",
-     "EP03–EP04",
-     "曲率不考；罗尔、拉格朗日、不等式证明、函数性态"
+     "微分中值定理及导数应用",
+     "P5–P6",
+     "罗尔、拉格朗日、不等式证明、函数性态；曲率不考"
     ],
     [
      "第 4 章",
      "不定积分",
-     "EP05–EP06",
-     "基本积分表、两类换元、分部积分、有理式、万能公式"
+     "P7–P8",
+     "基本积分表、第一/第二换元、分部、有理式、万能公式"
     ],
     [
      "第 5 章",
      "定积分",
-     "EP07",
+     "P9",
      "定义、牛顿-莱布尼茨、换元换限、分部、偶倍奇零、降幂、华里士"
     ],
     [
      "第 6 章",
      "定积分及其应用",
-     "EP08",
+     "P10",
      "面积、旋转体体积、弧长、侧面积；积分物理应用不考"
+    ],
+    [
+     "第 7 章",
+     "微分方程",
+     "P11",
+     "老师范围 1–6 章未含，标为选看；一阶三类、二阶常系数"
     ]
    ]
   },
   "bullets": [
    "考试范围：第 1–6 章；曲率、积分物理应用不考（按老师通知）。",
-   "EP03–EP04 为按考试范围补入的中值定理与导数应用（P5–P6），尚未标记已学；其余 6 讲已确认看完。"
+   "本页按整门《高等数学（上）》6 小时速成课 11 讲整理「要背的知识点」；第 7 章微分方程超出范围，用「选看」标出。"
   ]
  },
  {
-  "h": "极限计算 · 等价无穷小与重要极限",
+  "h": "极限 · 等价无穷小与重要极限",
   "formulas": [
-   "x→0：sin x ~ x，tan x ~ x，arcsin x ~ x，arctan x ~ x",
-   "x→0：1−cos x ~ x<sup>2</sup>/2，ln(1+x) ~ x，e<sup>x</sup>−1 ~ x",
-   "x→0：a<sup>x</sup>−1 ~ x ln a，(1+x)<sup>α</sup>−1 ~ αx",
-   "乘除可换、加减不可；加减先化成乘除",
+   "x→0：sin x ~ tan x ~ arcsin x ~ arctan x ~ x",
+   "x→0：e<sup>x</sup>−1 ~ ln(1+x) ~ x",
+   "x→0：1−cos x ~ x<sup>2</sup>/2",
+   "x→0：(1+x)<sup>α</sup>−1 ~ αx，a<sup>x</sup>−1 ~ x ln a",
+   "x→0：x−sin x ~ x<sup>3</sup>/6，tan x−sin x ~ x<sup>3</sup>/2",
    "lim<sub>x→0</sub> sin x/x = 1",
    "lim<sub>x→∞</sub> (1+1/x)<sup>x</sup> = lim<sub>x→0</sub> (1+x)<sup>1/x</sup> = e",
-   "0/0 或 ∞/∞：lim f/F = lim f′/F′（洛必达）",
-   "夹逼：y<sub>n</sub> ≤ x<sub>n</sub> ≤ z<sub>n</sub>，两端→a ⇒ x<sub>n</sub>→a",
-   "单调有界数列必有极限"
+   "1<sup>∞</sup> 型：lim f<sup>g</sup> = e<sup>lim(f−1)g</sup>"
   ],
   "bullets": [
-   "tan x − sin x = tan x(1−cos x) ~ x<sup>3</sup>/2。",
-   "(e<sup>x</sup> − x<sup>2</sup>/2 − x − 1)/x<sup>3</sup> → 1/6（洛必达 3 次）。",
-   "((1+x)/(1−x))<sup>1/x</sup> → e<sup>2</sup>。",
-   "x<sub>n+1</sub> = √(2+x<sub>n</sub>) 的极限为 2。"
+   "等价无穷小「乘除可换、加减不可」；加减式先提公因子/通分/有理化再换。",
+   "第二重要极限只认 1<sup>∞</sup>；指数要配成底数变化量的倒数。"
   ]
  },
  {
-  "h": "求导公式与法则",
+  "h": "极限 · 七种未定式处理表",
+  "wide": true,
+  "table": {
+   "head": [
+    "类型",
+    "首选方法",
+    "备注"
+   ],
+   "rows": [
+    [
+     "0/0",
+     "等价无穷小、洛必达、泰勒",
+     "能化简先化简；洛必达后重新判型"
+    ],
+    [
+     "∞/∞",
+     "抓大头、洛必达",
+     "x→+∞：ln x << x^α << a^x"
+    ],
+    [
+     "0·∞",
+     "化 0/(1/∞) 或 ∞/(1/0)",
+     "再转成 0/0 或 ∞/∞"
+    ],
+    [
+     "∞−∞",
+     "通分、有理化、倒代换",
+     "x→0+ 时常令 t = 1/x"
+    ],
+    [
+     "1^∞",
+     "e^lim(f−1)g",
+     "也可拆成两个重要极限"
+    ],
+    [
+     "0^0",
+     "取对数：e^{g ln f}",
+     "化成 0·∞ 型"
+    ],
+    [
+     "∞^0",
+     "取对数：e^{g ln f}",
+     "化成 0·∞ 型"
+    ]
+   ]
+  }
+ },
+ {
+  "h": "极限 · 洛必达与抓大头",
   "formulas": [
-   "(C)′ = 0，(x<sup>α</sup>)′ = αx<sup>α−1</sup>",
-   "(sin x)′ = cos x，(cos x)′ = −sin x",
-   "(tan x)′ = sec<sup>2</sup>x，(cot x)′ = −csc<sup>2</sup>x",
-   "(sec x)′ = sec x·tan x，(csc x)′ = −csc x·cot x",
-   "(e<sup>x</sup>)′ = e<sup>x</sup>，(a<sup>x</sup>)′ = a<sup>x</sup> ln a，(ln x)′ = 1/x",
-   "(arcsin x)′ = 1/√(1−x<sup>2</sup>)，(arctan x)′ = 1/(1+x<sup>2</sup>)",
-   "复合：dy/dx = f′(u)·φ′(x)",
-   "反函数：(f<sup>−1</sup>(y))′ = 1/f′(x)",
-   "隐函数：两边对 x 求导，含 y 项乘 y′",
-   "参数方程：dy/dx = ψ′(t)/φ′(t)",
+   "洛必达：0/0 或 ∞/∞ 型，lim f/F = lim f′/F′",
+   "x→+∞：ln x << x<sup>α</sup> << a<sup>x</sup>（α>0，a>1）",
+   "多项式：低次 << 高次；抓大头只留最高次项"
+  ],
+  "bullets": [
+   "洛必达用前先判型，F′≠0；能用等价无穷小先化简。",
+   "例：lim (2x<sup>2</sup>+3x+4)/(5x<sup>2</sup>+9) = 2/5（x→∞）。",
+   "例：lim x ln x = 0（x→0+）——倒代换后洛必达。"
+  ]
+ },
+ {
+  "h": "极限 · 夹逼与单调有界",
+  "formulas": [
+   "夹逼：y<sub>n</sub> ≤ x<sub>n</sub> ≤ z<sub>n</sub>，lim y<sub>n</sub> = lim z<sub>n</sub> = A ⇒ lim x<sub>n</sub> = A",
+   "单调增 + 有上界 ⇒ 收敛；单调减 + 有下界 ⇒ 收敛",
+   "lim<sub>n→∞</sub> (1/n) Σ<sub>i=1</sub><sup>n</sup> f(i/n) = ∫₀<sup>1</sup> f(x)dx"
+  ],
+  "bullets": [
+   "n 项和：统一放大/缩小到最大/最小项，项数 × 最值。",
+   "递推数列：先证有界、再证单调，最后两边取极限解方程并取舍。",
+   "例：x<sub>1</sub>=√2，x<sub>n+1</sub>=√(2+x<sub>n</sub>) ⇒ 极限 2。"
+  ]
+ },
+ {
+  "h": "连续与间断点",
+  "formulas": [
+   "连续：lim<sub>x→x₀</sub> f(x) = f(x₀)",
+   "可去间断：极限存在但 ≠ f(x₀)（或 f 无定义）",
+   "跳跃间断：左右极限存在但不等",
+   "无穷间断：lim f = ∞；振荡间断：如 sin(1/x) 在 x=0"
+  ],
+  "bullets": [
+   "第一类：可去、跳跃；第二类：无穷、振荡。",
+   "分段点连续：左右极限相等且等于函数值；分段点可导：先连续，再左右导数相等。",
+   "闭区间连续函数：有界性、最值定理、介值定理、零点定理。"
+  ]
+ },
+ {
+  "h": "导数与微分 · 定义与几何意义",
+  "formulas": [
+   "f′(x₀) = lim<sub>Δx→0</sub> [f(x₀+Δx) − f(x₀)]/Δx",
+   "可导 ⇔ 左导数 = 右导数；可导 ⇒ 连续",
+   "切线：y − f(x₀) = f′(x₀)(x − x₀)",
+   "法线：y − f(x₀) = −(x − x₀)/f′(x₀)",
    "微分：dy = f′(x)dx"
   ],
   "bullets": [
-   "高阶导数逐阶求导；每阶先化简再求下一阶。",
-   "y = x<sup>2</sup>e<sup>2x</sup>：y′ = 2x e<sup>2x</sup>(1+x)，dy = 2x e<sup>2x</sup>(1+x)dx。",
-   "综合题 y = arctan e<sup>x</sup> − ln√(e<sup>2x</sup>/(e<sup>2x</sup>+1))：dy/dx = (e<sup>x</sup>−1)/(e<sup>2x</sup>+1)。"
+   "分段函数在分段点求导：用定义分别求左右导数，不能直接代公式。",
+   "一阶微分形式不变性：dy = f′(u)du，无论 u 是自变量还是中间变量。"
   ]
  },
  {
-  "h": "中值定理与辅助函数构造",
+  "h": "导数与微分 · 基本求导公式",
+  "wide": true,
+  "formulas": [
+   "(C)′ = 0，(x<sup>μ</sup>)′ = μx<sup>μ−1</sup>，(√x)′ = 1/(2√x)，(1/x)′ = −1/x<sup>2</sup>",
+   "(sin x)′ = cos x，(cos x)′ = −sin x",
+   "(tan x)′ = sec<sup>2</sup>x，(cot x)′ = −csc<sup>2</sup>x",
+   "(sec x)′ = sec x·tan x，(csc x)′ = −csc x·cot x",
+   "(a<sup>x</sup>)′ = a<sup>x</sup> ln a，(e<sup>x</sup>)′ = e<sup>x</sup>",
+   "(log<sub>a</sub>x)′ = 1/(x ln a)，(ln x)′ = 1/x",
+   "(arcsin x)′ = 1/√(1−x<sup>2</sup>)，(arccos x)′ = −1/√(1−x<sup>2</sup>)",
+   "(arctan x)′ = 1/(1+x<sup>2</sup>)，(arccot x)′ = −1/(1+x<sup>2</sup>)"
+  ]
+ },
+ {
+  "h": "导数与微分 · 求导法则",
+  "formulas": [
+   "(u±v)′ = u′±v′；(uv)′ = u′v+uv′；(u/v)′ = (u′v−uv′)/v<sup>2</sup>",
+   "复合：dy/dx = f′(u)φ′(x)（内导 × 外导）",
+   "反函数：(f<sup>−1</sup>(y))′ = 1/f′(x)",
+   "隐函数：两边对 x 求导，含 y 项乘 y′",
+   "参数方程：dy/dx = ψ′(t)/φ′(t)",
+   "对数求导：y = u<sup>v</sup> → ln y = v ln u，再两边对 x 求导"
+  ],
+  "bullets": [
+   "连乘、连除、开方、幂指函数 → 先取对数再求导。",
+   "例：y = (x/(1+x))<sup>x</sup> → ln y = x[ln x − ln(1+x)]。"
+  ]
+ },
+ {
+  "h": "导数与微分 · 高阶导数与莱布尼茨公式",
+  "formulas": [
+   "(uv)<sup>(n)</sup> = Σ<sub>k=0</sub><sup>n</sup> C<sub>n</sub><sup>k</sup> u<sup>(n−k)</sup>v<sup>(k)</sup>（莱布尼茨公式）",
+   "(e<sup>x</sup>)<sup>(n)</sup> = e<sup>x</sup>；(x<sup>n</sup>)<sup>(n)</sup> = n!",
+   "(sin x)<sup>(n)</sup> = sin(x + nπ/2)；(cos x)<sup>(n)</sup> = cos(x + nπ/2)"
+  ],
+  "bullets": [
+   "逐阶求导；每阶先化简再求下一阶。",
+   "例：y = x<sup>2</sup>e<sup>2x</sup> → y′ = 2x e<sup>2x</sup>(1+x)，y″ = e<sup>2x</sup>(4x<sup>2</sup>+8x+2)。"
+  ]
+ },
+ {
+  "h": "中值定理与辅助函数",
   "formulas": [
    "罗尔：f∈C[a,b]，(a,b) 可导，f(a)=f(b) ⇒ ∃ξ∈(a,b)，f′(ξ)=0",
    "拉格朗日：f(b)−f(a) = f′(ξ)(b−a)",
    "f′(ξ)=Aξ+B → F(x)=f(x) − (A/2)x<sup>2</sup> − Bx",
-   "f′(ξ)g(ξ)+g′(ξ)f(ξ)=0 → F(x)=f(x)g(x)",
-   "f′(ξ)+g′(ξ)f(ξ)=0 → F(x)=e<sup>g(x)</sup>f(x)",
-   "f′(ξ)+g(ξ)f(ξ)=0 → F(x)=e<sup>∫g(x)dx</sup>f(x)",
-   "f′(ξ)+λf(ξ)=0 → F(x)=e<sup>λx</sup>f(x)"
+   "f′g+g′f=0 → F=fg；f′+g′f=0 → F=e<sup>g</sup>f",
+   "f′+g f=0 → F=e<sup>∫g dx</sup>f；f′+λf=0 → F=e<sup>λx</sup>f"
   ],
   "bullets": [
    "只含 ξ 的等式 → 构造 F 用罗尔；含 f(b)−f(a) → 拉格朗日。",
-   "f′(ξ)=2ξf(ξ) ⇒ F(x)=e<sup>−x²</sup>f(x)；ξf′(ξ)+f(ξ) ⇒ F(x)=xf(x)。"
+   "f′(ξ)=2ξf(ξ) ⇒ F=e<sup>−x²</sup>f(x)；ξf′(ξ)+f(ξ) ⇒ F=xf(x)。"
   ]
  },
  {
-  "h": "导数应用：不等式与函数性态",
+  "h": "导数应用 · 不等式与函数性态",
   "formulas": [
    "单调性：f′ > 0 增，f′ < 0 减",
-   "极值第一条件：f′ 由 + 变 − 极大；由 − 变 + 极小",
-   "第二条件：f′(x<sub>0</sub>)=0，f″(x<sub>0</sub>) > 0 极小；f″(x<sub>0</sub>) < 0 极大",
+   "极值：f′ 由 + 变 − 极大、由 − 变 + 极小；f′(x₀)=0 且 f″>0 极小、f″<0 极大",
    "凹凸：f″ > 0 凹，f″ < 0 凸（小凸大凹）",
-   "拐点：f″=0（或不存在）且两侧异号 ⇒ (x<sub>0</sub>, f(x<sub>0</sub>))",
-   "铅直渐近线：lim<sub>x→x₀</sub> f = ∞ ⇒ x = x₀",
-   "水平渐近线：lim<sub>x→±∞</sub> f = C ⇒ y = C",
+   "拐点：f″=0（或不存在）且两侧异号 ⇒ (x₀, f(x₀))",
+   "铅直：lim<sub>x→x₀</sub> f = ∞ ⇒ x=x₀；水平：lim<sub>x→±∞</sub> f = C ⇒ y=C",
    "斜渐近线：a = lim f/x ≠ 0，b = lim(f − ax) ⇒ y = ax + b"
   ],
   "bullets": [
-   "证明不等式两条路：单调性（f(0)=0 看 f′）或拉格朗日。",
+   "不等式证明两条路：单调性（f(0)=0 看 f′）或拉格朗日。",
    "x/(1+x) < ln(1+x) < x（x > 0）。",
-   "三点两性一线：极值点/最值点/拐点，单调性/凹凸性，渐近线。"
+   "三点两性一线：极值点/最值点/拐点；单调性/凹凸性；渐近线。"
   ]
  },
  {
-  "h": "基本积分表（18 条）",
+  "h": "不定积分 · 基本积分表（18 条）",
+  "wide": true,
   "formulas": [
    "∫x<sup>a</sup>dx = x<sup>a+1</sup>/(a+1) + C（a ≠ −1）",
    "∫dx/x = ln|x| + C",
@@ -151,7 +274,8 @@
   ]
  },
  {
-  "h": "三角函数六边形 · 16 条公式",
+  "h": "不定积分 · 三角函数六边形 16 条",
+  "wide": true,
   "formulas": [
    "(sin x)′ = cos x；(cos x)′ = −sin x",
    "(tan x)′ = sec<sup>2</sup>x；(cot x)′ = −csc<sup>2</sup>x",
@@ -164,108 +288,54 @@
   ],
   "bullets": [
    "排布：左上 sin、右上 cos、右 cot、右下 csc、左下 sec、左 tan，中心 1。",
-   "左正右负：sin、tan、sec 一侧取正；cos、cot、csc 一侧取负。",
-   "口诀：① 左右互换 ② 往下平方 ③ 自己乘以上面 ④ 自己加上面再取 ln。"
+   "左正右负；口诀：① 左右互换 ② 往下平方 ③ 自己乘上面 ④ 自己加上面取 ln。"
   ]
  },
  {
-  "h": "第一换元（凑微分）五模式",
+  "h": "不定积分 · 换元法与分部积分",
   "formulas": [
-   "∫f(ln x)·(1/x)dx = ∫f(ln x)d(ln x)",
-   "∫f(1/x)·(1/x<sup>2</sup>)dx = −∫f(1/x)d(1/x)",
-   "∫f(sin x)·cos x dx = ∫f(sin x)d(sin x)",
-   "∫f(√x)·1/(2√x)dx = ∫f(√x)d(√x)",
-   "∫f(tan x)·sec<sup>2</sup>x dx = ∫f(tan x)d(tan x)"
+   "∫f(φ(x))φ′(x)dx = ∫f(φ(x))dφ(x)",
+   "凑微分五模式：ln x·(1/x)；1/x·(1/x<sup>2</sup>)；sin x·cos x；√x·1/(2√x)；tan x·sec<sup>2</sup>x",
+   "√(a<sup>2</sup>−x<sup>2</sup>) → x=a sin t；√(a<sup>2</sup>+x<sup>2</sup>) → x=a tan t；√(x<sup>2</sup>−a<sup>2</sup>) → x=a sec t",
+   "√(ax+b) = t；同时含 ᵐ√x、ⁿ√x → 令 ˡ√x = t（l = lcm(m,n)）",
+   "分部积分：∫u dv = uv − ∫v du；u 按「反对幂三指」选",
+   "表格法：∫x<sup>2</sup>e<sup>x</sup>dx = e<sup>x</sup>(x<sup>2</sup>−2x+2)+C",
+   "表格法：∫x<sup>2</sup>cos x dx = x<sup>2</sup>sin x+2x cos x−2sin x+C",
+   "循环型：∫e<sup>2x</sup>cos x dx = e<sup>2x</sup>(2cos x+sin x)/5+C"
   ],
   "bullets": [
-   "口诀「提谁视谁」：把因子提进 d，看里面剩下的是谁的函数。",
-   "常用微分：d(1/x) = −dx/x²、d(√x) = dx/(2√x)、d(eˣ) = eˣdx、d(ln x) = dx/x。"
+   "第二类换元最后必须回代（常用直角三角形法）。",
+   "表格法：求导列到 0、积分列对称次数；对角相乘，符号 + − +。"
   ]
  },
  {
-  "h": "根式代换决策表",
-  "table": {
-   "head": [
-    "看到什么",
-    "代换",
-    "化简后"
-   ],
-   "rows": [
-    [
-     "√(a²−x²)",
-     "x = a sin t",
-     "a cos t"
-    ],
-    [
-     "√(a²+x²)",
-     "x = a tan t",
-     "a sec t"
-    ],
-    [
-     "√(x²−a²)",
-     "x = a sec t",
-     "a tan t"
-    ],
-    [
-     "√(ax+b)",
-     "√(ax+b) = t",
-     "x = (t²−b)/a"
-    ],
-    [
-     "ᵐ√x 与 ⁿ√x 同时出现",
-     "ˡ√x = t，l = lcm(m,n)",
-     "x = tˡ"
-    ]
-   ]
-  },
-  "bullets": [
-   "第二类换元的唯一目标：去根号；最后必须回代（常用直角三角形法）。",
-   "三角代换「减 sin、加 tan、平方差 sec」。"
-  ]
- },
- {
-  "h": "分部积分与快速积分法",
+  "h": "不定积分 · 有理式与万能公式",
   "formulas": [
-   "∫u dv = uv − ∫v du",
-   "速记表：∫x<sup>n</sup>e<sup>x</sup>dx = e<sup>x</sup>(x<sup>n</sup> − n x<sup>n−1</sup> + n(n−1)x<sup>n−2</sup> − …) + C",
-   "∫x<sup>2</sup>e<sup>x</sup>dx = e<sup>x</sup>(x<sup>2</sup> − 2x + 2) + C",
-   "∫x<sup>2</sup>cos x dx = x<sup>2</sup>sin x + 2x cos x − 2sin x + C",
-   "∫e<sup>2x</sup>cos x dx = e<sup>2x</sup>(2cos x + sin x)/5 + C"
+   "Δ>0：裂项 A/(x−a)+B/(x−b)，去分母代根求系数",
+   "Δ<0：配方 + arctan 或凑 (分母)′/分母",
+   "假分式（分子次数 ≥ 分母）先做多项式除法",
+   "万能公式：t=tan(x/2)，sin x=2t/(1+t<sup>2</sup>)，cos x=(1−t<sup>2</sup>)/(1+t<sup>2</sup>)，dx=2dt/(1+t<sup>2</sup>)",
+   "∫dx/(1+sin x) = tan x − sec x + C（优先同乘 1−sin x）"
   ],
   "bullets": [
-   "「反对幂三指」：反三角 → 对数 → 幂 → 三角 → 指数，排在前面的取作 u。",
-   "表格法：左列逐次求导到 0，右列逐次积分；对角相乘，符号 + − + −。",
-   "指数 × 三角循环型：两次分部后移项（如 5I = e²ˣ(sin x + 2cos x)）。"
+   "分母 1±sin x、1±cos x 先同乘共轭；万能公式只作保底。",
+   "例：(5x−1)/[(x−2)(x+1)] = 3/(x−2)+2/(x+1)。"
   ]
  },
  {
-  "h": "有理分式与万能公式",
+  "h": "定积分 · 计算技巧",
   "formulas": [
-   "Δ > 0（可因式分解）→ 裂项：A/(x−a) + B/(x−b)",
-   "Δ < 0（不可分解）→ 配方 + ∫dx/(a<sup>2</sup>+x<sup>2</sup>) = (1/a)arctan(x/a) + C",
-   "∫dx/(1+sin x) = tan x − sec x + C（同乘 1−sin x，优先）",
-   "t = tan(x/2)：sin x = 2t/(1+t<sup>2</sup>)，cos x = (1−t<sup>2</sup>)/(1+t<sup>2</sup>)，dx = 2dt/(1+t<sup>2</sup>)"
-  ],
-  "bullets": [
-   "假分式（分子次数 ≥ 分母）先做多项式除法再裂项。",
-   "快速待定系数：去分母后「求谁遮谁」，把根代进去直接得系数。",
-   "分母 1±sin x、1±cos x 先同乘共轭；万能公式只作保底。"
-  ]
- },
- {
-  "h": "定积分计算技巧",
-  "formulas": [
-   "∫<sub>a</sub><sup>b</sup> f(x)dx = F(b) − F(a)（牛顿-莱布尼茨公式）",
-   "∫<sub>a</sub><sup>b</sup> f(x)dx = ∫<sub>α</sub><sup>β</sup> f(φ(t))φ′(t)dt（换元必换限）",
-   "∫<sub>a</sub><sup>b</sup> u dv = [uv]<sub>a</sub><sup>b</sup> − ∫<sub>a</sub><sup>b</sup> v du",
-   "∫<sub>−a</sub><sup>a</sup> 奇函数 dx = 0；∫<sub>−a</sub><sup>a</sup> 偶函数 dx = 2∫₀<sup>a</sup> 偶函数 dx",
-   "sin<sup>2</sup>x = (1−cos2x)/2；cos<sup>2</sup>x = (1+cos2x)/2（优先降幂）",
-   "∫₀<sup>π/2</sup> sin<sup>n</sup>x dx = ∫₀<sup>π/2</sup> cos<sup>n</sup>x dx（偶次 ×π/2，奇次 ×1）",
+   "牛顿-莱布尼茨：∫<sub>a</sub><sup>b</sup> f(x)dx = F(b)−F(a)",
+   "换元必换限：∫<sub>a</sub><sup>b</sup> f(x)dx = ∫<sub>α</sub><sup>β</sup> f(φ(t))φ′(t)dt",
+   "分部带边界：∫<sub>a</sub><sup>b</sup> u dv = [uv]<sub>a</sub><sup>b</sup> − ∫<sub>a</sub><sup>b</sup> v du",
+   "偶倍奇零：∫<sub>−a</sub><sup>a</sup> 奇 = 0；∫<sub>−a</sub><sup>a</sup> 偶 = 2∫₀<sup>a</sup> 偶",
+   "降幂：sin<sup>2</sup>x=(1−cos2x)/2，cos<sup>2</sup>x=(1+cos2x)/2",
+   "华里士：∫₀<sup>π/2</sup> sin<sup>n</sup>x = ∫₀<sup>π/2</sup> cos<sup>n</sup>x（偶次 ×π/2，奇次 ×1）",
    "∫₀<sup>π</sup> f(sin x)dx = 2∫₀<sup>π/2</sup> f(sin x)dx"
   ],
   "bullets": [
-   "lim (1/n)Σf(i/n) = ∫₀¹f(x)dx：n 项和加 1/n 的极限 → 定积分定义。",
-   "总结排序：降幂公式优先，华里士公式排在后面；用 Wallis 必须区间 [0, π/2]。"
+   "总结排序：降幂优先，华里士排后面；华里士必须区间 [0,π/2]。",
+   "例：∫₀<sup>π</sup> sin<sup>2</sup>x dx = π/2；∫₀<sup>π/2</sup> cos<sup>4</sup>x dx = 3π/16。"
   ]
  },
  {
@@ -273,25 +343,22 @@
   "formulas": [
    "∫₁<sup>+∞</sup> dx/x<sup>p</sup> 收敛 ⇔ p > 1",
    "∫₀<sup>1</sup> dx/x<sup>p</sup> 收敛 ⇔ p < 1",
-   "x→0：x − sin x ~ x<sup>3</sup>/6",
-   "x→0：sin x ~ x，tan x ~ x，1 − cos x ~ x<sup>2</sup>/2，ln(1+x) ~ x"
+   "x→0：x−sin x ~ x<sup>3</sup>/6；1−cos x ~ x<sup>2</sup>/2；ln(1+x) ~ x"
   ],
   "bullets": [
    "「无穷要大于 1，瑕点要小于 1」；p=1 两侧都发散。",
-   "先找问题点（∞ 还是瑕点），再用等价无穷小找阶数当 p。",
-   "∫₀¹ dx/(x−sin x) ~ ∫₀¹ 6dx/x³，p=3 → 发散。"
+   "先找问题点（∞ 或瑕点），再用等价无穷小找阶数当 p。",
+   "例：∫₀¹ dx/(x−sin x) ~ ∫₀¹ 6dx/x³，p=3 → 发散。"
   ]
  },
  {
   "h": "定积分应用公式",
+  "wide": true,
   "formulas": [
-   "X 型面积：S = ∫<sub>a</sub><sup>b</sup> [f<sub>上</sub>(x) − f<sub>下</sub>(x)]dx",
-   "Y 型面积：S = ∫<sub>c</sub><sup>d</sup> [x<sub>右</sub>(y) − x<sub>左</sub>(y)]dy",
-   "极坐标面积：S = ∫<sub>α</sub><sup>β</sup> ½(r₂<sup>2</sup> − r₁<sup>2</sup>)dθ",
-   "绕 x 轴体积：V<sub>x</sub> = ∫<sub>a</sub><sup>b</sup> π y<sup>2</sup>(x)dx",
-   "绕 y 轴体积：V<sub>y</sub> = ∫<sub>a</sub><sup>b</sup> 2πx·f(x)dx（柱壳法）",
-   "弧长：l = ∫<sub>a</sub><sup>b</sup> √(1+y′<sup>2</sup>)dx",
-   "侧面积（绕 x 轴）：S<sub>侧</sub> = ∫<sub>a</sub><sup>b</sup> 2πy√(1+y′<sup>2</sup>)dx"
+   "面积：X 型 ∫<sub>a</sub><sup>b</sup>[f<sub>上</sub>−f<sub>下</sub>]dx；Y 型 ∫<sub>c</sub><sup>d</sup>[x<sub>右</sub>−x<sub>左</sub>]dy；极坐标 ∫<sub>α</sub><sup>β</sup>½(r₂<sup>2</sup>−r₁<sup>2</sup>)dθ",
+   "体积：绕 x 轴 V<sub>x</sub>=∫<sub>a</sub><sup>b</sup>πy<sup>2</sup>dx；绕 y 轴 V<sub>y</sub>=∫<sub>a</sub><sup>b</sup>2πx·f(x)dx",
+   "弧长：l = ∫<sub>a</sub><sup>b</sup>√(1+y′<sup>2</sup>)dx",
+   "侧面积（绕 x 轴）：S<sub>侧</sub> = ∫<sub>a</sub><sup>b</sup>2πy√(1+y′<sup>2</sup>)dx"
   ],
   "table": {
    "head": [
@@ -311,10 +378,53 @@
      "∫2πr sinθ√(r²+r′²)dθ"
     ]
    ]
-  }
+  },
+  "bullets": [
+   "例题：√x+√y=1 与坐标轴围成面积 = 1/6。",
+   "y=2sin x（0≤x≤π）绕 x 轴体积 = 2π²，绕 y 轴体积 = 4π²。"
+  ]
+ },
+ {
+  "h": "微分方程（选看）· 一阶三类",
+  "formulas": [
+   "可分离变量：dy/dx = f(x)g(y) → ∫dy/g(y) = ∫f(x)dx + C",
+   "齐次：dy/dx = φ(y/x) → u=y/x，y=xu，dy/dx = u + x du/dx",
+   "一阶线性：y′ + P(x)y = Q(x) → y = e<sup>−∫P dx</sup>[∫Q e<sup>∫P dx</sup>dx + C]"
+  ],
+  "bullets": [
+   "齐次方程：令 u=y/x，把方程化为可分离变量。",
+   "一阶线性：先化成 y′+P y=Q 的标准形；通解里不要漏积分和 C。"
+  ]
+ },
+ {
+  "h": "微分方程（选看）· 二阶常系数齐次",
+  "formulas": [
+   "y″ + py′ + qy = 0 → 特征方程 r<sup>2</sup> + pr + q = 0",
+   "Δ>0（r₁≠r₂）：y = C₁e<sup>r₁x</sup> + C₂e<sup>r₂x</sup>",
+   "Δ=0（r₁=r₂=r）：y = (C₁ + C₂x)e<sup>rx</sup>",
+   "Δ<0（r=α±βi）：y = e<sup>αx</sup>(C₁cos βx + C₂sin βx)"
+  ],
+  "bullets": [
+   "例：y″−3y′+2y=0 → r<sup>2</sup>−3r+2=0 → r=1,2 → y=C₁e<sup>x</sup>+C₂e<sup>2x</sup>。"
+  ]
+ },
+ {
+  "h": "微分方程（选看）· 二阶常系数非齐次",
+  "formulas": [
+   "通解 = 齐次通解 + 特解：y = ỹ + y*",
+   "f(x)=e<sup>λx</sup>P<sub>m</sub>(x) → y* = x<sup>k</sup>e<sup>λx</sup>Q<sub>m</sub>(x)",
+   "k：λ 不是特征根取 0；单根取 1；重根取 2；Q<sub>m</sub> 与 P<sub>m</sub> 同次",
+   "f(x)=e<sup>λx</sup>[P<sub>l</sub>cosωx + P<sub>n</sub>sinωx] → y* = x<sup>k</sup>e<sup>λx</sup>[R<sub>m</sub>cosωx + S<sub>m</sub>sinωx]",
+   "m = max(l,n)；λ±ωi 不是特征根取 k=0，是特征根取 k=1"
+  ],
+  "bullets": [
+   "先求齐次通解，再设特解代入原方程比较系数。",
+   "例：y″+y′−6y=e<sup>x</sup>(3x+2)：λ=1 不是特征根 → y*=e<sup>x</sup>(Ax+B)。"
+  ]
  },
  {
   "h": "方法选择决策表",
+  "wide": true,
   "table": {
    "head": [
     "看到什么",
@@ -323,18 +433,28 @@
    ],
    "rows": [
     [
-     "极限是 0/0 或 ∞/∞",
-     "等价无穷小先化简，再用洛必达",
-     "每次求导后重新判型"
+     "极限是 0/0",
+     "等价无穷小先化简，再洛必达",
+     "洛必达后重新判型"
     ],
     [
-     "极限是 1<sup>∞</sup>",
-     "凑两个重要极限",
-     "((1+x)/(1−x))<sup>1/x</sup> → e<sup>2</sup>"
+     "极限是 ∞/∞",
+     "抓大头或洛必达",
+     "x→+∞：ln x << x^α << a^x"
+    ],
+    [
+     "极限是 1^∞",
+     "e^lim(f−1)g 或两个重要极限",
+     "((1+x)/(1−x))^(1/x) → e²"
+    ],
+    [
+     "极限是 0·∞ / ∞−∞",
+     "化成 0/0 或 ∞/∞；通分/倒代换",
+     "最后都落到两种基本型"
     ],
     [
      "n 项和求极限",
-     "夹逼定理",
+     "夹逼定理（或定积分定义）",
      "统一放大/缩小到最大/最小项"
     ],
     [
@@ -343,9 +463,19 @@
      "先证有界、单调，再解方程取舍"
     ],
     [
+     "分段点连续/可导",
+     "连续：左右极限=函数值；可导：左右导数相等",
+     "可导必先连续"
+    ],
+    [
      "复合/隐/参数/反函数求导",
      "对应求导法则",
-     "隐函数含 y 项乘 y′；参数方程 dy/dt ÷ dx/dt"
+     "隐函数含 y 项乘 y′；参数方程 y′/x′"
+    ],
+    [
+     "幂指/连乘/开方求导",
+     "对数求导法",
+     "先取对数再求导"
     ],
     [
      "证明含 ξ 的等式",
@@ -365,12 +495,12 @@
     [
      "被积函数能直接对照公式",
      "直接积分表",
-     "别漏 + C"
+     "别漏 +C"
     ],
     [
-     "复合函数，外面因子是里面导数",
+     "复合函数、外面因子是里面导数",
      "凑微分（第一换元）",
-     "提谁视谁，注意系数与符号"
+     "提谁视谁；注意系数与符号"
     ],
     [
      "含 √(a²−x²)、√(a²+x²)、√(x²−a²)",
@@ -410,7 +540,7 @@
     [
      "分母 1±sin x、1±cos x",
      "同乘共轭（优先）",
-     "万能公式只作保底"
+     "万能公式作保底"
     ],
     [
      "对称区间 [−a,a]",
@@ -428,9 +558,19 @@
      "∞ 要 p>1，瑕点要 p<1"
     ],
     [
-     "求面积 / 体积 / 弧长 / 侧面积",
+     "求面积/体积/弧长/侧面积",
      "微元法 + 对应公式",
-     "先画图，选 X 型 / Y 型 / 极坐标"
+     "先画图，选 X 型/Y 型/极坐标"
+    ],
+    [
+     "一阶微分方程",
+     "可分离变量 / 齐次 / 一阶线性",
+     "判别类型后套对应解法"
+    ],
+    [
+     "二阶常系数线性微分方程",
+     "特征方程 + 待定特解",
+     "非齐次：通解 = 齐次通解 + 特解"
     ]
    ]
   }

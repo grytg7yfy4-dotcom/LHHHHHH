@@ -407,17 +407,17 @@
     const items = C.cheatsheet || [];
     shell('cheat', `<main><div class="pagehead"><div class="wrap">
       <div class="crumbs"><a href="./index.html">${esc(C.meta.short)}</a><span>/</span><span>速查表</span></div>
-      <h1>一页速查 · 公式、参数、选型</h1>
-      <p class="sub">考前 / 面试前翻这一页。每个公式都给了「什么时候用」和「最容易错的地方」。</p>
+      <h1>${esc(U.cheatTitle || '一页速查 · 公式、参数、选型')}</h1>
+      <p class="sub">${esc(U.cheatSub || '考前 / 面试前翻这一页。每个公式都给了「什么时候用」和「最容易错的地方」。')}</p>
       <div class="searchbox"><span class="ic">⌕</span><input id="cq" type="search" placeholder="${esc(U.cheatPlaceholder || '搜公式、指标、算法、选型 …')}"><kbd>/</kbd></div>
     </div></div>
     <div class="wrap"><div class="cheat-grid" id="cheatGrid">
-      ${items.map(g => `<div class="cheat-card ${g.wide ? 'cheat-wide' : ''}" data-search="${esc((g.h + ' ' + (g.bullets || []).join(' ') + (g.formulas || []).join(' ')).toLowerCase())}">
+      ${items.map(g => { const searchText = [g.h, ...(g.bullets || []), ...(g.formulas || []), ...((g.table && g.table.head) || []), ...(((g.table && g.table.rows) || []).flat())].join(' ').toLowerCase(); return `<div class="cheat-card ${g.wide ? 'cheat-wide' : ''}" data-search="${esc(searchText)}">
         <h3 style="color:var(--accent)">${esc(g.h)}</h3>
         ${(g.formulas || []).map(f => `<div class="formula"><div class="f">${inline(f)}</div></div>`).join('')}
         ${(g.table && g.table.head) ? `<div class="tablewrap"><table><thead><tr>${g.table.head.map(h => `<th>${inline(h)}</th>`).join('')}</tr></thead><tbody>${g.table.rows.map(r => `<tr>${r.map(x => `<td>${inline(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
         ${(g.bullets || []).length ? `<ul>${g.bullets.map(b => `<li>${inline(b)}</li>`).join('')}</ul>` : ''}
-      </div>`).join('')}
+      </div>`; }).join('')}
     </div>
     <div class="empty" id="cnores" style="display:none">没有匹配内容。</div>
     </div></main>`);
